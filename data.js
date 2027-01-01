@@ -685,7 +685,9 @@ window.SAGE_UPDATES_DATA = {
       title: "SEAL 911's 2026 report: 2,950 emergencies and a $70bn near-miss",
       summary: "Crypto's volunteer emergency room handled about 2,950 tickets in 2026, up sharply from 2025. The headline is not one huge hack. It is stolen keys, infected devices, compromised admin access, and AI agents joining the attack stack.",
       sources: [
-        { label: "X thread by @pcaversaccio (SEAL 911 2026 review, 31 Dec 2026)", url: "https://x.com/pcaversaccio" }
+        { label: "SEAL 911 2026 review · @pcaversaccio (31 Dec 2026)", url: "https://x.com/pcaversaccio/status/2138486241910051058" },
+        { label: "SEAL 911 2025 review · @pcaversaccio (31 Dec 2025)", url: "https://x.com/pcaversaccio/status/2006304083238412583" },
+        { label: "SEAL 911 2024 review · @pcaversaccio (31 Dec 2024)", url: "https://x.com/pcaversaccio/status/1874037752431358442" }
       ],
       body: `
 <p>Every year on 31 December, <strong>pcaversaccio</strong> posts the damage report for <a href="https://www.securityalliance.org/" target="_blank" rel="noopener">SEAL 911</a>, the volunteer emergency hotline for crypto hacks. The 2026 edition is blunt, and the numbers are not gentle. SEAL 911 handled roughly <strong>2,950 tickets</strong>, managed <strong>215+ war rooms</strong>, and says its work saved about <strong>$400 million</strong> in losses and proactive prevention.</p>
