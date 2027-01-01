@@ -200,6 +200,20 @@
       return '<a class="ticker-item" href="' + escHtml(item.url) + '">' + escHtml(item.text) + "</a>";
     }).join("");
     tickerTrack.innerHTML = items + items;
+
+    function setTickerSpeed() {
+      var half = tickerTrack.scrollWidth / 2;
+      if (!half) return;
+      var speed = 30;
+      var duration = Math.max(70, half / speed);
+      tickerTrack.style.animationDuration = duration.toFixed(1) + "s";
+    }
+
+    setTickerSpeed();
+    window.addEventListener("resize", setTickerSpeed);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(setTickerSpeed).catch(function () {});
+    }
   }
 
   /* ---------- routing ---------- */
