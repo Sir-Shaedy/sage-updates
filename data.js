@@ -32,6 +32,7 @@ window.SAGE_UPDATES_DATA = {
   ],
 
   ticker: [
+    { text: "How one security engineer secures a Web3 protocol in 2027: audits are the start, not the end", url: "#/wire/arsen-web3-security-system-2027" },
     { text: "Bitcoin PQ BIPs are out; debate splits over P-521 stopgap vs going straight to hash", url: "#/wire/bitcoin-pq-bips-p521-debate" },
     { text: "One tweet mapped the uncensored open-model race at the end of 2026", url: "#/wire/uncensored-llm-open-model-scene" },
     { text: "Relay Protocol paused after suspected ~$10.9M exploit; funds swept on EVM chains", url: "#/hacks" },
@@ -1079,6 +1080,54 @@ window.SAGE_UPDATES_DATA = {
 <h2>The bottom line</h2>
 <p>For years, Bitcoin's quantum conversation was theoretical: what if a large quantum computer arrives? The draft BIPs turn that into engineering review. The NIST/NSA advisory turns it into a trust fight with a 20-year history behind it.</p>
 <p>The safest summary is not "Bitcoin is broken" or "NIST says secp256k1 is fine." It is that three camps now agree on the destination, post-quantum signatures, and disagree on whether to take the direct route or buy a classical safety margin on the way. The answer will shape Bitcoin's wallets, fees, and cold-storage advice for the next decade.</p>
+`
+    },
+    {
+      id: "arsen-web3-security-system-2027",
+      priority: "standard",
+      date: "2027-01-01",
+      published: "2027-01-01",
+      category: "Research",
+      title: "How I secure a Web3 protocol in 2027 (my system)",
+      summary: "Bug hunter and security engineer Arsen argues an audit is where security starts, not where it ends. His 2027 system wraps custom AI review, invariant-driven fuzzing, operational security, and simpler design into one continuous loop around every change.",
+      sources: [
+        { label: "Arsen (@arsen_bt) · How I Secure a Web3 Protocol in 2027 (X)", url: "https://x.com/arsen_bt/status/2137940732568883604" }
+      ],
+      body: `
+<p><strong>Arsen</strong> (@arsen_bt) is a blockchain security engineer and full-time bug hunter. He says he has earned over $120,000 hunting bugs, audited more than 100 smart contracts across six ecosystems, and now works full time in security. This is his guest essay on how he secures a Web3 protocol in 2027.</p>
+
+<p>I have made $120K+ hunting bugs in Web3. For my first couple of years, I still had no real system for keeping a whole protocol safe.</p>
+<p>Maybe you are shipping new code every week, relying on an audit report from two months ago, and hoping nothing broke since then. I have audited 100+ smart contracts across six ecosystems, and today I work as a full-time security engineer. This is how I actually secure a Web3 project in 2027.</p>
+
+<h2>An audit is where security starts. The system keeps it safe after.</h2>
+<p>When I started in Web3 security, it was pure grind. Eighty hours a week reading codebases, studying vulnerabilities, and figuring out where systems break. Eventually I got good at contests and started finding unique bugs.</p>
+<p>Finding bugs in a contest is great. Still, I had zero idea how a live project stays safe months after the audit. Today I secure the full stack: smart contracts, fuzzing, AI workflows, keys, developer machines, phishing, and malware. Security is an ongoing process inside the project.</p>
+
+<h2>It always starts with the smart contracts</h2>
+<p>You still need a solid audit. That is the base.</p>
+<p>The problem is simple: an audit only checks the code as it looked that week. Two weeks later someone ships a new feature, edits one function, and breaks an assumption the audit depended on. Who catches that? Nobody, unless you review every single pull request before it merges.</p>
+<p>So I start by analysing the smart contracts. I write down the invariants, the threat model, the trust assumptions, and the trust boundaries. Based on that analysis, I set up the AI skills that continuously review every PR.</p>
+
+<h2>Build AI workflows around your actual codebase</h2>
+<p>Everyone throws random prompts at AI and expects critical bugs. That is weak.</p>
+<p>A generic prompt has no idea how your protocol moves money or what breaks your accounting. So I build custom AI setups directly for the project's architecture: dedicated skills, dedicated workflows, different models, and continuous review on every feature.</p>
+<p>This only works if someone who really knows the codebase builds and maintains it. You have to know what to aim AI at. Otherwise it is just noise.</p>
+
+<h2>Run fuzzing at scale</h2>
+<p>Fuzzing is weird right now. It is undervalued and overhyped at the same time.</p>
+<p>People turn on a fuzzer and think they are covered. No. Fuzzing lives or dies on your invariants, the rules that must always stay true in the protocol. If you write weak invariants, you mess up the whole thing. The fuzzer runs millions of calls, sees zero errors, and gives you fake confidence while the real bug sits right there.</p>
+<p>Every new feature gets new invariants, and you run the whole suite at scale on every change.</p>
+
+<h2>Look outside the code</h2>
+<p>Assume everything can get hacked. State, assets, assumptions, people.</p>
+<p>Your smart contracts can be 100% clean and you still lose everything if one developer runs malware and loses the admin key or a keeper. It happens. No one is immune.</p>
+<p>So map your real threats, and check where your daily operations are exposed to malware and social engineering.</p>
+
+<h2>Keep the design simple</h2>
+<p>The more complex a protocol gets, the easier it is to break. Every extra integration is another surface for a bug.</p>
+<p>Bring security engineers in while you are still designing the feature, before any code is written. Ask why it is built this way. Ask if there is a simpler way. And when security tells you the design is risky, actually change the design.</p>
+<p>Security as one loop. Every new feature goes through the same loop. Security in 2027 is an ongoing loop inside the project. Smart contracts are the base, and everything else runs on top of every single change.</p>
+<p class="wire-note"><em>Arsen is running a free live workshop, “Build Your Web3 Security System in the era of AI,” on Wednesday, 13 January at 17:00 CET. It is 90 minutes and covers his four-step system. <a href="https://x.com/arsen_bt/status/2137940732568883604" target="_blank" rel="noopener">Details and registration are in his X post</a>.</em></p>
 `
     },
   ]

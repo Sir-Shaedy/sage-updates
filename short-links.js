@@ -1,5 +1,6 @@
 window.SAGE_SHORT_LINKS = {
   "anthropic-umber-finch-scanner": "https://is.gd/CChFu7",
+  "arsen-web3-security-system-2027": "https://is.gd/hLyuZw",
   "bitcoin-pq-bips-p521-debate": "https://is.gd/fEhPBL",
   "bittensor-whitehat-disclosure": "https://is.gd/vmyma1",
   "china-banks-ai-payment-attacks": "https://is.gd/OLSBag",
