@@ -1478,16 +1478,22 @@ window.SAGE_UPDATES_DATA = {
       published: "2026-12-31",
       category: "X Updates",
       title: "He bought USDT on Bybit P2P. Months later, Nigerian police held him for 24 hours",
-      summary: "A Nigerian trader says he was detained for more than a day because a Bybit P2P vendor he bought from months earlier was later flagged for fraud. The case exposes the part of P2P nobody likes to talk about: your bank account is tied to a stranger's money trail.",
+      summary: "A Nigerian trader says he was detained for more than a day because a Bybit P2P vendor he bought from months earlier was later flagged for fraud, then said the matter was resolved after intervention by a senior police officer. The case exposes the part of P2P nobody likes to talk about: your bank account is tied to a stranger's money trail.",
       sources: [
         { label: "TAOFIQ (@Taofiq) thread on X (31 Dec 2026)", url: "https://x.com/Taofiq/status/2138700343898722802" },
-        { label: "@satizzlestmg post on X about the 24-hour detention (31 Dec 2026)", url: "https://x.com/satizzlestmg/status/2138584683583513031" }
+        { label: "@satizzlestmg post on X about the 24-hour detention (31 Dec 2026)", url: "https://x.com/satizzlestmg/status/2138584683583513031" },
+        { label: "@sxdiqcarter_ update on X: matter resolved (31 Dec 2026)", url: "https://x.com/sxdiqcarter_/status/2138693931126710621" }
       ],
       related: ["binance-1m-usdt-freeze-onchain-trace"],
       body: `
 <p>On 31 December 2026, a Nigerian X user known as <strong>TAOFIQ</strong> (@Taofiq) posted that the Nigerian police had arrested a man and held him in custody for more than 24 hours because he bought USDT on Bybit P2P months earlier. The man did not scam anyone, according to the post. He made a normal peer-to-peer trade, and the vendor he bought from is now being tracked for fraud. Police could not find the vendor, so they held the buyer instead.</p>
 <p>A separate post from @satizzlestmg, which drew 69,000+ views, named the detained trader as @sxdiqcarter_ and made the same point: he was arrested by proxy after trading on a registered platform with a registered Bybit vendor who is being investigated for fraud.</p>
 <p>Both posts say the trader was eventually released. Neither post includes an official police statement, a charge sheet, or a public response from Bybit. The account is a warning from the people involved, not a court record, but it describes a risk that every P2P trader carries.</p>
+
+<h2>The update: resolved, and a request to let it rest</h2>
+<p>Later on 31 December, @sxdiqcarter_ posted an update at 6:49 PM that drew about 452,000 views. He said the matter had been addressed and resolved through the timely intervention of <strong>DCP STATE CID PANTI</strong>. He thanked the DCP for listening and intervening, thanked everyone who tweeted about the case, and asked people to let the matter rest now that it was resolved.</p>
+<p>He also struck a conciliatory tone toward the police. He said he respects the Nigeria Police Force and recognises that, like every institution, it can have misunderstandings and situations that require intervention. His intention, he said, was never to discredit the institution but to express his experience.</p>
+<p>The replies were mostly relief, welcome-back messages, and jokes about the suddenly very formal English in the statement. Several commenters referenced Kirikiri, a well-known prison in Lagos, teasing that a short stay had improved his writing and character development. One user joked that since following him they had never seen him type English like that, while another simply said they were glad he was home.</p>
 
 <h2>How P2P turns a stranger's bank account into your problem</h2>
 <p><strong>P2P, or peer-to-peer, trading</strong> means the exchange matches a buyer and a seller, but the actual money moves directly between their bank accounts. The exchange handles the crypto escrow and verifies users through KYC. It is not the party sending or receiving the naira.</p>
