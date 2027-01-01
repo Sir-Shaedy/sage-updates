@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Post-quantum confidential tokens exist, and the bill is measured in kilobytes | The Sage Updates</title>
+  <meta name="description" content="A new Ethereum Research prototype called PQZ hides token amounts with lattice encryption and post-quantum proofs, plus a Privacy Pools-style anonymity set. The results are promising and unusually honest: sub-second native proving, tiny verifier times, 18 KB keys, 46 KB transfer proofs, and gas budgets that barely fit.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://sir-shaedy.github.io/sage-updates/share/pqz-post-quantum-confidential-tokens/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="The Sage Updates">
+  <meta property="og:title" content="Post-quantum confidential tokens exist, and the bill is measured in kilobytes">
+  <meta property="og:description" content="A new Ethereum Research prototype called PQZ hides token amounts with lattice encryption and post-quantum proofs, plus a Privacy Pools-style anonymity set. The results are promising and unusually honest: sub-second native proving, tiny verifier times, 18 KB keys, 46 KB transfer proofs, and gas budgets that barely fit.">
+  <meta property="og:url" content="https://sir-shaedy.github.io/sage-updates/share/pqz-post-quantum-confidential-tokens/">
+  <meta property="og:image" content="https://sir-shaedy.github.io/sage-updates/assets/social/pqz-post-quantum-confidential-tokens.png">
+  <meta property="og:image:secure_url" content="https://sir-shaedy.github.io/sage-updates/assets/social/pqz-post-quantum-confidential-tokens.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Post-quantum confidential tokens exist, and the bill is measured in kilobytes">
+  <meta property="article:published_time" content="2027-01-01">
+  <meta property="article:modified_time" content="2027-01-01">
+  <meta property="article:section" content="PQC Updates">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Post-quantum confidential tokens exist, and the bill is measured in kilobytes">
+  <meta name="twitter:description" content="A new Ethereum Research prototype called PQZ hides token amounts with lattice encryption and post-quantum proofs, plus a Privacy Pools-style anonymity set. The results are promising and unusually honest: sub-second native proving, tiny verifier times, 18 KB keys, 46 KB transfer proofs, and gas budgets that barely fit.">
+  <meta name="twitter:image" content="https://sir-shaedy.github.io/sage-updates/assets/social/pqz-post-quantum-confidential-tokens.png">
+  <meta name="twitter:image:src" content="https://sir-shaedy.github.io/sage-updates/assets/social/pqz-post-quantum-confidential-tokens.png">
+  <meta name="twitter:image:alt" content="Post-quantum confidential tokens exist, and the bill is measured in kilobytes">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Post-quantum confidential tokens exist, and the bill is measured in kilobytes", "description": "A new Ethereum Research prototype called PQZ hides token amounts with lattice encryption and post-quantum proofs, plus a Privacy Pools-style anonymity set. The results are promising and unusually honest: sub-second native proving, tiny verifier times, 18 KB keys, 46 KB transfer proofs, and gas budgets that barely fit.", "image": ["https://sir-shaedy.github.io/sage-updates/assets/social/pqz-post-quantum-confidential-tokens.png"], "datePublished": "2027-01-01", "dateModified": "2027-01-01", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://sir-shaedy.github.io/sage-updates/share/pqz-post-quantum-confidential-tokens/"}, "articleSection": "PQC Updates", "relatedLink": ["https://sir-shaedy.github.io/sage-updates/share/pqc-accounts-hegota/", "https://sir-shaedy.github.io/sage-updates/share/pqc-das-tighter-proof/"], "author": {"@type": "Organization", "name": "The Sage Updates"}, "publisher": {"@type": "Organization", "name": "The Sage Updates", "logo": {"@type": "ImageObject", "url": "https://sir-shaedy.github.io/sage-updates/sage-updates-logo.png"}}}</script>
+  <script>location.replace("../../#/wire/pqz-post-quantum-confidential-tokens");</script>
+</head>
+<body>
+  <main style="max-width:760px;margin:0 auto;padding:32px 20px;font-family:Georgia,serif;line-height:1.65;color:#181a1d;">
+    <article>
+      <p style="font-family:monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7d3c20;">PQC Updates &middot; 1 Jan 2027</p>
+      <h1 style="font-size:2.4rem;line-height:1.08;margin:12px 0 16px;">Post-quantum confidential tokens exist, and the bill is measured in kilobytes</h1>
+      <p style="font-size:1.1rem;color:#4f545b;">A new Ethereum Research prototype called PQZ hides token amounts with lattice encryption and post-quantum proofs, plus a Privacy Pools-style anonymity set. The results are promising and unusually honest: sub-second native proving, tiny verifier times, 18 KB keys, 46 KB transfer proofs, and gas budgets that barely fit.</p>
+      
+<p>On 1 January 2027, an Ethereum Research author posting as <strong>scaas</strong> published <strong>PQZ</strong>, a prototype for post-quantum confidential tokens and an anonymity pool on the EVM. The first line is an honest warning: this is unaudited research code, no audit has been done, and nothing of value runs on it. AI models reviewed parts of the code, found real defects, and those reviews are not an audit.</p>
+<p>The project is interesting because it attacks a problem most crypto privacy designs quietly ignore. On an EVM chain, token amounts are public. Today's confidential tokens use encryption and proofs built on discrete logarithms, and a quantum computer breaks those. Worse, a ciphertext posted on-chain stays there forever. An attacker can copy it today and decrypt it years later when quantum hardware arrives. PQZ wants token amounts that stay hidden even under that "harvest now, decrypt later" threat.</p>
+<p>The price of post-quantum privacy is size. A Zether-style token encrypts amounts with ElGamal over an elliptic curve, where a curve point takes a few dozen bytes. A PQZ key or ciphertext is about <strong>18 KB</strong>, and a proof is tens of kilobytes. The cost moves from computation to calldata and state.</p>
+
+<h2>How PQZ works</h2>
+<ul>
+  <li><strong>Encrypted amounts:</strong> balances and transfer amounts are encrypted with module-LWE, a lattice-based scheme. Ciphertexts can be added, so incoming payments accumulate on-chain. In a plain transfer, the sender and receiver are public, but the amounts are hidden.</li>
+  <li><strong>One proof per payment:</strong> each payment carries a zero-knowledge proof that the sender holds the key, the new ciphertexts are well formed, and the old balance equals the new balance plus the amount and fee. That proves nobody spends more than they hold.</li>
+  <li><strong>Two proof systems:</strong> <strong>PQZL</strong> is the lattice proof (LNP22, through a fork of IBM's LaZer library) and is small enough for transfers. <strong>PQZH</strong> is hash-based Ligero. It rests on different assumptions, serves as a fallback, and is the only one of the two that proves hash relations efficiently.</li>
+  <li><strong>An anonymity pool:</strong> a deposit becomes a leaf in a Merkle tree. A withdrawal proves it spends some leaf and publishes a <strong>nullifier</strong>, a one-time tag that stops the same leaf being spent twice. This is similar to Privacy Pools: you prove your withdrawal belongs to a set without revealing which deposit it came from. Pool proofs are hash-based and about 200 KB. The tree uses a new Poseidon2-layout hash over the ciphertext field.</li>
+  <li><strong>Post-quantum account signatures:</strong> accounts sign with ML-DSA or round-3 Falcon, not the final FIPS 206 Falcon.</li>
+  <li><strong>Verification choice:</strong> at deployment, proofs can be checked by a native EVM precompile (the setup measured here) or by a named off-chain verifier whose signed verdict the token accepts. The second option means trusting that verifier.</li>
+</ul>
+
+<h2>Measured results at the default parameter set</h2>
+<p>All numbers below use the default set n2304-kmax4096, on one thread of an AMD Ryzen 5 7235HS laptop CPU. The transfers and the hidden withdrawal include an auditor copy: a second encryption of the amount to an auditor key the token names. wasm32 is the browser path, measured under Node. Times are median and 99th percentile.</p>
+<ul>
+  <li><strong>Lattice transfer:</strong> 46,698 B proof. Native prover 0.78 / 3.01 s, wasm 3.39 / 15.5 s. Memory 79 MiB native, 84 MiB wasm. Native verifier 7.3 to 7.6 ms median, up to 8.4 to 12.6 ms p99, using 11 to 14 MB on the first call and under 2 MB after.</li>
+  <li><strong>Hash-based transfer:</strong> 247,896 B proof. Native prover 0.89 / 0.96 s, wasm 2.43 / 3.44 s. Memory 65 / 71 MiB. Native verifier 10.3 to 10.9 ms median, around 11.9 to 14.9 ms p99, 1.2 MB.</li>
+  <li><strong>Pool withdrawal, public amount:</strong> 185,644 B proof. Native prover 0.44 / 0.50 s, wasm 1.25 / 1.68 s. Memory 41 / 52 MiB. Native verifier 12.2 to 13.0 ms median and 13.5 to 17.1 ms p99, with a 58 MiB cache shared by all pool calls.</li>
+  <li><strong>Pool withdrawal, hidden amount:</strong> 228,008 B proof. Native prover 0.82 / 0.89 s, wasm 2.37 / 2.54 s. Memory 69 / 90 MiB. Native verifier 20.6 to 21.4 ms median and 22.5 to 24.5 ms p99.</li>
+</ul>
+<p>At the median, every proof takes under one second natively and under 3.5 seconds in wasm32, and never more than 100 MiB. The long tail on the lattice prover comes from rejection sampling: the prover retries until the proof leaks nothing. Prover times cover 30 proofs each, and verifier times cover 1,000 calls per input class through a stand-in precompile. The transfer verifier memory was measured at neighbouring parameter sets, not at the default. A phone was not measured.</p>
+
+<h2>Why the lattice proof is so much smaller than a STARK</h2>
+<p>The author also implemented the transfer statement in four proof systems and compared them at a smaller October 2026 parameter set (n2048-kmax1024, q = 2^42 - 215). Those numbers are not comparable to the table above, but the relative gap is striking:</p>
+<ul>
+  <li><strong>PQZL lattice:</strong> 42,768 B, 0.53 s prover, 63 MB, 8.9 ms native verifier.</li>
+  <li><strong>PQZH Ligero:</strong> 231 to 232 KB, 0.65 s, 43 MB, 10.8 ms.</li>
+  <li><strong>FRI + ZK STARK, proven:</strong> 622,448 B, 20.4 s, 2.82 GB, 19.1 ms.</li>
+  <li><strong>FRI + ZK STARK, conjectured:</strong> 340,431 B, 20.3 s, 2.82 GB, 15.5 ms.</li>
+  <li><strong>ZK WHIR:</strong> 1,948,901 B, 43.0 s, 2.42 GB, 46.5 ms.</li>
+</ul>
+<p>Against the STARK with proven soundness, the lattice proof is about 15 times smaller and Ligero about 2.7 times smaller. Both prove more than 30 times faster and use roughly 1/45 and 1/65 of the memory. The proof bytes alone hit a calldata floor of 2.74 million gas for PQZL and 14.78 to 14.88 million for Ligero, versus a 16.78 million gas transaction cap.</p>
+<p>The stated reason is not a benchmark result but an algebraic observation. The statements are linear algebra modulo q. Ligero takes F_q as its native field, so the rows stay linear as written. A Goldilocks STARK has to emulate arithmetic modulo q, which is expensive. STARKs still have advantages: native verify time is comparable to Ligero, and they scale better for large statements and recursion.</p>
+
+<h2>The gas bill on an EVM chain</h2>
+<p>The prototype measured on-chain costs with Forge and a stand-in precompile that burns the configured price, 4,716,000 gas for a transfer proof. The regular gas cap was 2^24 = 16,777,216 gas under EIP-7825 and EIP-8037.</p>
+<ul>
+  <li><strong>Lattice transfer:</strong> 46,698 bytes, about 7.0 million regular gas plus 21.97 million state gas. It fits the cap with about 9.8 million gas to spare.</li>
+  <li><strong>Hidden pool deposit, second step:</strong> 202,952 bytes, 13,015,960 regular gas, 881,280 state gas.</li>
+  <li><strong>Public-amount pool withdrawal:</strong> 185,644 bytes, 12,022,680 regular gas, 1,370,880 state gas.</li>
+  <li><strong>Hidden pool withdrawal, one transaction:</strong> 228,008 bytes, 16,325,528 regular gas, 22,985,190 state gas. It fits by only 451,688 gas.</li>
+</ul>
+<p>The hash-based transfer does not fit at the default set. At EIP-7976's proposed 64 gas per calldata byte, its proof alone has a 17.61 million gas floor. EIP-7976 and EIP-8037 are not on Ethereum mainnet yet. Pool transactions also exceed the 128 KiB that common clients accept into the public mempool. Each operation stores the proof hash in contract state, one slot, and that is included in the numbers.</p>
+<p>A pool withdrawal conserves value: amount, fee, and change add up to the note, and the change becomes a new leaf. A depositor can always take back their own deposit. Because pool proofs are near the calldata limit, a hidden-amount deposit takes two transactions, and a hidden withdrawal fits in one transaction only in some configurations. Much remains public: who deposited, the amounts of public deposits and withdrawals, the recipient's account, fees, and timing. An optional tax proof can show a hidden tax equals the token's stated rate, adding about 4,000 bytes and 0.7 million gas to a transfer.</p>
+
+<h2>Parameter sets and security estimates</h2>
+<p>Four parameter sets were analysed. The default is n2304-kmax4096. Core-SVP estimates for encryption are 136.1 classical / 124.3 quantum bits at the smallest set, 142.2 / 129.6 at the default, 145.7 / 132.7 at n2560-kmax16384, and 149.3 / 135.9 at n2816-kmax65536. The block size with worst-case hints is 443.92, 453.04, 458.60, and 475.09 respectively, against a target of 450.</p>
+<p>The smallest set misses the project's own hint target and is not recommended. The largest has no hash-based proofs and no pool, because its field lacks the structure their FFT and hash need. At the default set, the lattice proofs have a derived knowledge error of 2^-127.0 for the interactive protocol, and hash-based proofs 127.40 bits of soundness in the classical random-oracle model. Those are derived, not measured.</p>
+
+<h2>What went wrong, and what is still open</h2>
+<p>This is where the post earns trust. Rather than hiding the messy parts, the author lists them.</p>
+<ul>
+  <li><strong>Five bugs in LaZer:</strong> the team read LaZer's verifier line by line and wrote a second one. They found five defects, public issues 24, 25, 26, 28, and 31, all open in LaZer's tracker. The worst, issue 28, hashed two prover messages only after the challenges that check them. By their analysis, that made proofs forgeable for any statement. They wrote no forging tool. Issue 24 left soundness around 2^-84 instead of the stated 2^-127 at the older 2^42 modulus. Their fork fixes all five, and affected versions ran only on a test chain without value. Their first fix for issue 28 also missed a second part, which a reviewer's prover exposed by getting false responses accepted for a true statement.</li>
+  <li><strong>One bug in their own design:</strong> with several recipients and an auditor, every auditor copy used the same key, randomness, and coefficients. Anyone could read the differences between digits and tell decoys from real payments. An AI review caught it. The test suite was green.</li>
+  <li><strong>No external cryptography review yet:</strong> no cryptographer outside the project has reviewed the relations, the zero-knowledge Ligero variant, the pool hash, or the hint assumption.</li>
+  <li><strong>The hint assumption:</strong> one encryption randomness serves several recipients. A recipient who registers a malicious key learns linear forms in that randomness, called hints. The design assumes module-LWE remains hard with up to 96 adversarial perfect hints at the default set. The estimate is heuristic and gives that block size of 453.04, three units over the target of 450.</li>
+  <li><strong>Fiat-Shamir against quantum adversaries</strong> is assumed for both proof systems, not proved. There is no receipt from a live chain at these prices. On the off-chain verifier route, soundness equals trust in the named verifier.</li>
+</ul>
+
+<h2>What the author is asking reviewers</h2>
+<ul>
+  <li>Is "module-LWE with 96 or fewer adversarial perfect hints" a sound way to justify shared randomness against malicious recipient keys? Is there a better estimate for dual attacks with hints?</li>
+  <li>Would anyone review the width-16 x^3 Poseidon2-layout permutation over a 46-bit prime field, especially against algebraic and quantum attacks?</li>
+  <li>Calldata gas floor, not verification cost, decides what fits. At EIP-7976 prices a 248 KB hash-based proof is out, while a 228 KB proof fits with 0.45 million gas to spare. EIP-8288 would let a transaction depend on a proof instead of carrying it, but the draft still reserves its leanSTARK mode and names no other proof system. Could that path serve application proofs whose statements live in another field, or is a different calldata floor for bytes consumed by a precompile more realistic?</li>
+</ul>
+
+<h2>The bottom line</h2>
+<p>PQZ is not a product and does not pretend to be one. It is an unusually complete research artifact: specification, parameter sets, proof systems, pool design, measured prover and verifier costs, gas numbers, and a list of its own defects. The results suggest post-quantum confidential tokens are feasible on an EVM chain at the proof level, with median proving under a second on a laptop and verifier times in milliseconds.</p>
+<p>The catch is the bill. Post-quantum privacy is heavy: 18 KB keys and ciphertexts, tens of kilobytes per proof, roughly 200 KB for pool proofs, and transaction gas budgets that fit only because of proposed EIPs and careful engineering. If Ethereum wants confidential tokens that survive quantum computers, this is what the cost looks like in 2027. The useful next step is exactly what the author asks for: cryptographers trying to break it.</p>
+
+      <section><h2>Related posts</h2><ul><li><a href="https://sir-shaedy.github.io/sage-updates/share/pqc-accounts-hegota/">New locks, same address: how Ethereum plans to go post-quantum</a></li><li><a href="https://sir-shaedy.github.io/sage-updates/share/pqc-das-tighter-proof/">Can a quantum attacker sneak past Ethereum&#x27;s data checks? A tighter proof says no</a></li></ul></section>
+      <section><h2>Read more</h2><ul><li><a href="https://ethresear.ch/t/pqz-with-mlwe-lazer-and-ligero-post-quantum-confidential-tokens-and-an-anonymity-pool-for-the-evm-with-measured-prover-and-verifier-cost/26591" target="_blank" rel="noopener">Ethereum Research · PQZ with MLWE, LaZer and Ligero (scaas)</a></li><li><a href="https://ethresear.ch/u/scaas" target="_blank" rel="noopener">scaas on Ethereum Research</a></li><li><a href="https://github.com/dinhduongha/scaas" target="_blank" rel="noopener">Source repository · dinhduongha/scaas</a></li></ul></section>
+      <p><a href="../../#/wire/pqz-post-quantum-confidential-tokens">Open this post on The Sage Updates</a></p>
+    </article>
+  </main>
+</body>
+</html>
