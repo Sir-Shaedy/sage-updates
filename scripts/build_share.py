@@ -185,8 +185,8 @@ def build_share_page(post):
     published = post.get("published") or post.get("date", "")
     encoded_id = urllib.parse.quote(post_id, safe="")
     share_url = f"{SITE_URL}/share/{encoded_id}/"
-    canonical = f"{SITE_URL}/#/wire/{encoded_id}"
-    image_url = f"{SITE_URL}/assets/social/{encoded_id}.png?v=3"
+    canonical = share_url
+    image_url = f"{SITE_URL}/assets/social/{encoded_id}.png"
     redirect = f"../../#/wire/{encoded_id}"
 
     doc = f"""<!doctype html>
@@ -216,7 +216,6 @@ def build_share_page(post):
   <meta name="twitter:image" content="{esc(image_url)}">
   <meta name="twitter:image:src" content="{esc(image_url)}">
   <meta name="twitter:image:alt" content="{esc(title)}">
-  <meta http-equiv="refresh" content="0; url={esc(redirect)}">
   <script>location.replace({json.dumps(redirect)});</script>
 </head>
 <body>
@@ -256,7 +255,7 @@ def write_short_links(posts):
     for post in posts:
         post_id = post["id"]
         encoded_id = urllib.parse.quote(post_id, safe="")
-        target = f"{SITE_URL}/share/{encoded_id}/?v=3"
+        target = f"{SITE_URL}/share/{encoded_id}/"
         entry = cache.get(post_id)
         if not entry or entry.get("target") != target or not entry.get("short"):
             short = shorten_url(target)
