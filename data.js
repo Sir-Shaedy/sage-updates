@@ -24,14 +24,15 @@ window.SAGE_UPDATES_DATA = {
       technique: "Funds swept from depository contracts and solver wallets; root cause unconfirmed",
       audited: "unknown",
       auditor: "",
-      report: "",
-      source: "ZachXBT alert / Relay status page",
+      report: "https://x.com/RelayProtocol/status/2138923329113243961",
+      source: "ZachXBT alert / Relay status page and official X update",
       sourceUrl: "https://status.relay.link/",
-      notes: "Early and still developing. ZachXBT issued a community alert around 07:00-08:00 UTC on 1 January 2027 that Relay Protocol may have been exploited for about $10.9 million across EVM-compatible chains. Reports describe funds swept from Relay depository contracts and solver wallets into two addresses between roughly 06:42 and 08:35 UTC. Relay's status page says the service is paused across all supported chains while the team investigates; new swaps and bridges are unavailable. It is not yet confirmed whether the loss was primarily protocol liquidity or user funds, or what the root cause was (key compromise, smart contract issue, or another vector). Suspected addresses: 0x04dEa25b8661F1e88b769CF75BD3d33e776D811D and 0xF12f96d0F31614b8Da5853D8Ab8Bf80B2B8d6436. Estimates and details may change as the investigation develops. Until official updates are posted, avoid interacting with the protocol, review and revoke unnecessary token approvals, and ignore unsolicited claim or refund messages."
+      notes: "Early and still developing. ZachXBT issued a community alert around 07:00-08:00 UTC on 1 January 2027 that Relay Protocol may have been exploited for about $10.9 million across EVM-compatible chains. Reports describe funds swept from Relay depository contracts and solver wallets into two addresses between roughly 06:42 and 08:35 UTC. Relay's status page says the service is paused across all supported chains while the team investigates; new swaps and bridges are unavailable. In an X update on 1 January 2027, Relay said services remain paused across all supported chains, additional precautionary measures are in place, there is no confirmed timeline for restoration, and 'No user funds are at risk.' That claim has not been independently verified. It is not yet confirmed whether the loss was primarily protocol liquidity or user funds, or what the root cause was (key compromise, smart contract issue, or another vector). Suspected addresses: 0x04dEa25b8661F1e88b769CF75BD3d33e776D811D and 0xF12f96d0F31614b8Da5853D8Ab8Bf80B2B8d6436. Estimates and details may change as the investigation develops. Until official updates are posted, avoid interacting with the protocol, review and revoke unnecessary token approvals, and ignore unsolicited claim or refund messages."
     }
   ],
 
   ticker: [
+    { text: "Relay's day-one exploit spawned airdrop memes and skepticism over 'no user funds at risk'", url: "#/wire/relay-day-one-exploit-memes" },
     { text: "Taelin says Anthropic kept $100k after refusing his research prompts", url: "#/wire/taelin-anthropic-100k-refund-dispute" },
     { text: "Grego AI's 2026 wrapped: $4.1M in bounties and $726M in claimed value protected", url: "#/wire/grego-ai-2026-wrapped" },
     { text: "Anthropic's engineering lead apologizes for privacy mistakes as users push back", url: "#/wire/anthropic-privacy-apology-rahul-patil" },
@@ -716,6 +717,7 @@ window.SAGE_UPDATES_DATA = {
         { label: "SEAL 911 2025 review · @pcaversaccio (31 Dec 2025)", url: "https://x.com/pcaversaccio/status/2006304083238412583" },
         { label: "SEAL 911 2024 review · @pcaversaccio (31 Dec 2024)", url: "https://x.com/pcaversaccio/status/1874037752431358442" }
       ],
+      related: ["relay-day-one-exploit-memes"],
       body: `
 <p>Every year on 31 December, <strong>pcaversaccio</strong> posts the damage report for <a href="https://www.securityalliance.org/" target="_blank" rel="noopener">SEAL 911</a>, the volunteer emergency hotline for crypto hacks. The 2026 edition is blunt, and the numbers are not gentle. SEAL 911 handled roughly <strong>2,950 tickets</strong>, managed <strong>215+ war rooms</strong>, and says its work saved about <strong>$400 million</strong> in losses and proactive prevention.</p>
 <p>Those figures deserve a careful reading. The bigger story is not a single catastrophic exploit. It is a pattern: attackers are going after the keys, laptops, admin access, and software supply chain that sit around the contracts. And in the last quarter of 2026, AI agents became part of the attack tooling.</p>
@@ -1322,6 +1324,73 @@ window.SAGE_UPDATES_DATA = {
 <h2>The bottom line</h2>
 <p>Taelin's dispute is one customer's account, and the exact contract terms are not public. But the reaction is not hard to understand. A $100,000 prepayment that turns into one month of service and a refusal to refund the rest is the kind of story that makes every business buying AI access ask the same question: what exactly did we pay for?</p>
 <p>If the answer is "access to the platform, subject to change, with no refund", providers should say that before taking the money. If the answer is "a year of access to the models you chose", then stopping that service should come with a refund. The gap between those two answers is where the fight is happening.</p>
+`
+    },
+    {
+      id: "relay-day-one-exploit-memes",
+      priority: "important",
+      date: "2027-01-01",
+      published: "2027-01-01",
+      category: "X Updates",
+      title: "Relay was exploited on day one of 2027, and crypto coped in memes",
+      summary: "A suspected ~$10.9M exploit paused Relay Protocol on New Year's Day. While the team said services were paused and 'no user funds are at risk', X turned the first big hack of 2027 into airdrop jokes, bleak predictions, and a lot of coping.",
+      sources: [
+        { label: "Relay Protocol · official service update on X (1 Jan 2027)", url: "https://x.com/RelayProtocol/status/2138923329113243961" },
+        { label: "le.hl (@0xleegenz) · airdrop joke on X", url: "https://x.com/0xleegenz/status/2138928857134911731" },
+        { label: "Xeer (@Xeer) · day-one exploit reaction on X", url: "https://x.com/Xeer/status/2138915840447943138" },
+        { label: "wale.moca (@waleswoosh) · tier-1 hack thread on X", url: "https://x.com/waleswoosh/status/2138915984631369877" }
+      ],
+      related: ["seal-911-2026-report"],
+      body: `
+<p>Crypto did not get a quiet start to 2027. On 1 January, reports said <strong>Relay Protocol</strong> had been exploited for roughly <strong>$10.9 million</strong> across EVM-compatible chains. The service paused across all supported chains while the team investigated. Within an hour, X had turned the first notable hack of the year into a mix of airdrop jokes, doom predictions, and the kind of humour people use when the news feels too familiar.</p>
+<p>The serious details are still moving. Our <a href="https://sir-shaedy.github.io/sage-updates/#/hacks">2027 hacks ledger</a> has an entry for Relay marked under investigation, with the reported loss, suspected addresses, and official updates.</p>
+
+<h2>What we know so far</h2>
+<ul>
+  <li>ZachXBT issued a community alert around 07:00 to 08:00 UTC that Relay may have been exploited for about $10.9 million on EVM-compatible chains.</li>
+  <li>Reports describe funds swept from Relay depository contracts and solver wallets into two addresses between roughly 06:42 and 08:35 UTC.</li>
+  <li>Relay paused services across all supported chains. Its status page says new swaps and bridges are unavailable while the team investigates.</li>
+  <li>In an official X update, Relay said it had taken additional precautionary measures and was actively assessing the impact. It said there was no confirmed timeline for restoration and promised further updates.</li>
+  <li>Relay also said: <strong>“No user funds are at risk.”</strong></li>
+</ul>
+<p>What is not known yet: the exact root cause, whether the loss was mostly protocol liquidity or solver funds or something else, and when service returns.</p>
+
+<h2>“No user funds are at risk” and the immediate side-eye</h2>
+<p>The line “no user funds are at risk” is the kind of statement that should reassure users. On a day when explicit funds were reportedly swept out of depository contracts and solver wallets, it also invited immediate skepticism. The question is definitional: if solver liquidity and depository contracts are drained, whose money is that?</p>
+<p>There are ways the statement can be true. Relay is a swap and bridging protocol. User funds may move through solver wallets, but the stolen funds could be protocol-owned or solver-owned liquidity rather than customer deposits. Users may have no funds sitting in Relay at that moment, especially if the protocol is non-custodial or if the affected balances were inventory used to fill routes.</p>
+<p>There is also a reason to wait for details. “Not at risk” is a claim made while the incident is active, and the team itself said it was still assessing the impact. Without a breakdown of affected addresses and user vs protocol balances, the public has to take that sentence on trust. It may turn out to be accurate. At the moment, it is a promise rather than a proof.</p>
+<p>For users, the practical advice remains the same. Avoid interacting with the protocol until official updates land. Review and revoke unnecessary token approvals. Ignore unsolicited “claim” or “refund” messages, which are predictable during any paused protocol incident. Monitor Relay's official account and status page rather than screenshots or quote posts.</p>
+
+<h2>The timeline hit a nerve</h2>
+<p>The first reaction was disbelief that it happened so early. <strong>Xeer</strong> wrote that Relay seemed to be exploited and added: “first of many exploits in 2027. happy new year i guess.” In the replies, Xeer said “no breaks for hackers” and “literally. day 1.”</p>
+<p><strong>wale.moca</strong> called it “the first tier-1 crypto hack of 2027” and noted it happened on day one against one of his favourite platforms. When another user said scammers should chill because it was just the beginning, wale replied: “They did chill that's why they only took $11M and not $111M.” That captures the tone perfectly. The amount is enormous and the joke is that it could have been worse.</p>
+<p>Others pointed out that 2026 had already been brutal for security, and 2027 was starting with the same pattern. One reply said, “Year starts where 2026 ended.” Another asked whether crypto will ever learn the basics of security. A few admitted they use Relay every day, which made the news more personal than the usual “some protocol got hacked” headline.</p>
+
+<h2>The airdrop jokes</h2>
+<p>The strangest and funniest part of the reaction was the sudden belief that the stolen money was everyone's airdrop. There is no confirmed Relay token launch in the posts quoted here, but that did not stop the jokes.</p>
+<ul>
+  <li><strong>le.hl</strong> set the tone: “That $10M stolen supposed to be our airdrop btw.”</li>
+  <li><strong>stoner</strong> replied: “hacker was the only one eligible for that airdrop.”</li>
+  <li><strong>anon_sysop</strong> went one better: “first airdrop where nobody got flagged as a sybil.”</li>
+  <li><strong>dee_nftarmy</strong> framed it as a rejected token plan: “They refused to launch a token, a hacker said 'imma take my share'.”</li>
+  <li>Others asked whether the airdrop was gone, said there would be no airdrop this year at this rate, or simply posted “2027 w a banger news :(”.</li>
+</ul>
+<p>The joke works because crypto users have learned to expect a token or points program from infrastructure products, and the first big hack of the year arrived before any such payout. It is also a coping mechanism. If the loss is framed as “our airdrop”, the event feels like a collective robbery instead of a warning about security and counterparty risk.</p>
+
+<h2>The serious part under the jokes</h2>
+<p>Relay is not an obscure target. It is widely used by traders, arbitrage bots, and people moving assets across chains. That is why the reactions mixed genuine annoyance with humour. A popular protocol getting hit on New Year's Day is a reminder of how concentrated risk is: a single solver or depository compromise can touch many users even when every smart contract passed an audit.</p>
+<p>It also points at the gap between incident response and public clarity. Pausing the service quickly is good. Saying “no user funds are at risk” early is understandable, especially if the team believes it is true. But the claim will be measured against the on-chain trail. If the stolen funds turn out to be protocol inventory, the sentence holds. If any user funds are affected, the trust damage will be much larger because the reassurance came before the facts.</p>
+<p>That is why the memes matter. They are not evidence, but they show what users expect: fast pauses, clear answers, and a protocol that can explain exactly whose money was lost. The jokes will fade. The question of who swallowed the loss, and whether the “no user funds at risk” line survives contact with the data, will not.</p>
+
+<h2>What to watch next</h2>
+<ul>
+  <li><strong>Relay's next official update:</strong> root cause, affected addresses, and a timeline for restoring swaps and bridges.</li>
+  <li><strong>The fund breakdown:</strong> how much was protocol-owned liquidity, solver inventory, or user assets.</li>
+  <li><strong>On-chain movement:</strong> whether the suspected addresses move or split the funds, and whether any whitehat or law enforcement action follows.</li>
+  <li><strong>The recovery question:</strong> whether the team can cover the shortfall or reimburse solvers and users if losses go beyond protocol balances.</li>
+  <li><strong>The 2027 trend:</strong> Xeer predicted ten times as many exploits as 2026. That was a joke, but the first day did not argue him out of it.</li>
+</ul>
+<p>For now, Relay is paused and the investigation is live. The memes are funny. The unverified reassurance is not.</p>
 `
     },
   ]

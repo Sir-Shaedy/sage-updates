@@ -16,6 +16,7 @@ window.SAGE_SHORT_LINKS = {
   "pqc-das-tighter-proof": "https://is.gd/ZNosBU",
   "pqc-focil-transition": "https://is.gd/LwG9a3",
   "pqc-nist-standards": "https://is.gd/DvQZtL",
+  "relay-day-one-exploit-memes": "https://is.gd/uzkX20",
   "seal-911-2026-report": "https://is.gd/utJtwe",
   "taelin-anthropic-100k-refund-dispute": "https://is.gd/B4Emh6",
   "uncensored-llm-open-model-scene": "https://is.gd/NxVuBw",
