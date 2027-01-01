@@ -32,6 +32,7 @@ window.SAGE_UPDATES_DATA = {
   ],
 
   ticker: [
+    { text: "One tweet mapped the uncensored open-model race at the end of 2026", url: "#/wire/uncensored-llm-open-model-scene" },
     { text: "Relay Protocol paused after suspected ~$10.9M exploit; funds swept on EVM chains", url: "#/hacks" },
     { text: "Ethereum Research: what stays immutable if AI keeps breaking code? (29 Dec 2026)", url: "#/wire/pqai-smart-contracts-immutability" },
     { text: "SEAL 911 handled ~2,950 tickets in 2026; AI attack frameworks surged in Q4", url: "#/wire/seal-911-2026-report" },
@@ -947,6 +948,73 @@ window.SAGE_UPDATES_DATA = {
 <h2>The takeaway</h2>
 <p>The amount of ETH still on 0x00 is a small share of the network, but it is a large amount for the people who hold it. The fix is simple and one-way: convert to 0x01 now, optionally move to 0x02, and confirm the execution address before signing.</p>
 <p>Ethereum's post-quantum transition is not only about new signature schemes. It also means removing old formats that cannot survive the handover. 0x00 is the first big piece of legacy plumbing to go.</p>
+`
+    },
+    {
+      id: "uncensored-llm-open-model-scene",
+      priority: "standard",
+      date: "2027-01-01",
+      published: "2026-12-31",
+      category: "X Updates",
+      title: "The best uncensored LLM depends on what you can actually run",
+      summary: "A casual question from Charly Wargnier turned into a snapshot of the late-2026 open-model scene: abliterated Qwen4 builds, GLM-5.3 Flash variants, DeepSeek V4.1 Flash uncensored models, and a widening split between local and API use.",
+      sources: [
+        { label: "X thread by @DataChaz · best uncensored LLM right now? (31 Dec 2026)" },
+        { label: "Qwen4-35B-A3B-OBLITERATED-MTP-GGUF on Hugging Face", url: "https://huggingface.co/sunkencity/Qwen4-35B-A3B-OBLITERATED-MTP-GGUF" },
+        { label: "Spellbreak open-weight model collections", url: "https://spellbreak.ai" }
+      ],
+      body: `
+<p>On 31 December 2026, <strong>Charly Wargnier</strong> (@DataChaz) asked a short question on X: "best uncensored LLM right now? asking for a friend." Within about a day it had roughly 107 likes, 4 reposts, 97 bookmarks, 43 replies, and over 32,000 views. The post was casual. The reply thread was a surprisingly useful map of where open-weight models stood at the start of 2027.</p>
+<p>Wargnier is an open-source advocate and former Snowflake and Streamlit data scientist with close to 186,000 followers. He has spent years promoting practical AI tools and local, private setups, including the open-source <code>all-uncensored-ai</code> project for picking models that fit a user's hardware. When someone with that track record asks a low-effort question, the replies become a community poll. Nobody needed to crown a winner. The crowd did it by arguing.</p>
+
+<h2>What "uncensored" means here</h2>
+<p>In the local open-weight scene, "uncensored" usually means a model with fewer hard refusals. It does not mean the model has no guardrails, and it does not guarantee factual accuracy. Most of these builds come from one of two methods:</p>
+<ul>
+  <li><strong>Abliteration:</strong> editing the weights to weaken directions associated with refusal behaviour. Good abliteration aims to leave reasoning and coding ability intact.</li>
+  <li><strong>Fine-tuning:</strong> retraining on data that discourages refusals while trying to preserve general capability. Community collections and API "house" builds often take this route.</li>
+</ul>
+<p>Both are a trade-off. Removing refusal behaviour can change model personality, reduce reliability on safety-sensitive tasks, and sometimes dent reasoning or instruction following. That is why the useful question is not only "how many refusals?" but "what still works after the refusals are reduced?"</p>
+
+<h2>What the replies recommended</h2>
+<p>The thread mixed serious answers, project promotion, and jokes. Three concrete recommendations stood out.</p>
+
+<h3>1. Qwen4-35B-A3B-OBLITERATED-MTP-GGUF</h3>
+<p>A reply from @sunkencity999 highlighted a community build of Qwen4-35B-A3B with 25,000+ downloads. The pitch: "zero refusals," a restored multi-token prediction (MTP) head for faster speculative decoding, and a vision adapter.</p>
+<p>The model card describes an abliterated version of the Qwen4-35B-A3B MoE model with the official MTP head re-integrated. MTP lets the model draft several tokens ahead so decoding can move faster, especially on code. The repo ships Q8_0 and Q4_K_M GGUF files and reports better draft acceptance rates on Python generation. It is a good example of why local releases are getting more practical. A 35B-total mixture-of-experts model with about 3B active parameters is designed to run faster than a dense model of the same size, and GGUF quantization brings it closer to consumer hardware.</p>
+
+<h3>2. Spellbreak collections</h3>
+<p>Later replies pointed to <strong>Spellbreak</strong>, a family of uncensored open-weight releases focused on keeping reasoning, voice, and low hallucination while cutting refusals. The collections cover models such as Qwen4-35B-A3B, Gemma variants, and others, with files in GGUF, MLX, FP8, and NVFP4 formats.</p>
+<p>Spellbreak emphasises held-out evaluations such as ReasonParity and VoiceParity, and reports very low refusal rates on its own benchmarks compared with the base models. Those numbers are worth reading carefully, because "held-out" still means a benchmark the project chose. Still, the project reflects a maturing trend: less ad hoc abliteration, more repeatable release pipelines with evaluation claims attached. The collections live under the Spellbreak organisation on Hugging Face and at spellbreak.ai.</p>
+
+<h3>3. Huihui-GLM-5.3-Flash-abliterated-GGUF</h3>
+<p>One reply recommended this build for multi-GPU setups, for example two RTX 6000 Pro cards, citing strong coding and decision-making performance. It is an abliterated version of Z.ai's GLM-5.3 Flash, a roughly 320B-total model with about 18B active parameters, a 1M-token context window, and multimodal support.</p>
+<p>Huihui-style abliterations typically edit only selected layers or refusal-related directions rather than stripping behaviour everywhere. Multiple quantizations exist, but high-quality quants need substantial memory. This is the other end of the local market: not a laptop model, but a serious workstation or multi-GPU build with an API-sized context window.</p>
+
+<p>The rest of the replies were less actionable. Some joked with answers like "IBM Bob," others pointed at various Gemma "Heretic" or uncensored variants, and several asked what hardware the poster actually had. That last question is the real one.</p>
+
+<h2>The wider landscape in early January 2027</h2>
+<p>The thread did not happen in a vacuum. Several leaderboards and provider catalogs, including OpenUncensored, uncensoredllm.ai, modelgrep, and Overchat-style refusal tests, were tracking the same families. A few patterns repeated across them:</p>
+<ul>
+  <li><strong>DeepSeek V4.1 Flash Uncensored and RSI variants</strong> were frequently ranked near the top for the combination of low refusal rates, retained intelligence and coding ability, speed, and cost. Blended prices on some hosts were often well under $1 to $2 per million tokens.</li>
+  <li><strong>GLM-5.3 and GLM-5.3 Flash uncensored or abliterated builds</strong> were popular for 1M-token context, multimodal support, and strong performance per dollar. Some API providers reported them among their highest-volume uncensored models.</li>
+  <li><strong>Qwen4-series abliterations, especially 35B-A3B, plus Gemma and Spellbreak variants</strong> were the go-to local choices. Efficient MoE designs and good GGUF and MLX quants let them fit on 24 to 64 GB machines if quantized sensibly.</li>
+</ul>
+<p>The methods are now standard: directional abliteration, targeted fine-tunes, and hosted house builds. The leaderboards vary because they measure different things. Some focus on refusal rates on sensitive or dual-use prompts. Others add retained knowledge, reasoning, agentic reliability, speed, and price. Results depend heavily on the exact prompts and the provider serving the model. Still, DeepSeek Flash and GLM Flash lines repeatedly showed up as strong all-rounders for users who want fewer hard refusals without giving up too much benchmark performance.</p>
+
+<h2>Why people want these models</h2>
+<p>The demand is easy to understand:</p>
+<ul>
+  <li><strong>Local and private inference:</strong> keeping data on your own machine, working offline, and avoiding per-token costs.</li>
+  <li><strong>Creative and unrestricted writing:</strong> fiction, roleplay, and other tasks where default model tuning often gets in the way.</li>
+  <li><strong>Agent workflows:</strong> long-running automation where unexpected refusals can break a chain of tasks.</li>
+  <li><strong>Research and testing:</strong> studying how alignment changes model behaviour, including its failure modes.</li>
+</ul>
+<p>Hardware is still the practical filter. High-quality larger models favour multi-GPU rigs or high-RAM Apple Silicon machines. Smaller abliterated Qwen and Gemma builds, or an API route, lower the barrier. That is why "best" has no single answer. The right model depends on VRAM or RAM, whether local control matters more than convenience, and how much refusal reduction is worth relative to coding and reasoning quality.</p>
+
+<h2>What to watch, and what to be careful about</h2>
+<p>Community model cards and leaderboards are useful signals, not independent proof. Download counts can be inflated by curiosity. "Zero refusals" is a claim about a test set, not a universal property. Quantization changes output quality. And removing refusal behaviour can raise legal, ethical, and safety risks depending on how the model is used and where it is deployed.</p>
+<p>For anyone choosing a model, the practical method is boring and effective: test on your own tasks, check the licence, verify who produced the weights, and compare against the base model. Also expect the landscape to move within weeks. The end-of-2026 snapshot already shows a mature, fast-moving open-weight ecosystem where abliteration and targeted fine-tuning are normal production methods rather than one-off experiments.</p>
+<p>The short answer from the thread: there is no single best uncensored LLM. There is a shortlist, a hardware constraint, and a trade-off between freedom, quality, and trust.</p>
 `
     },
   ]

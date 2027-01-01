@@ -13,6 +13,7 @@ window.SAGE_SHORT_LINKS = {
   "pqc-focil-transition": "https://is.gd/92zZ6w",
   "pqc-nist-standards": "https://is.gd/lxt09J",
   "seal-911-2026-report": "https://is.gd/hvrGL7",
+  "uncensored-llm-open-model-scene": "https://is.gd/a3b9OU",
   "vercel-pqc-response": "https://is.gd/cV6DVR",
   "web3-pqc-roundup": "https://is.gd/ISkjBZ"
 };
