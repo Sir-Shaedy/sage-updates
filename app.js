@@ -637,6 +637,23 @@
   }
 
   /* ---------- Wire list ---------- */
+  var READ_KEY = "sage-updates-read-v1";
+
+  function loadRead() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(READ_KEY) || "[]");
+      return Array.isArray(raw) ? raw : [];
+    } catch (e) { return []; }
+  }
+
+  function markRead(id) {
+    var list = loadRead();
+    if (list.indexOf(id) === -1) {
+      list.push(id);
+      try { localStorage.setItem(READ_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+  }
+
   function renderWire() {
     var items = (DATA.wire || []).slice().sort(compareWirePosts);
     var cats = ["All"].concat(DATA.wireCategories || []);
@@ -650,6 +667,7 @@
       if (activePriority !== "All" && priorityInfo(x.priority).key !== activePriority) return false;
       return true;
     });
+    var readList = loadRead();
 
     app.innerHTML =
       '<section class="page-hero">' +
@@ -675,10 +693,13 @@
           ? '<div class="wire-cards">' + shown.map(function (x) {
               var source = (x.sources && x.sources[0] && x.sources[0].label) || x.source || "The Sage Updates";
               var pi = priorityInfo(x.priority);
+              var wasRead = readList.indexOf(x.id) !== -1;
             return (
-                '<a class="wire-card priority-' + pi.key + '" href="#/wire/' + encodeURIComponent(x.id) + '">' +
+                '<a class="wire-card priority-' + pi.key + (wasRead ? " is-read" : "") + '" href="#/wire/' + encodeURIComponent(x.id) + '"' +
+                  (wasRead ? ' aria-label="' + escHtml(x.title) + ' (already read)"' : "") + '>' +
                   '<div class="wire-card-top"><span class="wire-card-cat">' + escHtml(x.category) + "</span>" +
                     '<span class="priority-badge ' + pi.key + '">' + pi.label + "</span>" +
+                    (wasRead ? '<span class="read-badge">Read</span>' : "") +
                   "</div>" +
                   "<h2>" + escHtml(x.title) + "</h2>" +
                   "<p>" + escHtml(x.summary) + "</p>" +
@@ -732,6 +753,7 @@
     var idx = items.findIndex(function (x) { return x.id === id; });
     if (idx === -1) { location.hash = "#/wire"; return; }
     var p = items[idx];
+    markRead(p.id);
     var prev = idx > 0 ? items[idx - 1] : null;
     var next = idx < items.length - 1 ? items[idx + 1] : null;
 

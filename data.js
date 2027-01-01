@@ -317,10 +317,12 @@ window.SAGE_UPDATES_DATA = {
       title: "The critical report that got patched and then got ghosted",
       summary: "A security researcher says they reported a way to shut down Bittensor's live network in May 2026. The team patched production quickly, but the researcher says there was no bounty, no public credit, and no reply when they asked.",
       sources: [
-        { label: "X post by @trust__90 (screenshots dated 10 and 11 May 2026)", url: "https://x.com/trust__90/status/2138354051896996351" }
+        { label: "X post by @trust__90 (screenshots dated 10 and 11 May 2026)", url: "https://x.com/trust__90/status/2138354051896996351" },
+        { label: "Bittensor postmortem (31 Dec 2026)", url: "https://x.com/bittensor/status/2138712987007340704" }
       ],
       body: `
 <p>A security researcher, posting on X as <strong>@trust__90</strong>, says they found a way to shut down <a href="https://bittensor.com/" target="_blank" rel="noopener">Bittensor</a>'s live network earlier this year. In May 2026 they tried to report it privately. According to their write-up, the code was patched, but they never got a bounty, never got public credit, and never heard back after asking.</p>
+<p><strong>Update (31 December 2026):</strong> Bittensor has published its own postmortem on X. It is linked in the sources below for comparison. The account below is still the researcher's version as reported in the original post.</p>
 
 <h2>Think of the main breaker</h2>
 <p>Imagine you find a way to switch off every streetlight in a city from one hidden breaker. If you are a good person, you do not flip it. You tell the city so they can lock the box before someone with bad intentions finds it. That is a <strong><a href="https://en.wikipedia.org/wiki/White_hat_(computer_security)" target="_blank" rel="noopener">whitehat disclosure</a></strong>.</p>
