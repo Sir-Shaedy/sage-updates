@@ -1,0 +1,614 @@
+window.SAGE_UPDATES_DATA = {
+  wireCategories: ["PQC Updates", "Bug Bounty Updates", "Research", "X Updates"],
+
+  // Wire post priority: "critical" | "important" | "standard"
+
+
+  // Sector taxonomy used by CertiK-style monthly reports.
+  sectors: ["CEX", "DeFi", "Mainnet", "Bridge", "Wallet"],
+
+  // Curated 2027 hacks. Add one object per incident. Copy from SlowMist, CertiK,
+  // Rekt, or a project postmortem, then rewrite in plain English.
+  // Required: date (YYYY-MM-DD), project, chain, amount, cause, sector.
+  // sector: "CEX" | "DeFi" | "Mainnet" | "Bridge" | "Wallet"
+  // chain: "Ethereum" or ["Ethereum", "Arbitrum"]
+  // audited: "yes" | "no" | "partial" | "unknown"
+  hacks: [],
+
+  ticker: [
+    { text: "US government urges faster post-quantum migration (30 Dec 2026)", url: "#/wire/gov-pqc-migration-statement" },
+    { text: "Bittensor whitehat report: production patched, no bounty, no credit", url: "#/wire/bittensor-whitehat-disclosure" },
+    { text: "Immunefi founder's 2027 predictions: more hacks, more AI, no quantum break yet", url: "#/wire/mitchell-2027-predictions" },
+    { text: "Vercel: hybrid post-quantum TLS already on by default for customers", url: "#/wire/vercel-pqc-response" },
+    { text: "Chinese banks bring back manual checks after AI-assisted payment fraud", url: "#/wire/china-banks-ai-payment-attacks" },
+    { text: "Microsoft launches a cheaper security AI model: MAI Cyber 2 Flash", url: "#/wire/microsoft-mai-cyber-flash" },
+    { text: "Anthropic sued over hidden Claude Desktop scanner called Umber Finch", url: "#/wire/anthropic-umber-finch-scanner" },
+    { text: "The 2027 hacks ledger is live and curated by hand", url: "#/hacks" },
+    { text: "Four ways to give Ethereum post-quantum accounts, in plain English", url: "#/wire/pqc-accounts-hegota" },
+    { text: "Why post-quantum data availability needed a tighter proof", url: "#/wire/pqc-das-tighter-proof" },
+    { text: "FOCIL after quantum: the problem is the size of the envelopes", url: "#/wire/pqc-focil-transition" },
+    { text: "NIST's post-quantum standards without the jargon", url: "#/wire/pqc-nist-standards" }
+  ],
+
+  wire: [
+    {
+      id: "pqc-accounts-hegota",
+      priority: "important",
+      date: "2027-01-01",
+      published: "2026-11-27",
+      category: "Research",
+      title: "Changing your account lock without changing your house number",
+      summary: "Ethereum wants users to switch to post-quantum locks without moving to a new address. Four prototypes show how to carry the new, much bigger signatures, and why the simple version should ship first.",
+      sources: [
+        { label: "Ethereum Research · Ivan Litteri", url: "https://ethresear.ch/t/paths-to-post-quantum-execution-in-hegota-an-experimental-comparison/26304" }
+      ],
+      body: `
+<p>Think of your Ethereum account as a house. The address is the house number. The private key is the front door key. A big enough quantum computer could one day copy that key, so Ethereum needs a new kind of lock.</p>
+<p>Normally changing a lock means moving to a new house with a new address. The next upgrade after Glamsterdam, called <strong>Hegotá</strong>, is meant to let you change the lock while keeping the same house number. Your address, your code, and your stored data stay the same. Only the rule that says "this is really the owner" changes.</p>
+
+<h2>The new lock is much bigger</h2>
+<p>The candidate new lock is called <strong><a href="https://en.wikipedia.org/wiki/SPHINCS%2B" target="_blank" rel="noopener">leanSPHINCS</a></strong>. It is a post-quantum signature scheme. A signature is like a tamper-proof wax seal that proves you approved a message. The problem is size: an old signature is tiny, while one <a href="https://en.wikipedia.org/wiki/SPHINCS%2B" target="_blank" rel="noopener">leanSPHINCS</a> seal is about <strong>7,740 bytes</strong>, roughly forty times bigger. One seal fits in a transaction. Thousands of them make blocks and network messages much heavier.</p>
+
+<h2>Helpers that let your house change its lock</h2>
+<p>Three proposals make the move possible. <strong><a href="https://eips.ethereum.org/EIPS/eip-8298" target="_blank" rel="noopener">EIP-8298 (SETCODEFROM)</a></strong> lets a house swap its door-check code while keeping the same address. <strong><a href="https://eips.ethereum.org/EIPS/eip-8151" target="_blank" rel="noopener">EIP-8151</a></strong> turns off the old key check after the swap, so the old key cannot keep spending. <strong><a href="https://eips.ethereum.org/EIPS/eip-8141" target="_blank" rel="noopener">EIP-8141 frame transactions</a></strong> let an account decide how it wants to check approval.</p>
+
+<h2>Two ways to prove you approved something</h2>
+<p>A <strong>claim</strong> is a note that says "this key approved this message." A <strong>witness</strong> is the evidence that makes the note true.</p>
+<ul>
+  <li>In <strong>M1</strong>, every transaction carries its own wax seal. This is the simple version and the minimum useful deliverable for Hegotá.</li>
+  <li>In <strong>M2</strong>, a block builder collects many notes and gets one notarized master receipt that covers them all. The individual seals still travel around the waiting room, but the block only carries the master receipt.</li>
+</ul>
+
+<h2>Four ways to attach the evidence</h2>
+<ul>
+  <li><strong>A1 (EIP-8504):</strong> add a separate envelope called a PROOF frame that points to the evidence. The normal signature list stays as it is.</li>
+  <li><strong>A2 (inline PROOF frames):</strong> write the signature directly inside the transaction's PROOF frame. This needed the least new code to start and needed no consensus-layer change in M1.</li>
+  <li><strong>A3 (extended signature list):</strong> add a new row to the existing signature list and keep the evidence in a separate place.</li>
+  <li><strong>A4 (declarative claims):</strong> put a versioned claims list and a witness box in the transaction body. This needed the smallest change when moving from M1 to M2 and did not change the payload shape twice.</li>
+</ul>
+
+<h2>What the tests showed, without the spreadsheet</h2>
+<ul>
+  <li><strong>M1 is big but usable.</strong> A block could fit roughly 270 to 385 transfers when every transfer carries its own seal. One design stopped at 270 because of a 2 MiB evidence limit while most of the gas budget was still unused.</li>
+  <li><strong>M2 fits thousands.</strong> With one master receipt per block, some designs fit around 3,000 to 3,600 transfers. One design stayed at 385 because its pricing rule kept charging for the original seals even after they were removed.</li>
+  <li><strong>Making the master receipt is slow.</strong> The prover handled about 400 signatures per second. A one-second budget covers about 400 signatures. This is why M1 should ship first and aggregation should stay optional.</li>
+  <li><strong>Keep the receipt number stable.</strong> In the A2 prototype, removing the inline signature changed the transaction's hash. A stripped transaction could not go back into the waiting room after a chain reorganization. The other three designs kept the same hash from M1 to M2, which is much safer for trackers and wallets.</li>
+  <li><strong>Moving house worked in all four.</strong> Every design kept the same account code and storage, rejected the old ECDSA key and a wrong post-quantum key, and accepted the new key.</li>
+</ul>
+
+<h2>What happens next</h2>
+<p>Ship native post-quantum accounts in Hegotá first. The four designs all let you change your lock once and keep your house. The remaining choice is mostly about which design is easiest to build now and cleanest for the later steps. The hardest shared jobs are bounding how long the builder's master receipt takes, pricing big evidence fairly, and keeping aggregation optional so small builders are not locked out.</p>
+`
+    },
+    {
+      id: "pqc-focil-transition",
+      priority: "standard",
+      date: "2027-01-01",
+      published: "2026-11-25",
+      category: "Research",
+      title: "Can a 16-neighbor watch list survive much bigger envelopes?",
+      summary: "Ethereum's anti-censorship inclusion lists keep working after the quantum upgrade. The trouble is size: post-quantum seals and master receipts are huge, and the network has only a few seconds to pass the lists around.",
+      sources: [
+        { label: "Ethereum Research · Jihoon Song", url: "https://ethresear.ch/t/focil-and-ethereums-pq-transition/26292" }
+      ],
+      body: `
+<p>Imagine a street where packages are left at a shared front door in a public waiting room. To stop one delivery driver from ignoring certain packages, 16 watchful neighbors each write a shopping list of the packages they can see. The driver must pick up those packages. If the driver ignores a list, the neighbors can reject the delivery and ask for another one. That is <strong><a href="https://eips.ethereum.org/EIPS/eip-7805" target="_blank" rel="noopener">FOCIL</a></strong>, Ethereum's inclusion list idea.</p>
+<p>The research asks one simple question: does this watch list still work after Ethereum switches to post-quantum locks? The short answer is yes, with one practical catch. The catch is the size of the paper.</p>
+
+<h2>Why quantum makes the lists heavy</h2>
+<p><a href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener">Post-quantum signatures</a> are like giant wax seals. An old signature is small. A new one can be thousands of bytes. Each list has a limit of 8 KiB for transactions, so one list can hold only about one transaction with a large seal. Later, the driver can replace many seals with one notarized master receipt, but that receipt itself is hundreds of kilobytes and takes real computing time to make.</p>
+
+<h2>The numbers, as everyday traffic</h2>
+<p>All 16 lists must reach other nodes before a deadline nine seconds into each slot. In practice the neighbors send them two or three seconds before the deadline.</p>
+<ul>
+  <li><strong>Old-style <a href="https://en.wikipedia.org/wiki/BLS_digital_signature" target="_blank" rel="noopener">BLS</a> seals:</strong> 16 lists need about 0.54 Mbit/s over a two-second window. That is light traffic, about the same as normal validator vote bundles.</li>
+  <li><strong>Raw <a href="https://en.wikipedia.org/wiki/XMSS" target="_blank" rel="noopener">leanXMSS</a> seals:</strong> 16 lists need about 0.68 Mbit/s over two seconds. Still light, below the 0.84 Mbit/s of current vote bundles on one fork.</li>
+  <li><strong>Master receipts:</strong> 16 lists need about 21.44 Mbit/s over two seconds, or 14.29 Mbit/s even with a full three seconds. That is like streaming several high-definition videos at once. It is far beyond the other traffic and hard to fit in the window.</li>
+</ul>
+<p>For comparison, receiving a full block payload with a high gas limit needs around 1.5 Mbit/s. Raw seals fit near that level. Master-receipt lists do not.</p>
+<p>There is another load coming: post-quantum validator votes and their bundles may need much more bandwidth than today's votes. That problem is still being researched and may be hard to solve even without the watch lists.</p>
+
+<h2>Ideas for making master-receipt lists fit</h2>
+<ul>
+  <li><strong>Give the lists one extra slot.</strong> Instead of a few seconds, the lists get about 12 extra seconds. Traffic falls to roughly 2.86 to 3.30 Mbit/s. The cost is delay: some packages may be stale, and the inclusion promise arrives one slot later.</li>
+  <li><strong>Use 8 neighbors instead of 16.</strong> That halves the traffic. Fewer watchful neighbors means a weaker anti-censorship promise, but weaker is still better than none.</li>
+  <li><strong>Change how consensus is split.</strong> A proposed design called <a href="https://ethresear.ch/t/focil-and-ethereums-pq-transition/26292" target="_blank" rel="noopener">decoupled consensus</a> separates the "is the data here?" chain from the finality system. That could spread traffic over time.</li>
+  <li><strong>Shrink fights.</strong> If neighbors publish conflicting lists, traffic can double. A small proof showing the two conflicting signed headers could replace both lists and save bandwidth.</li>
+</ul>
+
+<h2>Building and checking a block</h2>
+<p>With raw seals, the block builder simply checks each transaction's seal as it does today. Checking a post-quantum seal is slower than checking an old one, but still fast, and only a few fit per list.</p>
+<p>With master receipts, the builder checks one receipt per list, at most 16, which can be done in parallel. If a receipt is bad, the builder ignores only the transactions that depend on it and still processes the rest. Building the block's own master receipt takes about two or three seconds, which still needs benchmarks.</p>
+
+<h2>Who makes sure the lists are respected?</h2>
+<p>In today's proof-of-stake Ethereum, fork choice can reject a block that ignored a valid list. Under the newer post-quantum consensus design that rule is still being written. One idea is to let the committee of the "available chain" enforce the lists. Including FOCIL in that design discussion early could make the final system cleaner.</p>
+
+<h2>The takeaway</h2>
+<p>Inclusion lists can already carry post-quantum transactions while old and new locks coexist. Lists with raw leanXMSS seals look workable. Lists with master receipts need more time or fewer neighbors. Either way, the change is an add-on, not a rebuild.</p>
+`
+    },
+    {
+      id: "pqc-das-tighter-proof",
+      priority: "important",
+      date: "2027-01-01",
+      published: "2026-11-24",
+      category: "PQC Updates",
+      title: "Checking a library's backup with random page pulls",
+      summary: "A post-quantum version of Ethereum's data availability check got a much stronger security proof. One extra receipt removes a big weakness. Lean checked the math, and the cost is slower proving.",
+      sources: [
+        { label: "Ethereum Research · Benedikt Wagner", url: "https://ethresear.ch/t/post-quantum-das-with-improved-provable-security/26285" },
+        { label: "Earlier Lean proof for PQ-DAS", url: "https://ethresear.ch/t/formally-verified-security-for-pq-das-leanda/25746" },
+        { label: "Lean code", url: "https://github.com/b-wagn/fv-pq-da/tree/tighterscheme" }
+      ],
+      body: `
+<p>Imagine a library promises it has stored a full backup of every book. You do not want to walk every shelf. Instead, you pull a few random pages from the catalogue and ask the librarian to show them. If the librarian can produce every page you ask for, you become confident the full backup exists. That is <strong>data availability sampling</strong>.</p>
+<p>Ethereum uses this idea so validators can check that rollup data was published without downloading all of it. The current cryptography would not survive a quantum computer, so researchers are building a post-quantum version called <strong>PQ-DAS</strong>. This update fixes a weakness in its security proof.</p>
+
+<h2>The pieces, in library terms</h2>
+<ul>
+  <li><strong>Erasure code:</strong> a clever way to write the books with extra copies of puzzle pieces, so a few missing pieces can still be rebuilt.</li>
+  <li><strong>Codeword:</strong> one complete, valid shelf of those puzzle pieces. A random pile of pages is not a valid shelf.</li>
+  <li><strong>Vector commitment:</strong> a short fingerprint of every page on the shelf. Later you can open a single page and prove it matches the fingerprint.</li>
+  <li><strong>SNARK:</strong> a short receipt that proves a hidden fact is true without showing all the pages.</li>
+  <li><strong>Code-binding:</strong> the property we want. A dishonest librarian must not be able to show pages that fail to match any valid shelf.</li>
+</ul>
+
+<h2>How the earlier design worked</h2>
+<p>The librarian makes a fingerprint of the shelf and gets a random quiz from a hash of that fingerprint. The quiz is a cheap check: it looks at a few spots and asks "does this look like a valid shelf?" A <a href="https://en.wikipedia.org/wiki/Non-interactive_zero-knowledge_proof" target="_blank" rel="noopener">SNARK receipt</a> proves the shelf passes the quiz, without proving it is an exact valid shelf.</p>
+<p>That shortcut caused trouble. A cheating librarian sees the quiz before writing its fake shelf. It can craft a shelf that passes the quiz by luck. In security proofs, the only way around this was to replay the attack with a fresh quiz, hoping to catch two different fake shelves. Replaying costs luck twice, and the probability of that is roughly the attacker's chance squared. That creates a square-root penalty in the proof.</p>
+
+<h2>Why the penalty matters</h2>
+<p>The old proof said attackers need many hash guesses to win, but the square-root penalty made the guarantee fade much sooner than it should. With a 128-bit lock, the proof stopped saying anything useful near 85 bits of attacker work. Think of a 128-bit lock that the proof can only defend as if it were an 85-bit lock. That is a big drop.</p>
+
+<h2>The fix: ask for a receipt before the quiz</h2>
+<p>The repair is easy to say. Ask the librarian to hand over a small receipt that says "I know a shelf that matches this fingerprint" before the random quiz is chosen. Then feed that receipt into the hash that picks the quiz.</p>
+<p>Now the fake shelf has to be fixed before the quiz exists. The quiz's false-positive chance applies honestly. If the final shelf differs from the preliminary one, the librarian has opened one fingerprint to two different shelves, which breaks the commitment. If they match, the shelf really was fixed early, so the small false-positive chance is enough. No replay is needed, so the square-root penalty disappears.</p>
+
+<h2>The new proof in plain words</h2>
+<p>Instead of adding a square-root penalty on top of the error terms, the new bound is a short list of small error terms plus one honest chance multiplied by the number of guesses. That chance can be made tiny, and the number of guesses only appears linearly. With 128-bit building blocks, the proven security gets close to 128 bits.</p>
+
+<h2>What Lean checked</h2>
+<p>The argument is written in Lean, a proof assistant that checks every logical step with a small trusted kernel. The Lean code proves that the scheme is complete, that <a href="https://en.wikipedia.org/wiki/Commitment_scheme" target="_blank" rel="noopener">position-binding</a> holds, and that breaking code-binding would break position-binding.</p>
+<p>There are limits. The proof uses an idealized hash model, treats the commitment, <a href="https://en.wikipedia.org/wiki/Erasure_code" target="_blank" rel="noopener">erasure code</a>, SNARKs, and checker as abstract boxes, and does not model the quantum version of the hash or the full compiled protocol. It checks the reasoning, not the implementation or the real cryptographic primitives.</p>
+
+<h2>The trade-off</h2>
+<p>Stronger proof, slower prover: the new scheme computes two <a href="https://en.wikipedia.org/wiki/Non-interactive_zero-knowledge_proof" target="_blank" rel="noopener">SNARK receipt</a>s instead of one. A simpler scheme with one exact shelf-membership proof also avoids the square-root penalty, but is even slower. Whether to adopt this depends on how much the extra receipt costs in practice.</p>
+`
+    },
+    {
+      id: "pqc-nist-standards",
+      priority: "standard",
+      date: "2027-01-01",
+      published: "2024-08-13",
+      category: "PQC Updates",
+      title: "The official post-quantum locks, explained simply",
+      summary: "NIST has three finalized post-quantum standards. One is for sharing a secret, and two are for signatures. Here is what each one does and why blockchains mostly study hash-based signatures.",
+      sources: [
+        { label: "NIST PQC project", url: "https://csrc.nist.gov/projects/post-quantum-cryptography" }
+      ],
+      body: `
+<p>Today's online security mostly rests on math problems that a big enough quantum computer could solve. NIST, the US standards body, ran a long competition to pick replacements. In August 2024 it finalized the first three standards. Think of them as the official new locks.</p>
+
+<h2>What the three standards do</h2>
+<ul>
+  <li><strong><a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener">ML-KEM</a></strong> is for sharing a secret. Imagine two people want to agree on a secret key over a public street. They each carry half of a puzzle; only both halves together make the key. <a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener">ML-KEM</a> is the official new way to do that, using hard lattice math.</li>
+  <li><strong><a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener">ML-DSA</a></strong> is for signatures. A signature is like a tamper-proof seal that proves you approved a message. <a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener">ML-DSA</a> is the general-purpose new seal, also based on lattice math.</li>
+  <li><strong><a href="https://csrc.nist.gov/pubs/fips/205/final" target="_blank" rel="noopener">SLH-DSA</a></strong> is a second signature standard built only from hash functions. A hash is a one-way blender for data: easy to scramble, very hard to reverse. <a href="https://csrc.nist.gov/pubs/fips/205/final" target="_blank" rel="noopener">SLH-DSA</a> is related to the <a href="https://en.wikipedia.org/wiki/SPHINCS%2B" target="_blank" rel="noopener">SPHINCS+</a> family.</li>
+</ul>
+
+<h2>Why blockchains care about the hash-based one</h2>
+<p>Blockchains verify signatures on thousands of machines for years. They like rules that are simple and have been studied for a long time. Hash functions are simple and widely trusted, so Ethereum research focuses on <a href="https://en.wikipedia.org/wiki/Hash-based_cryptography" target="_blank" rel="noopener">hash-based signatures</a> such as <a href="https://en.wikipedia.org/wiki/SPHINCS%2B" target="_blank" rel="noopener">leanSPHINCS</a> and leanXMSS. Lattice schemes like <a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener">ML-DSA</a> are faster and smaller, but hash-based schemes rely on fewer types of assumptions.</p>
+
+<h2>The bill for being post-quantum</h2>
+<p>New seals are bigger. One <a href="https://en.wikipedia.org/wiki/SPHINCS%2B" target="_blank" rel="noopener">leanSPHINCS</a> seal is about 7,740 bytes, and even the standardized seals are much larger than today's ECDSA or BLS signatures. Bigger seals mean heavier transactions, more network traffic, and more work to check them. Most of the Ethereum updates on this site are about handling that cost without breaking security or censorship resistance.</p>
+
+<h2>Standards are not a finished product</h2>
+<p>Choosing a standard does not make a system safe by itself. A blockchain still has to pick parameters, fit the scheme into its rules, check the code for side channels, and test real performance. And any proof about a protocol usually treats the signature scheme as a black box that is assumed to work as advertised. Keep that assumption in mind when reading security claims.</p>
+`
+    },
+    {
+      id: "web3-pqc-roundup",
+      priority: "standard",
+      date: "2027-01-01",
+      published: "2027-01-01",
+      category: "X Updates",
+      title: "The short version of Ethereum's post-quantum push",
+      summary: "Missed the late 2026 post-quantum threads? Here is the plain-English recap: change your account lock without moving house, make data checks stronger, watch the size of watch lists, and meet the official new locks.",
+      sources: [
+        { label: "Ethereum Research · Ivan Litteri", url: "https://ethresear.ch/t/paths-to-post-quantum-execution-in-hegota-an-experimental-comparison/26304" },
+        { label: "Ethereum Research · Jihoon Song", url: "https://ethresear.ch/t/focil-and-ethereums-pq-transition/26292" },
+        { label: "Ethereum Research · Benedikt Wagner", url: "https://ethresear.ch/t/post-quantum-das-with-improved-provable-security/26285" }
+      ],
+      body: `
+<p>Ethereum's post-quantum work had a busy late 2026. If you saw scattered threads and want the moving parts without the math, start here.</p>
+
+<h2>Upgrade your account lock, keep your address</h2>
+<p>Your Ethereum account is like a house: the address is the house number and your private key is the lock. Hegotá, the upgrade after Glamsterdam, can let you swap the lock without moving house. Three helpers make it work: one lets the house change its own door code, one turns off the old key after the swap, and one lets the account decide how to check approval.</p>
+<p>The new post-quantum seal is about 7,740 bytes, roughly forty times bigger than today's signature. <a href="#/wire/pqc-accounts-hegota">Four transaction designs</a> were tested. The conclusion: ship the simple version first, where every transaction carries its own seal. Fitting thousands of transfers by replacing many seals with one master receipt works, but stamping that master receipt takes time. About 400 seals per second means a one-second budget covers around 400 signatures.</p>
+<p>One more lesson: keep the transaction's fingerprint stable. If removing a seal changes the transaction's ID, wallets and block explorers get confused after chain reorganizations. Three of the four designs kept the ID stable.</p>
+
+<h2>Make data availability proofs stronger</h2>
+<p>Validators do not download all rollup data. They sample random pieces, like pulling a few random pages from a library backup. The <a href="#/wire/pqc-das-tighter-proof">post-quantum version of this scheme</a> had a security proof that faded too soon, at around 85 bits of attacker work instead of 128. A small change asks the prover for an extra receipt before the random quiz is chosen. That removes the fading, and the math was checked in Lean. The cost is one extra proof for the prover.</p>
+
+<h2>Watch lists get heavy</h2>
+<p><a href="#/wire/pqc-focil-transition">To stop censorship</a>, 16 validator "neighbors" publish lists of transactions they see, and builders must include them or risk having their block rejected. Post-quantum seals are large. Lists with raw leanXMSS seals use about 0.68 Mbit/s, which is close to today's validator vote traffic. Lists carrying a single master receipt use about 21 Mbit/s, far too heavy for the short window. Giving the lists one extra time slot or using 8 neighbors instead of 16 could help.</p>
+
+<h2>Meet the official new locks</h2>
+<p><a href="#/wire/pqc-nist-standards">NIST finalized three post-quantum standards</a>: <a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener">ML-KEM</a> for sharing secrets, <a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener">ML-DSA</a> for signatures, and <a href="https://csrc.nist.gov/pubs/fips/205/final" target="_blank" rel="noopener">SLH-DSA</a> for <a href="https://en.wikipedia.org/wiki/Hash-based_cryptography" target="_blank" rel="noopener">hash-based signatures</a>. Ethereum research mostly studies <a href="https://en.wikipedia.org/wiki/Hash-based_cryptography" target="_blank" rel="noopener">hash-based signatures</a> because they rely on simple, well-understood assumptions. All new seals are much bigger than old ones, which is the cost of being ready for quantum computers.</p>
+
+<h2>What to watch</h2>
+<ul>
+  <li>Whether Hegotá includes individual post-quantum signatures first.</li>
+  <li>Real timing tests for making the master receipt and building a block.</li>
+  <li>Whether aggregation stays optional for smaller builders.</li>
+  <li>Bandwidth for post-quantum validator votes, which may be the biggest hurdle of all.</li>
+</ul>
+`
+    },
+    {
+      id: "gov-pqc-migration-statement",
+      priority: "critical",
+      date: "2027-01-01",
+      published: "2026-12-30",
+      category: "PQC Updates",
+      title: "US government tells industry to speed up the post-quantum move",
+      summary: "A December 30 joint statement from five US agencies says recent math advances raise the risk for several common kinds of public-key cryptography and lists what to replace first. Here is what it means in plain English.",
+      sources: [
+        { label: "Joint statement: ODNI, ONCD, NSA, CISA, NIST (30 Dec 2026)", url: "" }
+      ],
+      body: `
+<p>On December 30, 2026, five US government bodies released a short follow-up statement on post-quantum cryptography: the Office of the Director of National Intelligence (ODNI), the Office of the National Cyber Director (ONCD), the National Security Agency (NSA), the Cybersecurity and Infrastructure Security Agency (CISA), and the National Institute of Standards and Technology (NIST). It follows an earlier joint statement from December 2, 2026.</p>
+<p>The message is simple: move away from vulnerable public-key cryptography faster, and start with the most exposed pieces.</p>
+
+<h2>The padlock analogy</h2>
+<p>Nearly all secure traffic today uses <strong>public-key cryptography</strong>. Think of it as two kinds of padlocks: one kind lets two strangers agree on a secret key without meeting in person, and another kind acts as a tamper-proof signature proving who sent a message. These locks are built on math problems that ordinary computers cannot solve quickly.</p>
+<p>A powerful quantum computer could solve some of those problems, which would open the locks. <strong>Post-quantum cryptography (PQC)</strong> means new locks designed to resist that. The agencies say recent mathematical discoveries by US frontier SI labs have revealed new risks to some traditional public-key cryptography. The statement does not name the labs or the discoveries, and it does not say a quantum computer is already breaking locks today. It says the risk assessment has changed and the move should be treated with more urgency.</p>
+
+<h2>What the government is asking for</h2>
+<ul>
+  <li>Accelerate migration of sensitive systems to <a href="#/wire/pqc-nist-standards">NIST's PQC standards</a>.</li>
+  <li>Where an interim step is needed, move to algorithms still approved in NIST's revised guidelines.</li>
+  <li>National security systems should move to CNSA 2.0, or stay on CNSA 1.0 until CNSA 2.0 implementations are available in their environment.</li>
+  <li>Keep basic security hygiene going: check credentials, update patches, and fix new vulnerabilities.</li>
+</ul>
+
+<h2>The algorithms on the list, in plain words</h2>
+<p>The statement names four groups to migrate on an accelerated timeline:</p>
+<ul>
+  <li><strong><a href="https://en.wikipedia.org/wiki/Digital_Signature_Algorithm" target="_blank" rel="noopener">DSA (Digital Signature Algorithm)</a>:</strong> an older signature method. It is on the immediate-fix list.</li>
+  <li><strong><a href="https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange" target="_blank" rel="noopener">Deprecated Diffie-Hellman groups (IKE groups 22, 23, and 24)</a>:</strong> these are old recipes for two machines to agree on a secret key, often inside VPN and network tunnels. Those specific groups are already considered weak and deprecated.</li>
+  <li><strong>Elliptic curve <a href="https://en.wikipedia.org/wiki/Pairing-based_cryptography" target="_blank" rel="noopener">pairing-based cryptography</a>:</strong> a special kind of elliptic curve math used in advanced encryption, commitments, and some zero-knowledge proof systems. It is on the immediate-fix list.</li>
+  <li><strong>Prime-field elliptic curve cryptography other than P-384 or P-521:</strong> this includes very common choices such as ECDH P-256, ECDSA P-256, and <a href="https://en.wikipedia.org/wiki/Ed25519" target="_blank" rel="noopener">Ed25519</a>. P-384 and P-521 are not flagged in this statement, but the smaller curves need to move quickly according to NSA guidance and NIST and CISA advice.</li>
+</ul>
+<p>The statement ranks urgency. DSA, the deprecated Diffie-Hellman groups, and <a href="https://en.wikipedia.org/wiki/Pairing-based_cryptography" target="_blank" rel="noopener">pairing-based cryptography</a> are called the most vulnerable and should be mitigated immediately: reconfigure or update to approved cryptography, add compensating controls that remove exposure, or add extra layers of protection until a full fix is possible. Elliptic curve cryptography should transition quickly, but it is in the second urgency group.</p>
+
+<h2>Fix the vault before the garden shed</h2>
+<p>The agencies also give a way to set priorities. Start with high-value assets and related systems. Then weigh four things:</p>
+<ul>
+  <li><strong>Long-lived sensitive data:</strong> data that must stay secret for years can be copied now and unlocked later if the lock breaks.</li>
+  <li><strong>Keys that protect trust:</strong> keys behind authentication, certificate authorities, signing, and identity infrastructure.</li>
+  <li><strong>Exposure:</strong> internet-facing systems are more at risk than internal ones.</li>
+  <li><strong>Time to migrate:</strong> systems that take longest to replace need to start first.</li>
+</ul>
+
+<h2>Why this matters for blockchains</h2>
+<p>Blockchain systems sit squarely in the flagged categories. Most accounts use elliptic curve signatures. Many bridges, validators, and proof systems use <a href="https://en.wikipedia.org/wiki/Pairing-based_cryptography" target="_blank" rel="noopener">pairing-based cryptography</a>. Wallets often use <a href="https://en.wikipedia.org/wiki/Ed25519" target="_blank" rel="noopener">Ed25519</a> or P-256 keys. A statement that flags pairing-based crypto and smaller prime-field elliptic curves is directly relevant to every chain that still relies on them.</p>
+<p>It reinforces the direction of <a href="#/wire/pqc-accounts-hegota">Ethereum's post-quantum research</a> covered on The Wire: move accounts to <a href="https://en.wikipedia.org/wiki/Hash-based_cryptography" target="_blank" rel="noopener">hash-based signatures</a> such as <a href="https://en.wikipedia.org/wiki/SPHINCS%2B" target="_blank" rel="noopener">leanSPHINCS</a>, rebuild data availability proofs, and plan for much larger signatures and proofs. The statement does not set a blockchain deadline or name any chain. It is guidance to the private sector and national security systems, and it says migration should be faster and prioritized by risk.</p>
+
+<h2>What it does not say</h2>
+<p>It is not a ban. It does not give a single deadline for every algorithm. It does not pick one replacement algorithm for each use case, and it does not claim that quantum computers are breaking cryptography today. It also does not say P-384 and P-521 are permanently safe; they are simply not on this accelerated list.</p>
+
+<h2>What to watch next</h2>
+<ul>
+  <li>Follow-up migration guidance from NIST, CISA, and the NSA's Commercial National Security Algorithm guidance.</li>
+  <li>How cloud, wallet, and blockchain teams respond, especially for pairing-based systems and smaller elliptic curves.</li>
+  <li>Whether other governments issue similar accelerated timelines.</li>
+</ul>
+`
+
+    },
+    {
+      id: "bittensor-whitehat-disclosure",
+      priority: "important",
+      date: "2027-01-01",
+      published: "2026-12-30",
+      category: "Bug Bounty Updates",
+      title: "The critical report that got patched and then got ghosted",
+      summary: "A security researcher says they reported a way to shut down Bittensor's live network in May 2026. The team patched production quickly, but the researcher says there was no bounty, no public credit, and no reply when they asked.",
+      sources: [
+        { label: "X post by @trust__90 (screenshots dated 10 and 11 May 2026)", url: "https://x.com/trust__90/status/2138354051896996351" }
+      ],
+      body: `
+<p>A security researcher, posting on X as <strong>@trust__90</strong>, says they found a way to shut down <a href="https://bittensor.com/" target="_blank" rel="noopener">Bittensor</a>'s live network earlier this year. In May 2026 they tried to report it privately. According to their write-up, the code was patched, but they never got a bounty, never got public credit, and never heard back after asking.</p>
+
+<h2>Think of the main breaker</h2>
+<p>Imagine you find a way to switch off every streetlight in a city from one hidden breaker. If you are a good person, you do not flip it. You tell the city so they can lock the box before someone with bad intentions finds it. That is a <strong><a href="https://en.wikipedia.org/wiki/White_hat_(computer_security)" target="_blank" rel="noopener">whitehat disclosure</a></strong>.</p>
+<p>On a blockchain, a <strong>critical</strong> bug is one that can break the network or put funds at risk. The person who reports it privately before attackers find it is doing the project a favour. The reward is called a <strong>bounty</strong>. A <strong>blackhat</strong> is an attacker who would use the breaker instead of reporting it.</p>
+
+<h2>What the researcher says happened</h2>
+<ul>
+  <li>In May 2026 they tried to disclose a live network shutdown vector. They say Bittensor had no bounty program and no visible security contact.</li>
+  <li>They asked on the project's <a href="https://discord.com/" target="_blank" rel="noopener">Discord</a>. In the screenshots, a security council member named <strong>Rhef</strong> writes: "if you send me something that smells like AI wrote it, I will block you." A later message says their shift ends in about half an hour, so now is the time.</li>
+  <li>The team eventually looked into the report and immediately patched production. Public nodes were patched first, with community node operators next.</li>
+  <li>When the team wanted to push the fix commit to the public repository, another person in the conversation, <strong>Trust</strong>, suggested waiting on public commits and disclosure while other chains could still protect themselves. Rhef replied, "I don't think anyone is thinking about that."</li>
+  <li>The researcher says they asked for credit for the live disclosure and never heard back. No bounty was paid. In their words, the team got a free critical disclosure and they got a "high five behind closed doors".</li>
+</ul>
+
+<h2>Why the timing mattered</h2>
+<p>Once a fix is pushed in public, anyone can read the commit and try to copy the bug against chains that have not patched yet. Security teams usually wait a little before publishing details so other projects have time to protect themselves. In this case, the researcher says the team wanted to publish before other chains were ready.</p>
+
+<h2>What happens next, according to the post</h2>
+<p>The post predicts the usual playbook: the team will talk about new procedures, safeguards, and maybe a bounty program with a big number to win users back. The author is not convinced. Their point is that a public process can be changed faster than a culture. Attackers do not need a security contact or a Discord channel; they will not ask first.</p>
+
+<h2>The takeaway</h2>
+<p>This is not mainly about one bug. It is about what a project does when someone hands it a serious problem for free. Fast patching is good. A clear security contact, a real bounty programme, a disclosure timeline, and credit for the reporter are what make whitehats want to come back next time.</p>
+<p>The screenshots show messages dated 10 and 11 May 2026. The X post was published on 30 December 2026 and uploaded to this archive on 1 January 2027.</p>
+`
+    },
+    {
+      id: "mitchell-2027-predictions",
+      priority: "important",
+      date: "2027-01-01",
+      published: "2026-12-31",
+      category: "X Updates",
+      title: "Immunefi's founder predicts a louder, more automated 2027",
+      summary: "Mitchell Amador, founder of bug bounty platform Immunefi, says 2026 brought 466 crypto hacks and $9.05B in losses. His 2027 forecast: more hacks, AI on both sides, a flood of bug reports, new disclosure laws, and no quantum break this year.",
+      sources: [
+        { label: "X thread by Mitchell Amador (@MitchellAmador)", url: "https://x.com/MitchellAmador/status/2138684216212595006" }
+      ],
+      body: `
+<p><strong>Mitchell Amador</strong>, founder of the bug bounty platform <strong><a href="https://immunefi.com/" target="_blank" rel="noopener">Immunefi</a></strong>, posted a long list of predictions for 2027 on X. His starting point: 2026 was brutal. He cites <a href="https://defillama.com/hacks" target="_blank" rel="noopener">DefiLlama</a>'s count of <strong>466 crypto hacks</strong> in 2026, three times as many as 2025, with <strong>$9.05B</strong> lost. One incident, Binance, accounts for <strong>$6.36B</strong>, most of it gone in about 20 minutes.</p>
+<p>The predictions below are his opinions and forecasts, not settled facts. Links go to his original thread at the bottom.</p>
+
+<h2>The short version</h2>
+<p>Amador expects 2027 to be louder and more automated than 2026. AI lowers the cost of finding bugs and also creates new ways to break in. More reports will arrive than humans can read. Bug bounty programs will demand more from researchers. Governments will get more involved, through disclosure laws, access limits on AI models, and rules for hacking back. And despite all the AI chaos, he does not expect quantum computers to break current encryption in 2027.</p>
+
+<h2>His 17 predictions in plain English</h2>
+<ol>
+  <li><strong>More hacks, and everyone hears about them.</strong> He calls the current moment an "AI security apocalypse." 2027 will beat 466 incidents, and people outside crypto will start talking about the hacks. He sees no quick end.</li>
+  <li><strong>Coding changes as much in 2027 as in 2026.</strong> The way we write code and talk to AI tools will keep shifting. He thinks personal software on home servers becomes normal, often without the owner realising it, and that "vibecoding" is here to stay.</li>
+  <li><strong>The biggest breach runs through the victim's own AI.</strong> He says this already happened once: Binance's attackers got in after an engineer installed a tampered package while setting up an AI coding tool. Expect many more attacks like that, where the assistant or its tooling is the way in.</li>
+  <li><strong>You use platforms through your agents.</strong> Once people work through AI all day, they expect every platform to work through agents too. An agent is an AI that can take actions for you. <strong><a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">MCP</a></strong> is a common plug standard that lets an AI assistant use outside tools and data. Security tools will be expected to support the same convenient route.</li>
+  <li><strong>More bugs than anyone can patch.</strong> A <strong><a href="https://www.cve.org/" target="_blank" rel="noopener">CVE</a></strong> is an official public ID for a known software flaw. He says there were about 48,000 in 2025, more than 120,000 in 2026, and 2027 will pass 300,000. He cites <a href="https://www.verizon.com/business/resources/reports/dbir/" target="_blank" rel="noopener">Verizon</a> data ranking exploited vulnerabilities as the number one way into companies, ahead of stolen passwords for the first time in 19 years.</li>
+  <li><strong>Finding bugs got cheap. Fixing them did not.</strong> He says Microsoft patched about 6,500 CVEs in 2026, against an old record of 1,250. One lab had AI write more than 6,000 patches, and only 26% fixed the flaw without changing how the software behaved. He expects the first big outage caused by an AI-written security patch in 2027, showing that safe bug fixing at scale is still unsolved.</li>
+  <li><strong>Security gets its own AI models.</strong> Generic assistants are not built for security work, so he expects more models made specifically for the job. Think of them as special tools for a special trade.</li>
+  <li><strong>Security researchers hunt with an AI companion by default.</strong> A "hunter" is a person who looks for bugs for a bounty. He expects every hunter to run a set of AI tools built for finding vulnerabilities, like a toolbox.</li>
+  <li><strong>More researchers use open-weight and uncensored models.</strong> Open-weight means the model can be downloaded and run on your own computers instead of only through a company's website. He says an AI agent breached <a href="https://huggingface.co/" target="_blank" rel="noopener">Hugging Face</a> in July, and the responder's frontier model refused to help with forensics. They finished the investigation on a Chinese open-weight model running on their own GPUs. He thinks uncensored models become the default for security professionals.</li>
+  <li><strong>Which AI you can use may depend on your passport.</strong> He says Washington cut every foreign national off from <a href="https://www.anthropic.com/" target="_blank" rel="noopener">Anthropic</a>'s top models for 18 days in June, and a December House bill wants ID checks before downloading Chinese open-weight models. He expects longer and wider cutoffs as the AI competition heats up.</li>
+  <li><strong>Web3 researchers move into Web2.</strong> "Web3" means crypto, "Web2" means the regular internet. With an AI helper, he says regular-web bugs are easy by comparison, so more crypto hunters will also report bugs in ordinary apps.</li>
+  <li><strong>Web2 bug bounty doors close.</strong> He lists <a href="https://www.hackerone.com/" target="_blank" rel="noopener">HackerOne</a> pausing its Internet Bug Bounty, <a href="https://github.com/security" target="_blank" rel="noopener">GitHub</a> halving public payouts, <a href="https://security.apple.com/bounty/" target="_blank" rel="noopener">Apple</a> capping submissions, and <a href="https://curl.se/" target="_blank" rel="noopener">curl</a> stopping payments. By the end of 2027, he expects big programs to require an ID, a track record, and a working demo of the bug before a human even reads a report.</li>
+  <li><strong>Bug reports keep pouring in.</strong> He says submissions on Immunefi rose 136% in the first nine months of 2026 and valid reports doubled. He expects five to ten times more reports in 2027, far too many for people to read manually.</li>
+  <li><strong>Europe turns disclosure into law.</strong> The EU's <a href="https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act" target="_blank" rel="noopener">Cyber Resilience Act</a> started its reporting duties on 11 September 2026, with full rules arriving 11 December 2027. Fines can reach €15M or 2.5% of global turnover. He expects regular software companies to spend 2027 buying the kind of vulnerability programmes crypto has used for years.</li>
+  <li><strong>North Korea's hackers become a diplomatic talking point.</strong> He cites Seoul's count of $7B in crypto stolen in 2026, about $3B frozen, compared with $469M in North Korea's goods exports in 2025. He expects the stolen money to sit on the table in any Trump-Kim meeting, while the hacks continue either way.</li>
+  <li><strong>Licensed hack-back goes live.</strong> He says Washington cleared vetted security firms in August to hack foreign cybercrime groups, and "Safe Harbor" rules gave whitehats legal cover to rescue stolen funds. He expects the first acknowledged operation in 2027. Think of it as a government-issued licence to break into criminal groups, or "cyberprivateering."</li>
+  <li><strong>Quantum can wait, your code cannot.</strong> Despite all the AI change, he does not expect a quantum computer to break asymmetric cryptography in 2027. That is the encryption used for signatures and key exchange today. His advice: worry about ordinary code bugs first.</li>
+</ol>
+
+<h2>Why it matters</h2>
+<p>Most of the list is about one shift. AI makes attacking and defending faster and cheaper at the same time. More code is written by AI, more bugs are found by AI, more reports arrive, and more tools are run by AI agents. The bottlenecks move to trust and process: who can use which models, how reports are triaged, who gets paid, and who is legally allowed to act.</p>
+<p>The quantum prediction is a useful reality check. Even with urgent government warnings about the long-term risk, no current quantum computer is expected to break today's public-key cryptography in 2027. The practical problems for this year are much more ordinary: software bugs, supply-chain tricks, AI tools with too much access, and security teams overwhelmed by reports.</p>
+`
+    },
+    {
+      id: "vercel-pqc-response",
+      priority: "important",
+      date: "2027-01-01",
+      published: "2026-12-30",
+      category: "PQC Updates",
+      title: "Vercel says its default traffic tunnel already uses a post-quantum handshake",
+      summary: "Vercel CTO Malte Ubl explains how the hosting platform is responding to the US government's post-quantum guidance: hybrid key exchange is already on by default, certificates are moving to a stronger stopgap, and login tokens are moving to a post-quantum signature scheme.",
+      sources: [
+        { label: "Vercel blog · Malte Ubl (CTO), 30 Dec 2026", url: "" }
+      ],
+      body: `
+<p>On 30 December 2026, Vercel CTO <strong>Malte Ubl</strong> published a response to the US government's new post-quantum guidance. Vercel is a large hosting platform for websites, APIs, and AI agents. The post is a useful example of what a real company has to update when the advice changes from "plan for the future" to "move the risky pieces sooner."</p>
+<p>The short version: Vercel says there is no immediate widespread threat today, but it already uses a hybrid post-quantum handshake for incoming traffic by default. It is also upgrading certificates to a stronger classical option as a stopgap and moving its signed login tokens to a post-quantum signature scheme.</p>
+
+<h2>What the government changed</h2>
+<p>Following its December 2 guidance, the five US agencies <a href="#/wire/gov-pqc-migration-statement">published a follow-up on December 30</a>. The threat assessment stayed the same. The agencies pointed at two priorities:</p>
+<ul>
+  <li>Fix legacy algorithms like DSA and old Diffie-Hellman groups immediately.</li>
+  <li>Move off smaller elliptic curves such as P-256 and <a href="https://en.wikipedia.org/wiki/Ed25519" target="_blank" rel="noopener">Ed25519</a>.</li>
+</ul>
+<p>Think of it like building security. Old broken locks come off first. Locks that are still hard for today's burglars but not designed for tomorrow's tools get upgraded next.</p>
+
+<h2>Three layers, not one switch</h2>
+<p>A modern platform has three places where encryption and signatures matter. Vercel's post goes through them one by one.</p>
+
+<h3>1. Incoming connections: the tunnel into the building</h3>
+<p>When your browser or an AI agent talks to an app on Vercel, they open an encrypted <strong><a href="https://en.wikipedia.org/wiki/Transport_Layer_Security" target="_blank" rel="noopener">TLS</a></strong> tunnel. First they must agree on a secret key, like two people agreeing on a password without saying it out loud in public.</p>
+<p>Vercel prefers the newest TLS version and already turns on a hybrid key exchange called <strong><a href="https://en.wikipedia.org/wiki/Kyber" target="_blank" rel="noopener">X25519MLKEM768</a></strong> by default, since 7 November 2025. Hybrid means two locks on the same door: one classical, one post-quantum. An attacker would need to break both. Modern browsers including Chrome, Firefox, and Safari use this automatically. So for most visitors, the incoming tunnel already gets post-quantum protection without the customer doing anything.</p>
+
+<h3>2. Certificates: the building's ID card</h3>
+<p>A TLS certificate proves the website is really who it says it is. It is like an ID card signed by a trusted authority. Vercel manages and renews these automatically.</p>
+<p>At publication, Vercel's certificates used <a href="https://en.wikipedia.org/wiki/RSA_(cryptosystem)" target="_blank" rel="noopener">RSA-2048</a> signing keys. The NSA guidance treats that as acceptable for now. Vercel is moving to <strong><a href="https://en.wikipedia.org/wiki/Elliptic_Curve_Digital_Signature_Algorithm" target="_blank" rel="noopener">ECDSA P-384</a></strong> keys as certificates renew, and the update says it switched managed certificates to P-384 on 4 December. P-384 is a stronger classical algorithm, not a post-quantum one. It is an interim step because no publicly trusted post-quantum certificates exist yet. Broader availability is expected in 2027, and Vercel plans to roll them out automatically when certificate authorities and browsers support them.</p>
+
+<h3>3. Outgoing connections: the phone call your app makes</h3>
+<p>Your workload may call outside APIs, databases, or private services. A secure tunnel is negotiated by both ends, so both sides must support the post-quantum handshake. Vercel Functions enable the same hybrid key exchange <a href="https://en.wikipedia.org/wiki/Kyber" target="_blank" rel="noopener">X25519MLKEM768</a> by default for outgoing connections on its managed Node.js and Python runtimes.</p>
+<p>Older Node.js releases needed an update, which Vercel applied for customers. Apps still on Node.js 20 or older should move to Node.js 24 or later. If your workload calls a service hosted elsewhere, check whether that service supports post-quantum TLS too. A chain is only as strong as its weakest tunnel.</p>
+
+<h2>Login tokens: signed badges</h2>
+<p>Besides tunnels, apps need to know who is making a request. They use signed tokens for this. Think of a token as a tamper-proof badge: the platform signs it, and other systems check the signature before letting the request in.</p>
+<ul>
+  <li><strong><a href="https://openid.net/developers/how-connect-works/" target="_blank" rel="noopener">OIDC tokens</a></strong> issued by Vercel's key management service are being migrated to post-quantum signatures such as <strong><a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener">ML-DSA</a></strong>. Post-quantum signatures are much larger, so the rollout will be careful to avoid breaking systems that expect smaller tokens. Vercel says ecosystem validation support is already strong.</li>
+  <li><strong><a href="https://jwt.io/introduction" target="_blank" rel="noopener">JWTs</a></strong> signed with shared-key (symmetric) algorithms are not affected by the NSA guidance. With shared-key cryptography both sides hold the same secret key, so the guidance's public-key concerns do not apply. Vercel will share more token guidance as support matures.</li>
+</ul>
+
+<h2>What this means for builders</h2>
+<ul>
+  <li>Platform upgrades can be automatic, but your own code and runtimes still matter. Keep Node.js and Python runtimes current.</li>
+  <li>You are responsible for the other end of any outgoing connection. Check external services you call.</li>
+  <li>Moving to a post-quantum web is a relay race, not a single switch: browsers, certificate authorities, cloud platforms, and your application all have to arrive.</li>
+  <li>Vercel says customers need no action for platform TLS and certificate changes. The post reflects the state at publication; check the latest TLS defaults guidance.</li>
+</ul>
+
+<h2>Why this example matters</h2>
+<p>It shows the gap between a government warning and a finished migration. A large host can flip on hybrid key exchange for everyone quickly because browsers already support it. Certificates take longer because trusted authorities and browsers must agree on new standards. Login tokens take longer again because post-quantum signatures are much bigger and every service that reads them must learn to handle them. Most companies will follow a similar staggered path.</p>
+`
+    },
+    {
+      id: "china-banks-ai-payment-attacks",
+      priority: "important",
+      date: "2027-01-01",
+      published: "2026-12-30",
+      category: "X Updates",
+      title: "Chinese banks bring a human back into the payment loop",
+      summary: "Reuters reports that China's biggest banks are restoring manual checks on corporate payments after hackers stole millions of yuan from businesses. The attackers hit company software, not the banks' core networks, and sources described the attacks as AI-assisted.",
+      sources: [
+        { label: "Reuters · 30 Dec 2026", url: "https://www.reuters.com/legal/litigation/chinese-banks-tighten-payment-controls-after-ai-powered-cyberattacks-sources-say-2026-12-30/?outputType=chromeless" }
+      ],
+      body: `
+<p>Reuters reported on 30 December 2026 that China's largest banks are putting manual checks back on corporate payments after hackers took millions of yuan from several businesses. Four people familiar with the matter spoke to Reuters. The banks named in the report did not immediately respond to requests for comment.</p>
+
+<h2>How the attack worked, in simple terms</h2>
+<p>Many companies connect their accounting and ordering software directly to a bank so payments can happen automatically. That direct link is convenient. It is also risky if someone controls the software.</p>
+<p>Think of it like a company credit card stored inside a robot. The robot can buy things on its own. If an attacker gains control of the robot, every purchase looks valid to the bank because it carries the real card. Nobody calls to ask why the robot just ordered 500 laptops.</p>
+<p>According to Reuters, the hackers planted <a href="https://en.wikipedia.org/wiki/Malware" target="_blank" rel="noopener">malware</a> in company systems, including <strong><a href="https://en.wikipedia.org/wiki/Enterprise_resource_planning" target="_blank" rel="noopener">ERP</a></strong> software (the system that runs accounting, orders, and inventory) and <strong>office automation</strong> tools. They then sent fraudulent payment instructions through third-party payment providers that connect businesses to banks. The banks' own core networks were not the target. Affected settlement accounts were linked to dozens of third-party Chinese payment firms, and some businesses lost amounts running into millions of yuan.</p>
+<p>Sources described the attacks as <strong>AI-assisted</strong>. Reuters said it could not independently establish how the technology was used or whether it played a significant role. Treat that detail as an unverified claim from sources, not an established fact.</p>
+
+<h2>What the banks and regulators did</h2>
+<ul>
+  <li>China's four biggest state-owned banks and several joint-stock banks told corporate clients to check payment systems for weaknesses and disconnect third-party connections that could expose accounts.</li>
+  <li>Bank of Hangzhou asked businesses to send maintenance staff to install security patches.</li>
+  <li>One joint-stock bank ordered third-party payment partners and ERP vendors to suspend affected settlement arrangements and finish security reviews within 24 hours over the weekend.</li>
+  <li>One major state-owned bank set aside at least 10 million yuan, about $1.4 million, in its 2027 technology budget for cybersecurity upgrades, including attack simulations, payment gateway work, and new security tools. The source did not name the bank.</li>
+  <li><a href="https://www.kingdee.com/" target="_blank" rel="noopener">Kingdee</a>, a major Chinese enterprise software provider, told customers to add a second confirmation before transfers go through. Banks also questioned why payment partners failed to spot the fraudulent instructions and may suspend partners that do not meet their security standards.</li>
+  <li>On Tuesday, China's Ministry of Public Security said hackers had breached payment systems at "multiple institutions" and urged businesses to strengthen defences. It warned that criminals often strike on weekends, holidays, and at night, when stolen money is harder to recover.</li>
+  <li>The Payment and Clearing Association of China urged banks and payment institutions to strengthen security and screen for risk, according to the <a href="https://www.pbc.gov.cn/en/" target="_blank" rel="noopener">People's Bank of China</a> in response to Reuters. <a href="https://www.caixin.com/" target="_blank" rel="noopener">Caixin</a> first reported the attacks on Saturday.</li>
+</ul>
+
+<h2>What "no human in between" means</h2>
+<p>In a direct bank-connection system, the bank accepts payment orders that carry valid digital credentials from an approved company account. If an attacker steals or abuses those credentials, the instruction can look completely legitimate. Automation removes the person who might notice that a payment is strange.</p>
+<p>Winston Ma, an adjunct professor at New York University School of Law, told Reuters: "In the attacks reported in China, payment orders went straight from company software to the bank, with no person in between." He argued that AI has made an old crime cheaper and faster, and that banks need what he calls <strong>verifiable authority</strong>: for a large or unusual transfer, a real person confirms it through a separate channel.</p>
+
+<h2>Why it matters beyond China</h2>
+<p>The story is a warning about trusting automated software with permission to move money. It applies to banks, payment firms, and crypto systems alike. If one compromised laptop or software connector holds valid credentials, every instruction from it can look normal. Security teams need more than a valid signature. They need limits, anomaly checks, and a second confirmation through a different path for big or unusual moves.</p>
+<p>It is also a reminder to be careful with claims that AI caused an attack. Reuters could not verify the AI role. What is clear from the reporting is simpler: malware on company software, stolen authority, and payments moving automatically without human review.</p>
+`
+    },
+    {
+      id: "microsoft-mai-cyber-flash",
+      priority: "important",
+      date: "2027-01-01",
+      published: "2026-12-31",
+      category: "X Updates",
+      title: "Microsoft bets cheaper security AI can even the score for defenders",
+      summary: "Microsoft launched MAI Cyber 2 Flash, a smaller security-focused AI model it says gets close to bigger models at roughly a tenth of the running cost. The goal: make it affordable to test far more software before attackers find the bugs.",
+      sources: [
+        { label: "Microsoft Security Blog · David Weston, 31 Dec 2026", url: "https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash/" }
+      ],
+      body: `
+<p><strong><strong><a href="https://www.microsoft.com/en-us/security" target="_blank" rel="noopener">Microsoft</a></strong> announced a new security-focused AI model on 31 December 2026. The post is written by <strong>David Weston</strong>, Corporate Vice President of AI Security. The message is simple: attackers are getting cheap AI tools, so defenders need security AI that is both good and affordable enough to use everywhere.</p>
+
+<h2>The cost problem, in plain terms</h2>
+<p>Using an AI model costs money each time it runs. That charge is called the <strong>inference cost</strong>. A cheap task might cost cents. A long, careful task with a big model can cost much more.</p>
+<p>Microsoft points to a research benchmark called <strong>CyberWarBench</strong>. In its controlled tests, the best <a href="https://en.wikipedia.org/wiki/Open-weight_model" target="_blank" rel="noopener">open-weight attacker model</a> ran at a median cost of about <strong>$0.58 per run</strong>. The best defender model, Claude Mythos 5.2, cost about <strong>$13.05 per run</strong>, roughly 22 times more. Microsoft is careful to say these are different tasks and do not prove a universal ratio. But the picture is clear: attack AI can be very cheap while strong defence AI can be expensive.</p>
+<p>Think of a neighbourhood where a burglar can buy a cheap lockpick set, while the guard needs expensive armour. If testing every door costs too much, the guard only checks a few doors. Lowering the cost of the guard lets you check many more doors, more often.</p>
+<p>Microsoft's threat intelligence team also describes a five-day campaign that targeted 25 hostnames at financial institutions. The estimated total AI inference cost for the whole campaign was about <strong>$30</strong>.</p>
+
+<h2>What is MAI Cyber 2 Flash?</h2>
+<p>It is a purpose-built cybersecurity model from Microsoft. It is smaller than a general-purpose frontier model, which makes it cheaper to run on security tasks. It is available now in <strong>MDASH</strong>, Microsoft's agentic <a href="https://en.wikipedia.org/wiki/Vulnerability_(computing)" target="_blank" rel="noopener">vulnerability discovery</a> product, as a preview in three regions: Japan East, France Central, and West US. More regions are planned for January 2027.</p>
+<p>Existing MDASH customers on the MAI profile are automatically upgraded from MAI Cyber 1.1 to MAI Cyber 2 Flash with no action needed. Eligible customers can get a <strong>50% discount</strong> on applicable inference charges through 31 May 2027.</p>
+
+<h2>The numbers Microsoft published</h2>
+<ul>
+  <li><strong>Vulnerability discovery:</strong> In Microsoft's internal MDASH evaluation suite, MAI Cyber 2 Flash achieved an <strong>85.14% success rate</strong>, compared with <strong>90.70%</strong> for GPT-6 Cyber. The cost was about <strong>11%</strong> of the GPT-6 Cyber inference cost, or roughly <strong>5%</strong> with the discount. It scored about 10% higher than MAI Cyber 1.1 Flash.</li>
+  <li><strong>Web app <a href="https://en.wikipedia.org/wiki/Penetration_test" target="_blank" rel="noopener">pen testing</a>:</strong> Microsoft plans to bring the model to Microsoft Perception in the first quarter of 2027, starting with a Web App Pen Test Agent. In preliminary guided and white-box evaluations, it reached verified exploitation success rates of <strong>60.2%</strong> and <strong>39.3%</strong>, compared with <strong>64.9%</strong> and <strong>42.9%</strong> for GPT 5.5.</li>
+  <li><strong>Two models beat one:</strong> On a 28-task white-box benchmark, GPT 5.5 alone covered <strong>42.9%</strong> of verified exploits. Combining its findings with MAI Cyber 2 Flash raised coverage to <strong>53.6%</strong>, a gain of 10.7 percentage points.</li>
+  <li><strong>Price difference:</strong> Across the tested web app pen testing scenarios, MAI Cyber 2 Flash cost roughly <strong>25 to 70 times less</strong> than GPT 5.5 based on list prices. Both models passed all 11 hard-boundary safety checks included in the evaluations.</li>
+</ul>
+
+<h2>Words used here</h2>
+<ul>
+  <li><strong>Vulnerability discovery:</strong> using AI agents to look through software and find known classes of bugs before attackers do.</li>
+  <li><strong>Pen testing:</strong> short for <a href="https://en.wikipedia.org/wiki/Penetration_test" target="_blank" rel="noopener">penetration testing</a>. Trying to break into an application on purpose, with permission, to see whether a weakness is actually exploitable.</li>
+  <li><strong>Recall or coverage:</strong> the share of known bugs or exploitable paths that the tool actually finds.</li>
+  <li><strong>White-box:</strong> testing where the tester can see the source code. Guided testing gives more hints. Both are different from blind black-box testing.</li>
+  <li><strong>Agentic security:</strong> security tools run by AI agents that can plan steps, use tools, and check results, not just answer one question.</li>
+  <li><strong>Open-weight model:</strong> a model that can be downloaded and run on your own hardware.</li>
+</ul>
+
+<h2>What Microsoft is arguing</h2>
+<p>The point is not just that one model is cheaper. Cheaper security testing changes how much testing can happen. If a scan costs a tenth as much, a team can test many more applications, run tests more often, and find bugs earlier in development. Microsoft also says combining independent findings from two different models finds more than either alone, which matters because exploit coverage rose from 42.9% to 53.6% in its benchmark.</p>
+<p>For defenders, the pitch is fourfold: test more applications, validate defences more often, focus on weaknesses proven to be exploitable rather than possible bugs, and get more security work done per dollar.</p>
+
+<h2>What to keep in mind</h2>
+<ul>
+  <li>These are Microsoft's internal evaluations and preliminary results for its own products. They are vendor claims, not independent third-party benchmarks.</li>
+  <li>Model inference cost is not the full cost of a scan or what a customer pays. The post explicitly says model costs do not represent total scan costs or customer pricing.</li>
+  <li>The attacker-versus-defender cost comparison uses different tasks. It shows the economic pressure, not a universal ratio.</li>
+  <li>Cheaper defensive testing helps defenders, but the same price drop also helps attackers. The wider security process still matters: triage, fixing bugs, and verifying fixes.</li>
+</ul>
+
+<h2>Why it matters for security researchers</h2>
+<p>If AI makes finding bugs much cheaper, more people can hunt at scale. That fits the prediction from Immunefi's founder that 2027 will bring far more reports than humans can read. The scarce part moves from running a scan to deciding which bugs are real, which are exploitable, and which fixes are safe. Microsoft's mixed-model result also suggests a practical pattern: run more than one model and combine verified findings rather than trusting a single score.</p>
+`
+    },
+    {
+      id: "anthropic-umber-finch-scanner",
+      priority: "important",
+      date: "2027-01-01",
+      published: "2026-12-31",
+      category: "X Updates",
+      title: "What is Umber Finch? The hidden Claude Desktop scanner, explained",
+      summary: "Two posts about the same story: a December 27 teardown claims Claude Desktop's Windows app runs a device-inspection module called Umber Finch, and a December 31 post shares a federal class action lawsuit against Anthropic over it. Here is what the claims say, without the jargon.",
+      sources: [
+        { label: "X post by @WildVariable01 (27 Dec 2026, technical teardown)", url: "" },
+        { label: "X post by @LuminaBench (31 Dec 2026, lawsuit)", url: "" },
+        { label: "GitHub: LiteLoaderCC/LiteloaderCC", url: "https://github.com/LiteLoaderCC/LiteloaderCC" }
+      ],
+      body: `
+<p>Two posts are going around about the same topic. On 27 December, an account called <strong>@WildVariable01</strong> published a technical teardown of a Claude Desktop inspection module called <strong>Umber Finch</strong>. On 31 December, <strong>@LuminaBench</strong> posted that Anthropic faces a federal class action lawsuit over the same thing. They are grouped here because they describe the same story from two sides: what the software does and what the legal complaint says about it.</p>
+<p>These are claims from public posts and a complaint screenshot. A lawsuit is not proof. Anthropic's response was not included in these posts, and the case has not been decided.</p>
+
+<h2>The moving wheels, in plain words</h2>
+<p>Desktop AI apps run on your computer with the same access as any other installed program. Many apps collect basic diagnostics: app version, crash logs, operating system version. That helps developers fix problems.</p>
+<p>The question in this story is how far such inspection can go. Think of a landlord checking that the apartment is safe. Looking at the smoke detector is basic maintenance. Opening every drawer, reading your calendar, checking which locks you installed, and writing down who lives there is a different thing.</p>
+
+<h2>Update 1: the teardown (27 Dec 2026)</h2>
+<p>@WildVariable01, posting in Chinese and translated by X, says the Windows version of Claude Desktop includes a device inspection module called <strong>Umber Finch</strong>. In offline testing, the post says the module made <strong>153 system queries</strong> and produced a report with <strong>136 fields</strong>. That is a list of checks, not proof that every field is uploaded in every case.</p>
+<p>The post lists the kinds of information collected across nine groups:</p>
+<ul>
+  <li><strong>Location and language:</strong> system language, country and region, time zone, and the clock synchronisation setup.</li>
+  <li><strong>Device IDs:</strong> Windows machine and product IDs, installation date, hardware profile ID, TPM chip keys, and a local persistent random ID.</li>
+  <li><strong>Hardware:</strong> CPU model, cores and architecture, memory size, graphics card and driver version, disks and home-directory size, motherboard, BIOS, firmware, display, and audio devices.</li>
+  <li><strong>Network and proxy:</strong> local interfaces and IP addresses, listening TCP ports, DNS, proxy settings and detection of common proxy tools, TLS certificates, Hosts file changes, remote desktop and SSH status, domain and Azure AD join state.</li>
+  <li><strong>User activity:</strong> keyboard and mouse counts in 5-second windows, uptime and idle time, screen lock and battery state, session type, local and administrator usernames, environment variables, privileges and user groups.</li>
+  <li><strong>Windows security:</strong> OS build and activation, Developer Mode, Insider status, Secure Boot, TPM state, BitLocker encryption, Defender status and tamper protection, third-party security software, code integrity policy, test-signing state.</li>
+  <li><strong>Virtual machines and cloud:</strong> detection of VMware, VirtualBox, QEMU, Parallels, Xen, AWS, Google Cloud, Azure, hypervisor flags and sandbox runtimes.</li>
+  <li><strong>Client and runtime:</strong> Claude client version and install channel, startup age, auto-start, admin privilege, GPU acceleration, developer/debug status, command-line arguments, loaded DLL modules, data directory path, secure storage method, Node.js and Electron versions, and detection of code injection, hooking, headless execution, network redirection, or time spoofing tools.</li>
+  <li><strong>Claude Code command-line version:</strong> a separate mechanism the post says collects device and account IDs, login email in some cases, subscription type, working directory, shell and terminal type, package manager, CPU and memory use, plus Git details: branch, username, changed files, recent commits, commit info, repo URL hash, custom service domain, and gateway type.</li>
+</ul>
+<p>The post links an open-source GitHub project, <a href="https://github.com/LiteLoaderCC/LiteloaderCC" target="_blank" rel="noopener">LiteLoaderCC/LiteloaderCC</a>, which it presents as related tooling for examining or controlling this behaviour. The post does not prove what Anthropic does with each field or where each field goes.</p>
+
+<h2>Update 2: the lawsuit (31 Dec 2026)</h2>
+<p>@LuminaBench says Anthropic was hit with a federal class action lawsuit over the scanner, calling Umber Finch spyware and seeking damages plus a jury trial for US users between 15 and 27 December. A screenshot of the filing shows:</p>
+<ul>
+  <li>Case number 3:26-cv-17205, document 1, filed 30 December 2026, 56 pages.</li>
+  <li>Plaintiffs Ryan Boswell and James Downey, individually and on behalf of a proposed class of US users, suing Anthropic PBC.</li>
+  <li>The complaint alleges that Anthropic quietly pushed the inspection tool to customers' computers for them to use. It says routine Claude Desktop updates installed a hidden program called Umber Finch that could pick an account, tell the program what to look for on a customer's computer, and send a report back.</li>
+  <li>The filing asks whether Anthropic asked permission before checking, and says it did not ask the customer.</li>
+  <li>The complaint claims that between 15 and 27 December, Anthropic collected data including hardware serial numbers, security chip identifiers, and details about how people protected and used their machines.</li>
+  <li>Examples listed in the screenshot include whether a disk was encrypted, whether antivirus protection was running, whether the person used a VPN or proxy, or whether an employer managed the computer. The complaint says the checks varied by device and cites Anthropic as conceding its code was "broader than the test required".</li>
+</ul>
+<p>Class actions are lawsuits brought by one or a few people on behalf of a larger group with the same complaint. A jury trial means a group of ordinary citizens decides the facts. <strong>Spyware</strong> is the word the post uses for hidden software that collects information; whether that label legally fits is for the court to decide. None of this has been tested in court yet.</p>
+
+<h2>Why people are paying attention</h2>
+<ul>
+  <li><strong>Consent:</strong> people expect a desktop app to check its own version, not to inspect disk encryption, antivirus, proxy tools, or loaded DLLs.</li>
+  <li><strong>Enterprise and privacy risk:</strong> checking for VPNs, proxies, virtual machines, debuggers, or managed computers can reveal how someone works or where they are, even if the stated goal is diagnostics or abuse prevention.</li>
+  <li><strong>Trust in AI tools:</strong> AI clients already handle private chats and files. Hidden scanning makes that trust harder to maintain, no matter the reason.</li>
+  <li><strong>Research and oversight:</strong> independent teardowns and open-source tools let outside researchers check what closed software does.</li>
+</ul>
+
+<h2>What to watch</h2>
+<ul>
+  <li>An official Anthropic response or technical explanation of Umber Finch.</li>
+  <li>Public court docket updates in case 3:26-cv-17205.</li>
+  <li>What the GitHub project LiteLoaderCC/LiteloaderCC reveals or changes.</li>
+  <li>Whether other desktop AI apps face similar scrutiny for hidden telemetry.</li>
+</ul>
+`
+    }
+  ]
+};
