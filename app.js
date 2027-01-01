@@ -655,7 +655,7 @@
       '<section class="page-hero">' +
         '<div class="page-hero-inner">' +
           "<h1>Signals, <em>not noise.</em></h1>" +
-          '<p class="lead">Plain-English breakdowns of post-quantum updates, bug bounty stories, research, and the Web3 gists people miss. Click any post to read the full version.</p>' +
+          '<p class="lead">Plain-English breakdowns of post-quantum updates, bug bounty stories, research, and the Web3 gists people miss.</p>' +
         "</div>" +
       "</section>" +
       '<div class="page-wrap">' +
@@ -678,8 +678,6 @@
             return (
                 '<a class="wire-card priority-' + pi.key + '" href="#/wire/' + encodeURIComponent(x.id) + '">' +
                   '<div class="wire-card-top"><span class="wire-card-cat">' + escHtml(x.category) + "</span>" +
-                    '<span>Posted ' + formatDate(x.published || x.date) + "</span>" +
-                    (x.date && x.date !== x.published ? '<span>Uploaded ' + formatDate(x.date) + "</span>" : "") +
                     '<span class="priority-badge ' + pi.key + '">' + pi.label + "</span>" +
                   "</div>" +
                   "<h2>" + escHtml(x.title) + "</h2>" +
