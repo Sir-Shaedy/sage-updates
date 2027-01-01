@@ -65,7 +65,7 @@ window.SAGE_UPDATES_DATA = {
       date: "2027-01-01",
       published: "2026-11-27",
       category: "Research",
-      title: "Changing your account lock without changing your house number",
+      title: "New locks, same address: how Ethereum plans to go post-quantum",
       summary: "Ethereum wants users to switch to post-quantum locks without moving to a new address. Four prototypes show how to carry the new, much bigger signatures, and why the simple version should ship first.",
       sources: [
         { label: "Ethereum Research · Ivan Litteri", url: "https://ethresear.ch/t/paths-to-post-quantum-execution-in-hegota-an-experimental-comparison/26304" }
@@ -114,7 +114,7 @@ window.SAGE_UPDATES_DATA = {
       date: "2027-01-01",
       published: "2026-11-25",
       category: "Research",
-      title: "Can a 16-neighbor watch list survive much bigger envelopes?",
+      title: "Quantum signatures are huge. Can FOCIL's 16-neighbor watch list keep up?",
       summary: "Ethereum's anti-censorship inclusion lists keep working after the quantum upgrade. The trouble is size: post-quantum seals and master receipts are huge, and the network has only a few seconds to pass the lists around.",
       sources: [
         { label: "Ethereum Research · Jihoon Song", url: "https://ethresear.ch/t/focil-and-ethereums-pq-transition/26292" }
@@ -161,7 +161,7 @@ window.SAGE_UPDATES_DATA = {
       date: "2027-01-01",
       published: "2026-11-24",
       category: "PQC Updates",
-      title: "Checking a library's backup with random page pulls",
+      title: "Can a quantum attacker sneak past Ethereum's data checks? A tighter proof says no",
       summary: "A post-quantum version of Ethereum's data availability check got a much stronger security proof. One extra receipt removes a big weakness. Lean checked the math, and the cost is slower proving.",
       sources: [
         { label: "Ethereum Research · Benedikt Wagner", url: "https://ethresear.ch/t/post-quantum-das-with-improved-provable-security/26285" },
@@ -209,7 +209,7 @@ window.SAGE_UPDATES_DATA = {
       date: "2027-01-01",
       published: "2024-08-13",
       category: "PQC Updates",
-      title: "The official post-quantum locks, explained simply",
+      title: "NIST's post-quantum standards, minus the math headache",
       summary: "NIST has three finalized post-quantum standards. One is for sharing a secret, and two are for signatures. Here is what each one does and why blockchains mostly study hash-based signatures.",
       sources: [
         { label: "NIST PQC project", url: "https://csrc.nist.gov/projects/post-quantum-cryptography" }
@@ -240,7 +240,7 @@ window.SAGE_UPDATES_DATA = {
       date: "2027-01-01",
       published: "2027-01-01",
       category: "X Updates",
-      title: "The short version of Ethereum's post-quantum push",
+      title: "Ethereum's quantum to-do list, in plain English",
       summary: "Missed the late 2026 post-quantum threads? Here is the plain-English recap: change your account lock without moving house, make data checks stronger, watch the size of watch lists, and meet the official new locks.",
       sources: [
         { label: "Ethereum Research · Ivan Litteri", url: "https://ethresear.ch/t/paths-to-post-quantum-execution-in-hegota-an-experimental-comparison/26304" },
@@ -279,7 +279,7 @@ window.SAGE_UPDATES_DATA = {
       date: "2027-01-01",
       published: "2026-12-30",
       category: "PQC Updates",
-      title: "US government tells industry to speed up the post-quantum move",
+      title: "The US government just told industry to hurry up on post-quantum",
       summary: "A December 30 joint statement from five US agencies says recent math advances raise the risk for several common kinds of public-key cryptography and lists what to replace first. Here is what it means in plain English.",
       sources: [
         { label: "Joint statement: ODNI, ONCD, NSA, CISA, NIST (30 Dec 2026)", url: "" }
@@ -341,7 +341,7 @@ window.SAGE_UPDATES_DATA = {
       date: "2027-01-01",
       published: "2026-12-30",
       category: "Bug Bounty Updates",
-      title: "The critical report that got patched and then got ghosted",
+      title: "Bittensor patched the bug, then ghosted the researcher",
       summary: "A security researcher says they reported a way to shut down Bittensor's live network in May 2026. The team patched production quickly, but the researcher says there was no bounty, no public credit, and no reply when they asked.",
       sources: [
         { label: "X post by @trust__90 (screenshots dated 10 and 11 May 2026)", url: "https://x.com/trust__90/status/2138354051896996351" },
@@ -381,7 +381,7 @@ window.SAGE_UPDATES_DATA = {
       date: "2027-01-01",
       published: "2026-12-31",
       category: "X Updates",
-      title: "Immunefi's founder predicts a louder, more automated 2027",
+      title: "Immunefi's founder sees a louder, more automated 2027 coming",
       summary: "Mitchell Amador, founder of bug bounty platform Immunefi, says 2026 brought 466 crypto hacks and $9.05B in losses. His 2027 forecast: more hacks, AI on both sides, a flood of bug reports, new disclosure laws, and no quantum break this year.",
       sources: [
         { label: "X thread by Mitchell Amador (@MitchellAmador)", url: "https://x.com/MitchellAmador/status/2138684216212595006" }
@@ -425,7 +425,7 @@ window.SAGE_UPDATES_DATA = {
       date: "2027-01-01",
       published: "2026-12-30",
       category: "PQC Updates",
-      title: "Vercel says its default traffic tunnel already uses a post-quantum handshake",
+      title: "Vercel quietly made post-quantum handshakes the default",
       summary: "Vercel CTO Malte Ubl explains how the hosting platform is responding to the US government's post-quantum guidance: hybrid key exchange is already on by default, certificates are moving to a stronger stopgap, and login tokens are moving to a post-quantum signature scheme.",
       sources: [
         { label: "Vercel blog · Malte Ubl (CTO), 30 Dec 2026", url: "" }
@@ -482,7 +482,7 @@ window.SAGE_UPDATES_DATA = {
       date: "2027-01-01",
       published: "2026-12-30",
       category: "X Updates",
-      title: "Chinese banks bring a human back into the payment loop",
+      title: "AI-assisted fraud pushed Chinese banks to put humans back in the loop",
       summary: "Reuters reports that China's biggest banks are restoring manual checks on corporate payments after hackers stole millions of yuan from businesses. The attackers hit company software, not the banks' core networks, and sources described the attacks as AI-assisted.",
       sources: [
         { label: "Reuters · 30 Dec 2026", url: "https://www.reuters.com/legal/litigation/chinese-banks-tighten-payment-controls-after-ai-powered-cyberattacks-sources-say-2026-12-30/?outputType=chromeless" }
@@ -522,7 +522,7 @@ window.SAGE_UPDATES_DATA = {
       date: "2027-01-01",
       published: "2026-12-31",
       category: "X Updates",
-      title: "Microsoft bets cheaper security AI can even the score for defenders",
+      title: "Microsoft thinks cheaper security AI can tip the odds back to defenders",
       summary: "Microsoft launched MAI Cyber 2 Flash, a smaller security-focused AI model it says gets close to bigger models at roughly a tenth of the running cost. The goal: make it affordable to test far more software before attackers find the bugs.",
       sources: [
         { label: "Microsoft Security Blog · David Weston, 31 Dec 2026", url: "https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash/" }
@@ -796,7 +796,7 @@ window.SAGE_UPDATES_DATA = {
       date: "2027-01-01",
       published: "2027-01-01",
       category: "Research",
-      title: "Lean 4 is becoming Web3 security's proof layer",
+      title: "Lean 4 is becoming the proof layer under Web3 security",
       summary: "Audits sample the code, fuzzing samples the inputs, and Lean 4 can prove a property for every valid input. As executable EVM, Yul, and Solidity models arrive and AI agents get better at drafting proofs, formal verification is moving from academic side quest to core audit skill.",
       sources: [
         { label: "Lean from Sir Shades · practical Lean 4 course and playground", url: "https://sir-shaedy.github.io/lean-from-sir-shades/" },
@@ -885,7 +885,7 @@ window.SAGE_UPDATES_DATA = {
       date: "2027-01-01",
       published: "2026-12-31",
       category: "PQC Updates",
-      title: "Ethereum is retiring 0x00 validators before quantum keys arrive",
+      title: "Ethereum's 0x00 validators have a deadline. Miss it and your ETH is stuck",
       summary: "The Ethereum Foundation says legacy 0x00 withdrawal credentials are being phased out. From Heze, new 0x00 deposits will be skipped and the ETH stuck in the deposit contract. Existing 0x00 validators need to convert to 0x01 or 0x02 before Izar or risk permanently locked stake.",
       sources: [
         { label: "Ethereum Foundation · 0x00 Validators Are Going Away, Starting with Heze (31 Dec 2026)", url: "https://blog.ethereum.org/2026/12/31/disallow-new-0x00-validators" },
@@ -966,7 +966,7 @@ window.SAGE_UPDATES_DATA = {
       date: "2027-01-01",
       published: "2026-12-31",
       category: "X Updates",
-      title: "The best uncensored LLM depends on what you can actually run",
+      title: "There is no 'best uncensored LLM'. There is what your hardware can run",
       summary: "A casual question from Charly Wargnier turned into a snapshot of the late-2026 open-model scene: abliterated Qwen4 builds, GLM-5.3 Flash variants, DeepSeek V4.1 Flash uncensored models, and a widening split between local and API use.",
       sources: [
         { label: "X thread by @DataChaz · best uncensored LLM right now? (31 Dec 2026)" },
@@ -1096,7 +1096,7 @@ window.SAGE_UPDATES_DATA = {
       date: "2027-01-01",
       published: "2027-01-01",
       category: "Research",
-      title: "How I secure a Web3 protocol in 2027 (my system)",
+      title: "Audits are only the start: inside a $120k bug hunter's 2027 security loop",
       summary: "Bug hunter and security engineer Arsen argues an audit is where security starts, not where it ends. His 2027 system wraps custom AI review, invariant-driven fuzzing, operational security, and simpler design into one continuous loop around every change.",
       sources: [
         { label: "Arsen (@arsen_bt) · How I Secure a Web3 Protocol in 2027 (X)", url: "https://x.com/arsen_bt/status/2137940732568883604" }
@@ -1144,7 +1144,7 @@ window.SAGE_UPDATES_DATA = {
       date: "2027-01-01",
       published: "2026-12-31",
       category: "X Updates",
-      title: "Anthropic's engineering lead apologized for privacy mistakes. Users are not reassured yet",
+      title: "Anthropic apologized for privacy mistakes. Users are not buying it yet",
       summary: "Rahul Patil, who leads engineering at Anthropic, posted a New Year's Eve apology after two privacy incidents in one week. He promised privacy principles, vendor and data-collection audits, and more staffing. The replies focused on broken trust, inconsistent enforcement, and why employees are carrying the blame.",
       sources: [
         { label: "Anthropic (@AnthropicAI) · Rahul Patil statement on X (31 Dec 2026)", url: "https://x.com/AnthropicAI/status/2138823724597948788" },
@@ -1214,7 +1214,7 @@ window.SAGE_UPDATES_DATA = {
       date: "2027-01-01",
       published: "2026-12-31",
       category: "Bug Bounty Updates",
-      title: "Grego AI's 2026 wrapped: $4.1M in bounties and the caveats behind the numbers",
+      title: "Grego AI's 2026 wrapped: $4.1M in bounties, $726M claimed, and caveats",
       summary: "The AI-assisted security startup published a polished year-end recap: 47 paid bounties across 29 projects, 162 private-review findings, $4.1M in rewards, and $726M in estimated value protected. Grego has real roots and public write-ups, but most aggregate totals are company-reported.",
       sources: [
         { label: "Grego AI · 2026 Wrapped thread and video on X (31 Dec 2026)", url: "https://x.com/therealgregoAI/status/2138596199242617247" },
@@ -1281,7 +1281,7 @@ window.SAGE_UPDATES_DATA = {
       date: "2027-01-01",
       published: "2026-12-30",
       category: "X Updates",
-      title: "Taelin says Anthropic kept $100k after refusing his research prompts",
+      title: "Taelin paid $100k for a year of Claude. One month later, his prompts were refused",
       summary: "AI researcher Victor Taelin says he prepaid $100,000 for a year of Claude access, used one month, and then had his research prompts refused. He says Anthropic will not refund the unused balance and considers its offer of other models enough. The dispute became a 5 million view argument about prepaid access, policy changes, and trust.",
       sources: [
         { label: "Victor Taelin (@VictorTaelin) post and thread on X (30 Dec 2026)" },
@@ -1332,7 +1332,7 @@ window.SAGE_UPDATES_DATA = {
       date: "2027-01-01",
       published: "2027-01-01",
       category: "X Updates",
-      title: "Relay was exploited on day one of 2027, and crypto coped in memes",
+      title: "Day one of 2027: Relay got hacked and X turned it into an airdrop joke",
       summary: "A suspected ~$10.9M exploit paused Relay Protocol on New Year's Day. While the team said services were paused and 'no user funds are at risk', X turned the first big hack of 2027 into airdrop jokes, bleak predictions, and a lot of coping.",
       sources: [
         { label: "Relay Protocol · official service update on X (1 Jan 2027)", url: "https://x.com/RelayProtocol/status/2138923329113243961" },
