@@ -18,6 +18,7 @@ window.SAGE_UPDATES_DATA = {
   ticker: [
     { text: "Ethereum Research: what stays immutable if AI keeps breaking code? (29 Dec 2026)", url: "#/wire/pqai-smart-contracts-immutability" },
     { text: "SEAL 911 handled ~2,950 tickets in 2026; AI attack frameworks surged in Q4", url: "#/wire/seal-911-2026-report" },
+    { text: "Why Lean 4 is becoming a core Web3 security skill in 2027", url: "#/wire/lean-4-web3-security-proof-layer" },
     { text: "US government urges faster post-quantum migration (30 Dec 2026)", url: "#/wire/gov-pqc-migration-statement" },
     { text: "Bittensor whitehat report: production patched, no bounty, no credit", url: "#/wire/bittensor-whitehat-disclosure" },
     { text: "Immunefi founder's 2027 predictions: more hacks, more AI, no quantum break yet", url: "#/wire/mitchell-2027-predictions" },
@@ -759,6 +760,94 @@ window.SAGE_UPDATES_DATA = {
 <p>Crypto spent years talking about smart contract audits while most users lost money to stolen keys, malware, and fake support. The SEAL 911 reports show the centre of gravity is moving even further toward the human and infrastructure layer. Smart contract hacks still happen, but they now share the list with compromised admin keys, poisoned software packages, and in-person robbery.</p>
 <p>There is also a post-quantum lesson in these numbers. Before quantum computers break elliptic curve cryptography, attackers are already getting in with leaked seeds and infected laptops. A chain can be post-quantum ready and still lose everything because an engineer installed the wrong video call app. Fixes are unglamorous: hardware wallets, least privilege, software hygiene, better disclosure, and fewer secrets on daily machines.</p>
 <p>SEAL 911 remains volunteer-run, with 27 people fielding roughly 10 emergencies a day by the end of 2026. The thread ends with a call to support them and a dry goodbye: see you on the other side.</p>
+`
+    },
+    {
+      id: "lean-4-web3-security-proof-layer",
+      priority: "important",
+      date: "2027-01-01",
+      published: "2027-01-01",
+      category: "Research",
+      title: "Lean 4 is becoming Web3 security's proof layer",
+      summary: "Audits sample the code, fuzzing samples the inputs, and Lean 4 can prove a property for every valid input. As executable EVM, Yul, and Solidity models arrive and AI agents get better at drafting proofs, formal verification is moving from academic side quest to core audit skill.",
+      sources: [
+        { label: "Lean from Sir Shades · practical Lean 4 course and playground", url: "https://sir-shaedy.github.io/lean-from-sir-shades/" },
+        { label: "Pashov Audit Group · Lean 4 formal verification for Ethereum smart contracts (Dec 2026)" },
+        { label: "Pashov on X · @pashov", url: "https://x.com/pashov" },
+        { label: "Formal Land · formal verification for Web3", url: "https://formal.land/" },
+        { label: "LambdaClass · Lean 4, ZK, and cryptographic verification blog", url: "https://blog.lambdaclass.com/" }
+      ],
+      body: `
+<p>Something odd is happening in Web3 security. Auditors who spent years living in Solidity and Foundry are opening Lean 4 files and proving theorems about AMM curves, share pricing, and state transitions. The buzz is not another token launch. It is a quiet shift in how high-value contracts are checked.</p>
+<p>The short version: audits, fuzzing, and formal verification are not rivals. They are layers of the same defence. Lean 4 is becoming the layer that turns important invariants into machine-checked facts that keep running in CI long after the audit call ends.</p>
+
+<h2>What is Lean 4?</h2>
+<p>Lean 4 is an open-source programming language and interactive theorem prover built on <strong>dependent type theory</strong>. It started at Microsoft Research under Leonardo de Moura and is now developed by the Lean FRO and a large open-source community.</p>
+<p>You use it to write programs and also to state properties about those programs as <strong>theorems</strong>. Then you prove the theorems. A small trusted <strong>kernel</strong> checks every proof step by step. If the proof type-checks and does not rely on <code>sorry</code> or hidden axioms, the property holds for the model.</p>
+<p>Think of the kernel as a referee who is very good at arithmetic and very bad at being charmed. It does not care how confident a proof looks. It checks each move. That is why a Lean proof is different from reading a long audit report and deciding the argument sounds plausible.</p>
+<p>Lean also compiles to native code, supports metaprogramming and custom tactics, and connects to <strong>Mathlib</strong>, the huge library of formalized mathematics. It is practical for both pure math and software verification.</p>
+
+<h2>Why security people care</h2>
+<p>Traditional testing has a sampling problem. Fuzzing runs many inputs. Foundry tests run the cases a developer thought to write. Even strong SMT tools can hit bounds or timeouts. Lean proofs can cover all valid inputs using induction and reasoning about arithmetic, not just the inputs a random generator happened to try.</p>
+<p>Three properties make Lean especially interesting for security work:</p>
+<ul>
+  <li><strong>Machine-checked proofs:</strong> the kernel checks the argument, so a proof cannot quietly skip a branch or hand-wave a rounding case.</li>
+  <li><strong>Executable models:</strong> the same Lean model can run, so you can compare it against real Solidity or EVM behaviour instead of treating it as a separate document.</li>
+  <li><strong>AI compatibility:</strong> coding agents are good at proposing tactics and proof steps, and the kernel rejects anything that does not check. The model can be creative; the checker is not.</li>
+</ul>
+<p>None of this makes audits obsolete. Manual review still catches design, economic, oracle, and integration problems that nobody thought to write a theorem about. Fuzzing is still the fastest feedback loop in CI. Halmos and similar tools still fit many workflows. The practical model is the <strong>Swiss cheese</strong> one: overlapping defences, each with holes, none expected to be perfect alone.</p>
+
+<h2>Why the buzz exploded in late 2026</h2>
+<p>Three things converged.</p>
+<p>First, executable semantics for EVM, Yul, and Solidity in Lean became real. Projects such as <strong>EVMYulLean</strong>, Paradigm's <strong>solidity-lean</strong>, <strong>Clear</strong>, and <strong>Verity</strong> give researchers a path from the language of Ethereum contracts into Lean models and, eventually, closer to compiled code.</p>
+<p>Second, coding agents became useful proof assistants. Writing Lean by hand is still hard, but an agent can draft routine proof steps and let the kernel check them. That changes the economics of formal verification.</p>
+<p>Third, trusted voices started pushing it loudly. <strong>Pashov</strong> (@pashov) of Pashov Audit Group told security researchers to study Lean formal verification now, calling it a likely trending way to catch smart contract bugs in 2027. Pashov Audit Group followed with two practical articles in December 2026:</p>
+<ul>
+  <li><strong>Lean 4 Formal Verification for Ethereum Smart Contracts: What It Is and Where It Fits</strong> explains the kernel, compares Lean with audits, fuzzing, and Halmos, lays out three verification layers (clean-room Lean specs, differential Foundry CI, and deeper compiled-code bridges), and warns about circular specs, vacuous preconditions, and hidden axioms.</li>
+  <li><strong>How Lean 4 Formal Verification Amplifies Smart Contract Audits</strong> shows how an auditor's insight can become a permanent machine-checked invariant that runs in CI.</li>
+</ul>
+<p>The practical on-ramp is getting shorter too. <strong>0xShaedyW</strong> published <a href="https://sir-shaedy.github.io/lean-from-sir-shades/" target="_blank" rel="noopener">Lean from Sir Shades</a>, a short course that walks through writing Lean functions, stating theorems, compiling proofs, and running them in a live playground.</p>
+
+<h2>The traps: a green build is not a finished audit</h2>
+<p>Lean has a strict checker, but a proof is only as good as the statement it proves. Three failure modes come up again and again:</p>
+<ul>
+  <li><strong>Circular specs:</strong> the specification is written by copying the implementation, so it repeats the same bug. A clean-room spec should describe what the system must do, not transcribe what the code does.</li>
+  <li><strong>Vacuous preconditions:</strong> the theorem assumes an input condition so narrow that no real transaction satisfies it. The proof is true and useless.</li>
+  <li><strong>Hidden axioms:</strong> a theorem depends on extra assumptions that are not actually proved. Run <code>#print axioms</code> and use tools such as <code>lean4checker</code> to audit the trust boundary.</li>
+</ul>
+<p>There is also a scope limit. A green Lean build proves that the model satisfies the stated theorems under the kernel's trust base. It does not automatically prove that deployed bytecode matches the model, that the economic assumptions are right, or that every external integration is safe. Those still need human judgement, traces, bytecode checks, and other tools.</p>
+
+<h2>Who is already doing this work</h2>
+<p>Lean 4 is not only a promise. Several teams are using formal verification as a main service or research line:</p>
+<ul>
+  <li><strong>Formal Land</strong> does formal verification for Web3 using Rocq and Lean across smart contracts, Rust, zero-knowledge circuits, and infrastructure. Their work includes Ethereum Foundation projects, Zcash Orchard circuits, Solana, Sui, and Tezos. They maintain open tooling such as Garden for ZK and Rocq tooling for Rust and Solidity.</li>
+  <li><strong>LambdaClass</strong> uses Lean 4 heavily for ZK systems, cryptographic security proofs, verified optimizers such as R1CS, compiler infrastructure, and post-quantum signatures. They publish technical posts and libraries showing production-oriented formal work.</li>
+  <li>Other teams active in the space include <strong>zkSecurity</strong> with the Clean framework, <strong>Nethermind</strong>'s formal verification team, <strong>QEDIT</strong>, and <strong>StarkWare</strong>, which uses Lean for prover soundness work. There are also project-specific efforts around Cardano, zkEVMs, ArkLib, Chronos Vault, and Lux Network consensus proofs.</li>
+</ul>
+<p>These teams prove the properties that matter most in high-stakes code: solvency and conservation invariants, cryptographic correctness, consensus safety and liveness, circuit soundness, and refinement between a high-level specification and lower-level code or bytecode.</p>
+
+<h2>Where Lean fits best</h2>
+<p>The sweet spot is <strong>core math and state-transition invariants</strong>. AMM curves, interest accrual, share pricing, rounding directions, floor functions, fee accounting, conservation of funds, access-control rules: things where one missed edge case can drain a pool or lock user funds.</p>
+<p>The workflow that makes sense is not "translate every line of Solidity into Lean". It is closer to this:</p>
+<ol>
+  <li>Write a short, independent specification in Lean.</li>
+  <li>Prove the invariant or arithmetic property you actually care about.</li>
+  <li>Run differential tests against the real Foundry implementation so the model does not drift from the code.</li>
+  <li>Keep the proof in CI as a permanent guard against regressions.</li>
+  <li>Keep human review and fuzzing around it for the things proofs do not cover.</li>
+</ol>
+
+<h2>How to start</h2>
+<p>The entry path many researchers are following:</p>
+<ul>
+  <li>Start in a browser with free lessons from Lean4 Academy or Natural Number Game.</li>
+  <li>Read <strong>Functional Programming in Lean</strong> and learn basic tactics.</li>
+  <li>Model one small DeFi invariant and prove it. Pick something simple and real, such as shares never exceed assets under a stated rounding rule.</li>
+  <li>Explore the Ethereum, Yul, and Solidity Lean semantics projects and the differential CI patterns described by Pashov.</li>
+  <li>Study open reports and libraries from Formal Land, LambdaClass, and the ZK verification community.</li>
+</ul>
+<p>For a guided starting point, <a href="https://sir-shaedy.github.io/lean-from-sir-shades/" target="_blank" rel="noopener">Lean from Sir Shades</a> is a short practical course with a live playground that goes from basic Lean files to functions, theorems, and compiled proofs.</p>
+<p>Lean 4 will not replace auditors. It will make the strongest auditors harder to fool. And as AI systems get faster at finding bugs and drafting code, a kernel that can check what was actually proved becomes more valuable, not less. If 2027 goes the way the early signal suggests, "can you read a Lean proof?" will sit next to "can you read Solidity?" on more security job descriptions.</p>
 `
     },
   ]
