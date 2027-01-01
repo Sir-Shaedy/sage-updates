@@ -28,10 +28,26 @@ window.SAGE_UPDATES_DATA = {
       source: "ZachXBT alert / Relay status page and official X update",
       sourceUrl: "https://status.relay.link/",
       notes: "Early and still developing. ZachXBT issued a community alert around 07:00-08:00 UTC on 1 January 2027 that Relay Protocol may have been exploited for about $10.9 million across EVM-compatible chains. Reports describe funds swept from Relay depository contracts and solver wallets into two addresses between roughly 06:42 and 08:35 UTC. Relay's status page says the service is paused across all supported chains while the team investigates; new swaps and bridges are unavailable. In an X update on 1 January 2027, Relay said services remain paused across all supported chains, additional precautionary measures are in place, there is no confirmed timeline for restoration, and 'No user funds are at risk.' That claim has not been independently verified. It is not yet confirmed whether the loss was primarily protocol liquidity or user funds, or what the root cause was (key compromise, smart contract issue, or another vector). Suspected addresses: 0x04dEa25b8661F1e88b769CF75BD3d33e776D811D and 0xF12f96d0F31614b8Da5853D8Ab8Bf80B2B8d6436. Estimates and details may change as the investigation develops. Until official updates are posted, avoid interacting with the protocol, review and revoke unnecessary token approvals, and ignore unsolicited claim or refund messages."
+    },
+    {
+      date: "2027-01-01",
+      project: "DDC Hub",
+      chain: "BSC",
+      amount: 25176,
+      sector: "DeFi",
+      cause: "AMM invariant manipulation",
+      technique: "50 buy/sell cycles in one constructor call; token clawback and burn before pair.sync()",
+      audited: "unknown",
+      auditor: "",
+      report: "",
+      source: "ExVul (@exvulsec) on-chain alert",
+      sourceUrl: "https://x.com/exvulsec",
+      notes: "Early alert from Web3 security firm ExVul, posted around 17:20 UTC on 1 January 2027. A USDT/DDC PancakeSwap pool on BSC was drained. The attacker used flash funding and executed 50 buy/sell cycles inside one constructor call, leaving the pool with roughly 3.83 USDT and 25.54 DDC. According to ExVul, the flaw is in DdcHub.sell: 97% of the seller's DDC is sent to the pair and swapped for USDT, then DDC.takeFromPair claws back 40% of that input to the hub and burns 20% before pair.sync(). PancakePair checks the constant-product invariant K during the swap, before that removal, so each cycle lowers K outside the check and breaks conservation. Repeating the cycle drained the pool. Reported attacker proceeds were about 24,075.92 USDT; reported pair losses were about 25,176 USDT plus 165.15 million DDC. Attacker: 0x419fbb43bb9ab3dc267122293e7ac5f3a4a7b958. Victim pair: 0x39f02514c8804f351272fde05cc9e148a7f507b0. Vulnerable DdcHub: 0x563726b55e3f46552affd96d137531efb89a1b21. Token clawback contract: 0xafbfd1b9141f5d3f094333c28a3fad772c036719. Early report; verify directly on a BSC explorer or via the referenced attack transaction once available."
     }
   ],
 
   ticker: [
+    { text: "DDC/USDT PancakeSwap pool drained on BSC after 50-cycle invariant exploit", url: "#/hacks" },
     { text: "He bought USDT on Bybit P2P. Months later, Nigerian police held him for 24 hours", url: "#/wire/nigeria-p2p-usdt-arrest" },
     { text: "A $1M Binance freeze looked like abuse until on-chain sleuths traced the USDT", url: "#/wire/binance-1m-usdt-freeze-onchain-trace" },
     { text: "Relay's day-one exploit spawned airdrop memes and skepticism over 'no user funds at risk'", url: "#/wire/relay-day-one-exploit-memes" },
