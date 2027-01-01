@@ -25,6 +25,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sir-shaedy.github.io/sage-updates/share/binance-1m-usdt-freeze-onchain-trace/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sir-shaedy.github.io/sage-updates/share/bitcoin-pq-bips-p521-debate/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
