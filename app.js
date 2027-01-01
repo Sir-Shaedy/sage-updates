@@ -15,6 +15,7 @@
   var ICONS = {
     arrowRight: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/><path d="M11.5 5.5L16 10l-4.5 4.5"/></svg>',
     arrowLeft: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4"/><path d="M8.5 5.5L4 10l4.5 4.5"/></svg>',
+    heart: '<svg class="ico ico-sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16.5s-6-3.7-6-8a3.4 3.4 0 0 1 6-2.1 3.4 3.4 0 0 1 6 2.1c0 4.3-6 8-6 8z"/></svg>',
     external: '<svg class="ico ico-sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5h7v7"/><path d="M15 5L5 15"/></svg>',
     close: '<svg class="ico ico-sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg>'
   };
@@ -709,6 +710,19 @@
   }
 
   /* ---------- Wire post ---------- */
+  var LIKE_KEY = "sage-updates-likes-v1";
+
+  function loadLikes() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(LIKE_KEY) || "[]");
+      return Array.isArray(raw) ? raw : [];
+    } catch (e) { return []; }
+  }
+
+  function saveLikes(list) {
+    try { localStorage.setItem(LIKE_KEY, JSON.stringify(list)); } catch (e) {}
+  }
+
   function renderWirePost(id) {
     var items = (DATA.wire || []).slice().sort(compareWirePosts);
     var idx = items.findIndex(function (x) { return x.id === id; });
@@ -745,6 +759,9 @@
           "</header>" +
           '<p class="wire-post-summary">' + escHtml(p.summary) + "</p>" +
           '<div class="md">' + p.body + "</div>" +
+          '<div class="post-reactions">' +
+            '<button class="like-btn" type="button" id="likeBtn" aria-pressed="false">' + ICONS.heart + ' <span>Like this post</span></button>' +
+          "</div>" +
           (sources ? '<div class="wire-sources"><h4>Read more</h4>' + sources + "</div>" : "") +
           '<nav class="wire-post-nav" aria-label="More Wire posts">' +
             (prev
@@ -756,6 +773,26 @@
           "</nav>" +
         "</article>" +
       "</div>";
+
+    var likeBtn = document.getElementById("likeBtn");
+    if (likeBtn) {
+      var likes = loadLikes();
+      var liked = likes.indexOf(p.id) !== -1;
+      function paintLike() {
+        likeBtn.classList.toggle("liked", liked);
+        likeBtn.setAttribute("aria-pressed", liked ? "true" : "false");
+        likeBtn.querySelector("span").textContent = liked ? "Liked" : "Like this post";
+      }
+      paintLike();
+      likeBtn.addEventListener("click", function () {
+        var list = loadLikes();
+        var at = list.indexOf(p.id);
+        if (at === -1) { list.push(p.id); liked = true; }
+        else { list.splice(at, 1); liked = false; }
+        saveLikes(list);
+        paintLike();
+      });
+    }
   }
 
   /* ---------- router ---------- */
