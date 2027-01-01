@@ -179,7 +179,7 @@ def esc(value):
     return html.escape(value or "", quote=True)
 
 
-def build_share_page(post):
+def build_share_page(post, posts_by_id):
     post_id = post["id"]
     title = post.get("title", "The Sage Updates")
     summary = plain(post.get("summary", ""))
@@ -208,6 +208,22 @@ def build_share_page(post):
         if source_items else ""
     )
 
+    related_urls = []
+    related_items = []
+    for rid in post.get("related", []) or []:
+        rel = posts_by_id.get(rid)
+        if not rel:
+            continue
+        rel_url = f"{SITE_URL}/share/{urllib.parse.quote(rid, safe='')}/"
+        related_urls.append(rel_url)
+        related_items.append(
+            f'<li><a href="{esc(rel_url)}">{esc(rel.get("title", rid))}</a></li>'
+        )
+    related_html = (
+        '<section><h2>Related posts</h2><ul>' + "".join(related_items) + "</ul></section>"
+        if related_items else ""
+    )
+
     schema = {
         "@context": "https://schema.org",
         "@type": "NewsArticle",
@@ -218,6 +234,7 @@ def build_share_page(post):
         "dateModified": updated,
         "mainEntityOfPage": {"@type": "WebPage", "@id": share_url},
         "articleSection": category,
+        "relatedLink": related_urls or None,
         "author": {"@type": "Organization", "name": "The Sage Updates"},
         "publisher": {
             "@type": "Organization",
@@ -225,6 +242,8 @@ def build_share_page(post):
             "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/sage-updates-logo.png"},
         },
     }
+    if not related_urls:
+        schema.pop("relatedLink", None)
     schema_json = json.dumps(schema, ensure_ascii=False).replace("</", "<\\/")
 
     doc = f"""<!doctype html>
@@ -266,6 +285,7 @@ def build_share_page(post):
       <h1 style="font-size:2.4rem;line-height:1.08;margin:12px 0 16px;">{esc(title)}</h1>
       <p style="font-size:1.1rem;color:#4f545b;">{esc(summary)}</p>
       {body_html}
+      {related_html}
       {sources_html}
       <p><a href="../..{esc(redirect[5:])}">Open this post on The Sage Updates</a></p>
     </article>
@@ -373,6 +393,7 @@ def main():
         OG_DIR / "default.png",
     )
 
+    posts_by_id = {p["id"]: p for p in posts}
     for post in posts:
         post_id = post["id"]
         make_og(
@@ -382,7 +403,7 @@ def main():
             post.get("published") or post.get("date", ""),
             OG_DIR / f"{post_id}.png",
         )
-        build_share_page(post)
+        build_share_page(post, posts_by_id)
 
     write_short_links(posts)
     write_sitemap(posts)

@@ -584,8 +584,10 @@ window.SAGE_UPDATES_DATA = {
         { label: "X post by @LuminaBench (31 Dec 2026, lawsuit)", url: "" },
         { label: "GitHub: LiteLoaderCC/LiteloaderCC", url: "https://github.com/LiteLoaderCC/LiteloaderCC" }
       ],
+      related: ["anthropic-privacy-apology-rahul-patil"],
       body: `
 <p>Two posts are going around about the same topic. On 27 December, an account called <strong>@WildVariable01</strong> published a technical teardown of a Claude Desktop inspection module called <strong>Umber Finch</strong>. On 31 December, <strong>@LuminaBench</strong> posted that Anthropic faces a federal class action lawsuit over the same thing. They are grouped here because they describe the same story from two sides: what the software does and what the legal complaint says about it.</p>
+<p><strong>Update (31 Dec 2026):</strong> Anthropic's engineering lead Rahul Patil has apologized for privacy mistakes and promised vendor and data-collection audits. Read the <a href="https://sir-shaedy.github.io/sage-updates/#/wire/anthropic-privacy-apology-rahul-patil">follow-up post</a> for the company response and user reaction.</p>
 <p>These are claims from public posts and a complaint screenshot. A lawsuit is not proof. Anthropic's response was not included in these posts, and the case has not been decided.</p>
 
 <h2>The moving wheels, in plain words</h2>
@@ -1144,6 +1146,7 @@ window.SAGE_UPDATES_DATA = {
         { label: "Victor (@vikktorrrre) · reply on X about leadership and accountability", url: "https://x.com/vikktorrrre/status/2138898271292580204" },
         { label: "Related Wire coverage: the Umber Finch Claude Desktop scanner story", url: "https://sir-shaedy.github.io/sage-updates/share/anthropic-umber-finch-scanner/" }
       ],
+      related: ["anthropic-umber-finch-scanner"],
       body: `
 <p>On New Year's Eve 2026, <strong>Rahul Patil</strong>, who leads engineering at Anthropic, posted an apology on X about the company's privacy and anti-fraud systems. He said the team had gone deep into the questions over the past few days, found mistakes, and that he felt them deeply as head of engineering. He also admitted the company was too slow to communicate: two privacy incidents had been disclosed in the past week, and many users read about them elsewhere before hearing from Anthropic directly.</p>
 <p>Patil framed the issue around trust. His stated mission is for Claude to be the most dependable AI, and he said Anthropic did not meet that bar on privacy. He called it a weird day for the post, since it was New Year's Eve, but wanted to share it while it was still 2026 somewhere.</p>

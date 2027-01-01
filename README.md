@@ -89,6 +89,7 @@ Add an object to the `wire` array in `data.js`:
   sources: [
     { label: "Source name", url: "https://example.com/source" }
   ],
+  related: ["related-post-id"],   // optional IDs of related Wire posts
   body: `
     <p>Article HTML goes here.</p>
   `
@@ -96,7 +97,9 @@ Add an object to the `wire` array in `data.js`:
 ```
 
 A source without a `url` falls back to a Google search link. The
-`wireCategories` array controls the category filter.
+`wireCategories` array controls the category filter. Use `related` to link
+follow-ups and earlier coverage in both directions, and add a short update
+paragraph to the older post when a new development arrives.
 
 ### Adding a hack
 

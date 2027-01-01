@@ -829,6 +829,20 @@
     var prev = idx > 0 ? items[idx - 1] : null;
     var next = idx < items.length - 1 ? items[idx + 1] : null;
 
+    var relatedPosts = (p.related || []).map(function (rid) {
+      return items.find(function (x) { return x.id === rid; });
+    }).filter(Boolean);
+    var related = relatedPosts.length
+      ? '<div class="wire-related"><h4>Related posts</h4><div class="wire-related-list">' +
+          relatedPosts.map(function (r) {
+            return '<a class="wire-related-card" href="#/wire/' + encodeURIComponent(r.id) + '">' +
+              '<span class="wire-related-cat">' + escHtml(r.category) + '</span>' +
+              '<span class="wire-related-title">' + escHtml(r.title) + '</span>' +
+            '</a>';
+          }).join("") +
+        '</div></div>'
+      : "";
+
     var sources = (p.sources || []).map(function (s) {
       var href = s.url;
       var label = s.label;
@@ -861,6 +875,7 @@
             '<button class="like-btn" type="button" id="likeBtn" aria-pressed="false">' + ICONS.heart + ' <span class="like-label">Like this post</span><span class="like-count" id="likeCount"></span></button>' +
             '<button class="share-btn" type="button" id="shareBtn" aria-label="Share this post">' + ICONS.share + ' <span class="share-label">Share</span></button>' +
           "</div>" +
+          related +
           (sources ? '<div class="wire-sources"><h4>Read more</h4>' + sources + "</div>" : "") +
           '<nav class="wire-post-nav" aria-label="More Wire posts">' +
             (prev
