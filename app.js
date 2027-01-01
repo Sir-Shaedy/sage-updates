@@ -16,6 +16,7 @@
     arrowRight: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/><path d="M11.5 5.5L16 10l-4.5 4.5"/></svg>',
     arrowLeft: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4"/><path d="M8.5 5.5L4 10l4.5 4.5"/></svg>',
     heart: '<svg class="ico ico-sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16.5s-6-3.7-6-8a3.4 3.4 0 0 1 6-2.1 3.4 3.4 0 0 1 6 2.1c0 4.3-6 8-6 8z"/></svg>',
+    check: '<svg class="ico ico-sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>',
     external: '<svg class="ico ico-sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5h7v7"/><path d="M15 5L5 15"/></svg>',
     close: '<svg class="ico ico-sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg>'
   };
@@ -699,13 +700,13 @@
                   (wasRead ? ' aria-label="' + escHtml(x.title) + ' (already read)"' : "") + '>' +
                   '<div class="wire-card-top"><span class="wire-card-cat">' + escHtml(x.category) + "</span>" +
                     '<span class="priority-badge ' + pi.key + '">' + pi.label + "</span>" +
-                    (wasRead ? '<span class="read-badge">Read</span>' : "") +
+                    (wasRead ? '<span class="read-badge">' + ICONS.check + ' Read</span>' : "") +
                   "</div>" +
                   "<h2>" + escHtml(x.title) + "</h2>" +
                   "<p>" + escHtml(x.summary) + "</p>" +
                   '<div class="wire-card-foot">' +
                     '<span class="wire-card-source">' + escHtml(source) + "</span>" +
-                    '<span class="wire-card-read">Read post ' + ICONS.arrowRight + "</span>" +
+                    '<span class="wire-card-read">' + (wasRead ? "Read again " : "Read post ") + ICONS.arrowRight + "</span>" +
                   "</div>" +
                 "</a>"
               );

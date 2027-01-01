@@ -269,14 +269,20 @@ body.menu-open .menu-btn span:nth-child(3) { transform: translate(-50%, 0) rotat
   background: var(--card); padding: 20px 22px; transition: border-color 0.18s ease, transform 0.18s ease;
 }
 .wire-card:hover { border-color: rgba(168, 85, 47, 0.45); transform: translateY(-2px); }
-.wire-card.is-read { background: var(--bg-soft); border-color: var(--line); opacity: 0.62; }
-.wire-card.is-read:hover { opacity: 0.82; }
-.wire-card.is-read h2, .wire-card.is-read p { color: var(--dim); }
-.wire-card.is-read .wire-card-cat, .wire-card.is-read .wire-card-read { color: var(--dim); }
+.wire-card.is-read {
+  background: #d5d9de; border-color: rgba(24, 26, 29, 0.16);
+  box-shadow: inset 4px 0 0 #8e959d;
+}
+.wire-card.is-read:hover { border-color: rgba(24, 26, 29, 0.28); background: #cfd4da; }
+.wire-card.is-read h2 { color: #666d75; }
+.wire-card.is-read p { color: #70777f; }
+.wire-card.is-read .wire-card-cat, .wire-card.is-read .wire-card-read { color: #6c737b; }
+.wire-card.is-read .priority-badge { filter: grayscale(1); opacity: 0.75; }
 .read-badge {
-  margin-left: auto; font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.08em;
-  text-transform: uppercase; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line);
-  color: var(--dim); background: transparent; white-space: nowrap;
+  margin-left: auto; display: inline-flex; align-items: center; gap: 4px;
+  font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 3px 9px; border-radius: 999px;
+  border: 1px solid #555d66; color: #f7f8fa; background: #555d66; white-space: nowrap;
 }
 
 .priority-badge {
