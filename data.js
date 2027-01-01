@@ -19,6 +19,7 @@ window.SAGE_UPDATES_DATA = {
     { text: "Ethereum Research: what stays immutable if AI keeps breaking code? (29 Dec 2026)", url: "#/wire/pqai-smart-contracts-immutability" },
     { text: "SEAL 911 handled ~2,950 tickets in 2026; AI attack frameworks surged in Q4", url: "#/wire/seal-911-2026-report" },
     { text: "Why Lean 4 is becoming a core Web3 security skill in 2027", url: "#/wire/lean-4-web3-security-proof-layer" },
+    { text: "Ethereum is retiring 0x00 validators; convert before Heze and Izar", url: "#/wire/ethereum-0x00-validator-retirement" },
     { text: "US government urges faster post-quantum migration (30 Dec 2026)", url: "#/wire/gov-pqc-migration-statement" },
     { text: "Bittensor whitehat report: production patched, no bounty, no credit", url: "#/wire/bittensor-whitehat-disclosure" },
     { text: "Immunefi founder's 2027 predictions: more hacks, more AI, no quantum break yet", url: "#/wire/mitchell-2027-predictions" },
@@ -848,6 +849,87 @@ window.SAGE_UPDATES_DATA = {
 </ul>
 <p>For a guided starting point, <a href="https://sir-shaedy.github.io/lean-from-sir-shades/" target="_blank" rel="noopener">Lean from Sir Shades</a> is a short practical course with a live playground that goes from basic Lean files to functions, theorems, and compiled proofs.</p>
 <p>Lean 4 will not replace auditors. It will make the strongest auditors harder to fool. And as AI systems get faster at finding bugs and drafting code, a kernel that can check what was actually proved becomes more valuable, not less. If 2027 goes the way the early signal suggests, "can you read a Lean proof?" will sit next to "can you read Solidity?" on more security job descriptions.</p>
+`
+    },
+    {
+      id: "ethereum-0x00-validator-retirement",
+      priority: "important",
+      date: "2027-01-01",
+      published: "2026-12-31",
+      category: "PQC Updates",
+      title: "Ethereum is retiring 0x00 validators before quantum keys arrive",
+      summary: "The Ethereum Foundation says legacy 0x00 withdrawal credentials are being phased out. From Heze, new 0x00 deposits will be skipped and the ETH stuck in the deposit contract. Existing 0x00 validators need to convert to 0x01 or 0x02 before Izar or risk permanently locked stake.",
+      sources: [
+        { label: "Ethereum Foundation · 0x00 Validators Are Going Away, Starting with Heze (31 Dec 2026)", url: "https://blog.ethereum.org/2026/12/31/disallow-new-0x00-validators" },
+        { label: "EIP-8365 · Disallow new 0x00 validators", url: "https://eips.ethereum.org/EIPS/eip-8365" },
+        { label: "Ethereum Magicians · EIP-8365 discussion", url: "https://ethereum-magicians.org/t/eip-8365-bls-withdrawal-credential-retirement/29284" }
+      ],
+      body: `
+<p>Ethereum is cleaning out its oldest validator format before post-quantum cryptography arrives. On 31 December 2026, the Ethereum Foundation published a protocol announcement that starts the formal retirement of <strong>0x00 withdrawal credentials</strong>, the original credential type from the Beacon Chain launch in 2020.</p>
+<p>Most validators left 0x00 behind years ago. But roughly <strong>8,509 active validators</strong> still use it, holding around <strong>317,300 ETH</strong> as of 10 December 2026. The Foundation is giving operators a long warning. Waiting too long now carries a very real risk of permanently locked stake.</p>
+
+<h2>The short version</h2>
+<ul>
+  <li><strong>At Heze</strong>, the next consensus-layer upgrade expected in early 2027, new deposits that would create a 0x00 validator will be skipped. The ETH from those deposits stays stuck in the deposit contract and cannot be recovered.</li>
+  <li><strong>Existing 0x00 validators</strong> are not changed by Heze itself. They keep validating, earning rewards, and receiving top-ups.</li>
+  <li><strong>Before Izar</strong>, the consensus-layer fork after Heze, remaining 0x00 validators need to convert to 0x01 or 0x02 credentials.</li>
+  <li><strong>At Izar</strong>, the old BLS-to-execution conversion path is expected to be removed, remaining 0x00 validators are expected to be exited, and their ETH would be locked on the beacon chain with no guaranteed recovery route.</li>
+</ul>
+<p>If you simply hold ETH, use a liquid staking token, or stake through a custodian, this is mostly their job to handle. If you run validators or prepare deposit data yourself, read on.</p>
+
+<h2>What withdrawal credentials are</h2>
+<p>Every Ethereum validator has <strong>withdrawal credentials</strong>. They decide where the staked ETH and rewards can go when they leave the validator. The first byte of the credential is the type.</p>
+<ul>
+  <li><strong>0x00:</strong> the original format from 2020. It is controlled by a BLS withdrawal key and has no execution-layer address attached. Funds cannot be withdrawn until the credential is converted.</li>
+  <li><strong>0x01:</strong> introduced with Shapella in April 2023. It points to an execution address and allows automatic sweeping of balance above 32 ETH.</li>
+  <li><strong>0x02:</strong> compounding credentials introduced with Pectra. It also uses an execution address, but supports higher effective balances, up to 2,048 ETH, and compounds rewards.</li>
+</ul>
+<p>After Shapella, the 0x00 validator count fell from around 600,000 to roughly 8,509. Migration then slowed to a few dozen conversions a month. Several hundred remaining validators have not attested in more than six months, which suggests some operators may have already lost their keys.</p>
+<p>You can check a validator's credentials on explorers such as beaconcha.in or by querying a beacon node. The Ethereum documentation on withdrawal credentials is on ethereum.org.</p>
+
+<h2>What changes at Heze: EIP-8365</h2>
+<p>The rule is formalized in <a href="https://eips.ethereum.org/EIPS/eip-8365" target="_blank" rel="noopener">EIP-8365</a>, scheduled for Heze on All Core Devs Consensus call #193 on 10 December 2026. Mainnet activation is expected in early 2027, with the exact date to be announced. Testnet dates will come separately.</p>
+<p>From Heze onward:</p>
+<ul>
+  <li>Deposits that would create a new validator with 0x00 credentials are skipped on the consensus layer.</li>
+  <li>The ETH from such a deposit remains permanently in the deposit contract and cannot be recovered.</li>
+  <li>This applies even to 0x00 deposits already sitting in the pending queue if they are processed after activation.</li>
+  <li>Existing 0x00 validators are unaffected. They continue validating, earning rewards, and accepting top-ups.</li>
+  <li>Top-ups to existing validators of any credential type continue to work normally.</li>
+  <li>The execution-layer deposit contract still accepts 0x00 transactions. The filtering happens later at the consensus layer, so a transaction that looks accepted can still produce a stuck deposit.</li>
+</ul>
+<p>That last point is the sharp edge. The deposit contract does not know about the new consensus rule. Sending a 0x00 deposit is like mailing a cheque to a building that has already stopped accepting that account. The cheque arrives at the contract, but nobody can cash it.</p>
+
+<h2>Why this is a post-quantum cleanup</h2>
+<p>Ethereum wants to move away from BLS signatures and toward post-quantum signature schemes. Converting out of 0x00 today requires a BLS signature from the withdrawal key. Once quantum computers are powerful enough to forge BLS signatures, that proof of ownership stops being trustworthy.</p>
+<p>So 0x00 has to go before the wider post-quantum migration can be done cleanly. The old format is a legacy door that cannot be re-keyed for the new lock.</p>
+
+<h2>What happens at Izar</h2>
+<p>Izar is the consensus-layer fork after Heze. It is expected to begin the shift to post-quantum keys, with <strong>PQ Orbit</strong> selected as a key design element for limiting simultaneous voters because post-quantum signatures are larger.</p>
+<p>Under that design, validators register their post-quantum keys from their withdrawal address. A 0x00 validator has no execution-layer address, so it cannot perform that registration. The BLS-to-execution conversion operation is expected to be removed at Izar, and any validator still on 0x00 is expected to be exited. Its ETH stays on the beacon chain with no guaranteed way to withdraw it.</p>
+<p>Some core developers have noted that the exact handling of leftover 0x00 validators at Izar is not fully finalized in every detail. The Foundation is direct about the practical takeaway: do not count on a future rescue mechanism. Ways to recover stake might appear later, but there is no guaranteed timeline.</p>
+
+<h2>What operators should do</h2>
+<p>If you run an existing 0x00 validator, convert to 0x01 as soon as possible through a BLS-to-execution change signed with the withdrawal key or mnemonic. This attaches a permanent execution address that you control. Instructions are on the Staking Launchpad withdrawals page.</p>
+<p>After that, you can optionally move to 0x02 compounding credentials with a consolidation request from that execution address. The conversion address cannot be changed later, so choose it carefully. If a client or staking provider holds your withdrawal key, contact them promptly.</p>
+<p>If you are making a new deposit:</p>
+<ul>
+  <li>Always use 0x01 or 0x02 credentials.</li>
+  <li>The Staking Launchpad already rejects 0x00 deposit data, but double-check the <code>withdrawal_credentials</code> field in any deposit JSON before submitting.</li>
+  <li>Regenerate and discard old, unused 0x00 deposit files so nobody submits them by mistake later.</li>
+</ul>
+
+<h2>Edge cases that can still bite</h2>
+<ul>
+  <li><strong>Lost withdrawal keys:</strong> the validator can keep running until Izar or a forced exit, but conversion and withdrawal become impossible. That risk exists today and gets more expensive with every delay.</li>
+  <li><strong>Queued deposits:</strong> a 0x00 deposit submitted before Heze can still be lost if the consensus layer processes it after activation.</li>
+  <li><strong>Top-ups:</strong> safe for existing 0x00 validators, but the added ETH shares the same lock-up risk if conversion does not happen before Izar.</li>
+  <li><strong>Stale tooling:</strong> old scripts or saved deposit files can silently generate 0x00 data. Check what your tooling outputs, not what it says it supports.</li>
+</ul>
+
+<h2>The takeaway</h2>
+<p>The amount of ETH still on 0x00 is a small share of the network, but it is a large amount for the people who hold it. The fix is simple and one-way: convert to 0x01 now, optionally move to 0x02, and confirm the execution address before signing.</p>
+<p>Ethereum's post-quantum transition is not only about new signature schemes. It also means removing old formats that cannot survive the handover. 0x00 is the first big piece of legacy plumbing to go.</p>
 `
     },
   ]

@@ -844,8 +844,16 @@
         }
       }
 
+      function sharePageUrl(id) {
+        try {
+          var url = new URL("p/" + encodeURIComponent(id) + "/", location.href);
+          if (url.protocol === "http:" || url.protocol === "https:") return url.href;
+        } catch (e) {}
+        return location.origin + location.pathname + location.search + "#/wire/" + encodeURIComponent(id);
+      }
+
       shareBtn.addEventListener("click", function () {
-        var shareUrl = location.origin + location.pathname + location.search + "#/wire/" + encodeURIComponent(p.id);
+        var shareUrl = sharePageUrl(p.id);
         if (navigator.share) {
           navigator.share({
             title: p.title + " · The Sage Updates",

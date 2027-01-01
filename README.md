@@ -64,6 +64,20 @@ Add an object to `wire` in `data.js` with `id`, `date` (upload date),
 `{label, url}`; empty `url` falls back to a Google search), and `body` (HTML).
 Categories live in `wireCategories`.
 
+## Share previews and OG images
+
+After adding or editing Wire posts, rebuild the static share pages and preview
+images:
+
+```bash
+python3 scripts/build_social.py
+```
+
+This uses Node to read `data.js` and Pillow to generate branded 1200x630
+preview images under `assets/og/` plus redirect pages under `p/<id>/`. The
+Share button uses the `/p/<id>/` URL so social platforms can read per-post
+Open Graph and Twitter card metadata. Commit the generated files with the post.
+
 ## GitHub Pages
 
 The site is static. Publish the repository root with GitHub Pages from the
