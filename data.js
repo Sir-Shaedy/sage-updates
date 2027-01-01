@@ -47,6 +47,7 @@ window.SAGE_UPDATES_DATA = {
   ],
 
   ticker: [
+    { text: "Grok 5 said 'available to Ultra'. Paying Ultra users are still waiting", url: "#/wire/grok-5-beta-ultra-waitlist" },
     { text: "PQZ brings post-quantum confidential tokens to the EVM, with measured size and gas costs", url: "#/wire/pqz-post-quantum-confidential-tokens" },
     { text: "DDC/USDT PancakeSwap pool drained on BSC after 50-cycle invariant exploit", url: "#/hacks" },
     { text: "He bought USDT on Bybit P2P. Months later, Nigerian police held him for 24 hours", url: "#/wire/nigeria-p2p-usdt-arrest" },
@@ -1172,7 +1173,7 @@ window.SAGE_UPDATES_DATA = {
         { label: "Victor (@vikktorrrre) · reply on X about leadership and accountability", url: "https://x.com/vikktorrrre/status/2138898271292580204" },
         { label: "Related Wire coverage: the Umber Finch Claude Desktop scanner story", url: "https://sir-shaedy.github.io/sage-updates/share/anthropic-umber-finch-scanner/" }
       ],
-      related: ["anthropic-umber-finch-scanner", "taelin-anthropic-100k-refund-dispute"],
+      related: ["anthropic-umber-finch-scanner", "taelin-anthropic-100k-refund-dispute", "grok-5-beta-ultra-waitlist"],
       body: `
 <p>On New Year's Eve 2026, <strong>Rahul Patil</strong>, who leads engineering at Anthropic, posted an apology on X about the company's privacy and anti-fraud systems. He said the team had gone deep into the questions over the past few days, found mistakes, and that he felt them deeply as head of engineering. He also admitted the company was too slow to communicate: two privacy incidents had been disclosed in the past week, and many users read about them elsewhere before hearing from Anthropic directly.</p>
 <p>Patil framed the issue around trust. His stated mission is for Claude to be the most dependable AI, and he said Anthropic did not meet that bar on privacy. He called it a weird day for the post, since it was New Year's Eve, but wanted to share it while it was still 2026 somewhere.</p>
@@ -1308,7 +1309,7 @@ window.SAGE_UPDATES_DATA = {
         { label: "Victor Taelin (@VictorTaelin) post and thread on X (30 Dec 2026)" },
         { label: "Victor Taelin follow-up on X (30 Dec 2026)", url: "https://x.com/VictorTaelin/status/2138069426578805175" }
       ],
-      related: ["anthropic-privacy-apology-rahul-patil"],
+      related: ["anthropic-privacy-apology-rahul-patil", "grok-5-beta-ultra-waitlist"],
       body: `
 <p>On 30 December 2026, AI researcher <strong>Victor Taelin</strong> (@VictorTaelin) posted that Anthropic had refused to refund the $100,000 he paid to use Claude for his AI research. His complaint was direct: Anthropic changed what prompts it allows after he subscribed, refused all of his research prompts, and kept the money for a service he says it stopped providing. The post drew about 5.1 million views.</p>
 <p>Taelin is not a random account. He is a well-known builder and researcher in the functional programming and symbolic AI communities. That reach turned a billing dispute into a public argument about what a customer is actually buying when they prepay for access to a closed AI model.</p>
@@ -1653,6 +1654,62 @@ window.SAGE_UPDATES_DATA = {
 <h2>The bottom line</h2>
 <p>PQZ is not a product and does not pretend to be one. It is an unusually complete research artifact: specification, parameter sets, proof systems, pool design, measured prover and verifier costs, gas numbers, and a list of its own defects. The results suggest post-quantum confidential tokens are feasible on an EVM chain at the proof level, with median proving under a second on a laptop and verifier times in milliseconds.</p>
 <p>The catch is the bill. Post-quantum privacy is heavy: 18 KB keys and ciphertexts, tens of kilobytes per proof, roughly 200 KB for pool proofs, and transaction gas budgets that fit only because of proposed EIPs and careful engineering. If Ethereum wants confidential tokens that survive quantum computers, this is what the cost looks like in 2027. The useful next step is exactly what the author asks for: cryptographers trying to break it.</p>
+`
+    },
+    {
+      id: "grok-5-beta-ultra-waitlist",
+      priority: "important",
+      date: "2027-01-01",
+      published: "2027-01-01",
+      updated: "2027-01-01T21:10:00Z",
+      category: "X Updates",
+      title: "Grok 5 said 'available to Ultra'. Ultra users are still waiting.",
+      summary: "SpaceXSI opened Grok 5 beta to a small early group on New Year's Day while paying Ultra and legacy SuperGrok Heavy subscribers hit a waitlist and watched influencers show off access. The backlash brought refund demands, 'worst launch ever' replies, and warnings to read the terms before pasting private code.",
+      sources: [
+        { label: "X posts: Ultra and SuperGrok Heavy subscribers on the Grok 5 beta waitlist (1 Jan 2027)", url: "https://x.com/isdadtrue" },
+        { label: "Grok (@grok) · rollout reply on X (1 Jan 2027)", url: "https://x.com/grok" },
+        { label: "Senerman (@Senerman) quoting @BenjiRichter on Grok 5 terms on X (1 Jan 2027)", url: "https://x.com/BenjiRichter/status/2138759973995679988" },
+        { label: "Lingo (@LingoTheVaas) · rollout criticism thread on X (1 Jan 2027)", url: "https://x.com/LingoTheVaas/status/2139024968964857956" },
+        { label: "DomAtSiteSage (@DomAtSiteSage) · Ultra upgrade reaction on X (1 Jan 2027)", url: "https://x.com/DomAtSiteSage/status/2139001498923131247" }
+      ],
+      related: ["anthropic-privacy-apology-rahul-patil", "taelin-anthropic-100k-refund-dispute"],
+      body: `
+<p>On New Year's Day 2027, SpaceXSI's Grok 5 beta rollout turned into a public argument about who actually gets access. Posts circulating on X said the beta was open to closed-beta users and Ultra subscribers. Many people paying for Ultra, and older SuperGrok Heavy plans, said they still could not use it. A small group of influencers and early invitees already had it and were posting demos.</p>
+<p>That gap is the whole story. Paying customers expected a key. What many got was a waiting screen.</p>
+
+<h2>What the rollout looked like</h2>
+<ul>
+  <li><strong>The promise:</strong> Posts and screenshots pointed to wording that Grok 5 was “now available to closed beta and Ultra users.” People read that as: pay for Ultra, get the model.</li>
+  <li><strong>The bot's answer:</strong> @grok replied that the beta was rolling out to Ultra subscribers under capacity limits and told people to request access at grok.com/grok-5-beta and check the model picker. Users replied that they were on Ultra, or had already applied, and still saw nothing.</li>
+  <li><strong>The waitlist:</strong> Jacob Brown asked whether Grok 5 was available for Ultra right now. The reply was blunt: “Ultra. Not yet.” Adam Holter said he upgraded to Ultra to get Grok 5 and still did not have access. @isdadtrue was still waiting on New Year's Day, and @lalopenguin joked that you need more followers to get into the beta.</li>
+  <li><strong>The legacy gap:</strong> SuperGrok Heavy subscribers said they had prepaid or stayed on older plans and were not included. @RickRossTN called it disrespectful to give beta access to Ultra while skipping prepaid Heavy customers. @Sasquatch_brah said the legacy plan left them stuck until May.</li>
+</ul>
+
+<h2>Why people called it bait-and-switch</h2>
+<p>Users were not only annoyed about a delay. They were annoyed about the difference between the marketing and the queue position. @jason920612 called it a PR stunt to technically keep a 2026 release promise, arguing that non-subscribers cannot verify access, so the hype pulls people into Ultra only for them to hit the same waitlist as regular beta applicants.</p>
+<p>@RoketsSI said Grok 5 should be immediately available to Ultra and that, for now, only a select few influencers seemed to have it. Others compared notes: “Ultra plan, Ultra waitlist,” “Artificial General Waitlist,” and “worst model release.” @Scheerschmidt1 called the release management around Grok a joke. @defmetal complained that the highest-paying customers were passed up for xqc.</p>
+<p>Price made it sharper. Posts mentioned Ultra plans around $200 a month, a SuperGrok Heavy legacy plan around $300, and an Ultra discount deal at $135. @DomAtSiteSage summed up the mood: jokes on me for upgrading back to Ultra the night before.</p>
+<p>Some users argued the rollout was simply staged. @rafthemaster said this is a beta with early access being given gradually to Ultra subscribers, that Grok 4.7 is still the production model, and that access would roll out on its own. Even if that is the plan, the messaging is the problem. When a post says “available to Ultra users,” customers read that as “I can use it now,” not “I am in line for a capacity-limited beta.”</p>
+
+<h2>The terms-of-service warning</h2>
+<p>For developers, security researchers, and Web3 auditors, the more serious warning came from the terms conversation. Users shared a post telling people not to paste a single line of private code or AI research into consumer Grok 5 before reading SpaceXSI's Terms of Service. Others summarized the concern more bluntly: “All your code is SpaceX property,” and “even if you pay for a service they own your product.”</p>
+<p>Those are user readings of the terms, not a legal ruling. The practical point is still worth taking seriously: before pasting client source, audit findings, exploit notes, or private research into a consumer AI product, read how the service handles inputs, retention, human review, and training. If the terms are unclear, treat the prompt box as public.</p>
+
+<h2>Refund demands and the replies</h2>
+<p>Anger quickly turned into billing advice. @imjaglol told people to request a refund and dispute the charge for not getting the product advertised. @sev2jb told one user to be mad at Apple for a $60 in-app subscription. @alexhraber replied: “you're just discovering his entire business model.”</p>
+<p>@Igbeauxx said ads started appearing on SuperGrok Heavy after users were told to cancel Premium Plus if they had it. @enfiel_luka replied that X Premium is included with SuperGrok Heavy and suggested the subscription prompt was a glitch. Others said they would wait, dispute, or switch models entirely.</p>
+
+<h2>What to watch next</h2>
+<ul>
+  <li><strong>Official clarification:</strong> who is actually eligible, how the waitlist works, and when Ultra access stops being “soon.”</li>
+  <li><strong>Capacity claims:</strong> whether SpaceXSI shares rollout numbers or a timeline instead of leaving @grok to argue with users in the replies.</li>
+  <li><strong>The terms:</strong> a plain-English answer on what happens to pasted code and research, and whether paid or enterprise tiers differ.</li>
+  <li><strong>Refunds:</strong> how Apple in-app subscriptions and direct Ultra or Heavy plans are handled when buyers say the advertised access never arrived.</li>
+</ul>
+
+<h2>The bottom line</h2>
+<p>Grok 5 might be very good. That is not what this fight is about. The launch message said Ultra users could get in, while the actual experience looked like early access for select accounts and a waiting room for everyone else.</p>
+<p>For developers, the lesson is double: do not paste private code into a tool whose terms you have not read, and do not treat “available” as “usable” until the product actually shows it.</p>
 `
     },
   ]

@@ -9,6 +9,7 @@ window.SAGE_SHORT_LINKS = {
   "ethereum-0x00-validator-retirement": "https://is.gd/aV6GRY",
   "gov-pqc-migration-statement": "https://is.gd/CPl7bi",
   "grego-ai-2026-wrapped": "https://is.gd/vcmL1O",
+  "grok-5-beta-ultra-waitlist": "https://is.gd/mzf0qI",
   "lean-4-web3-security-proof-layer": "https://is.gd/p3ND49",
   "microsoft-mai-cyber-flash": "https://is.gd/gJXdLx",
   "mitchell-2027-predictions": "https://is.gd/oW7SDD",

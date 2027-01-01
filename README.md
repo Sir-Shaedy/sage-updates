@@ -83,6 +83,7 @@ Add an object to the `wire` array in `data.js`:
   priority: "important",        // "critical" | "important" | "standard"
   date: "2027-01-01",           // upload date, YYYY-MM-DD
   published: "2026-12-31",      // original publication date, YYYY-MM-DD
+  updated: "2027-01-01T20:45:00Z", // optional update timestamp; puts the post at the top
   category: "Research",         // must match an entry in wireCategories
   title: "Post title",
   summary: "Short plain-English summary for cards and previews.",
@@ -97,7 +98,11 @@ Add an object to the `wire` array in `data.js`:
 ```
 
 A source without a `url` falls back to a Google search link. The
-`wireCategories` array controls the category filter. Use `related` to link
+`wireCategories` array controls the category filter. Posts are sorted by
+`updated` when present, otherwise by `date`; posts sharing the same date fall
+back to their order in `wire`, with later entries first. Append new posts so
+the latest update appears at the top, then original publication date and
+priority break any remaining ties. Use `related` to link
 follow-ups and earlier coverage in both directions, and add a short update
 paragraph to the older post when a new development arrives.
 

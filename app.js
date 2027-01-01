@@ -61,11 +61,16 @@
   }
 
   var PRIORITY_RANK = { critical: 0, important: 1, standard: 2 };
+  var WIRE_INDEX = {};
+  (DATA.wire || []).forEach(function (post, i) { WIRE_INDEX[post.id] = i; });
 
   function compareWirePosts(a, b) {
-    var ua = Date.parse(String(a.date || ""));
-    var ub = Date.parse(String(b.date || ""));
+    var ua = Date.parse(String(a.updated || a.date || ""));
+    var ub = Date.parse(String(b.updated || b.date || ""));
     if (isFinite(ua) && isFinite(ub) && ua !== ub) return ub - ua;
+    var ia = WIRE_INDEX[a.id];
+    var ib = WIRE_INDEX[b.id];
+    if (ia != null && ib != null && ia !== ib) return ib - ia;
     var pa = Date.parse(String(a.published || a.date || ""));
     var pb = Date.parse(String(b.published || b.date || ""));
     if (isFinite(pa) && isFinite(pb) && pa !== pb) return pb - pa;
