@@ -126,7 +126,7 @@ body.menu-open .menu-btn span:nth-child(3) { transform: translate(-50%, 0) rotat
 .mm-link { font-family: var(--serif); font-size: 2rem; line-height: 1.15; padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--ink); }
 
 /* Shared */
-.page-hero { position: relative; padding: calc(var(--header) + var(--ticker) + 62px) 24px 30px; overflow: hidden; }
+.page-hero { position: relative; padding: calc(var(--header) + var(--ticker) + 36px) 24px 26px; overflow: hidden; }
 .page-hero::before {
   content: ""; position: absolute; width: 850px; height: 560px; right: -260px; top: -220px;
   background: radial-gradient(closest-side, rgba(168, 85, 47, 0.12), transparent 72%); pointer-events: none;
@@ -372,7 +372,7 @@ body.menu-open .menu-btn span:nth-child(3) { transform: translate(-50%, 0) rotat
   .brand-logo { height: 28px; }
   .ticker-label { padding: 0 10px; font-size: 0.52rem; }
   .ticker-item { padding: 0 12px; font-size: 0.6rem; }
-  .page-hero { padding: calc(var(--header) + var(--ticker) + 46px) 20px 24px; }
+  .page-hero { padding: calc(var(--header) + var(--ticker) + 20px) 20px 20px; }
   .wire-filters, .priority-filters {
     flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
     margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px;
