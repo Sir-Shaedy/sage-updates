@@ -1140,7 +1140,8 @@ window.SAGE_UPDATES_DATA = {
       title: "Anthropic's engineering lead apologized for privacy mistakes. Users are not reassured yet",
       summary: "Rahul Patil, who leads engineering at Anthropic, posted a New Year's Eve apology after two privacy incidents in one week. He promised privacy principles, vendor and data-collection audits, and more staffing. The replies focused on broken trust, inconsistent enforcement, and why employees are carrying the blame.",
       sources: [
-        { label: "Anthropic engineering lead Rahul Patil's statement on X (31 Dec 2026)" },
+        { label: "Anthropic (@AnthropicAI) · Rahul Patil statement on X (31 Dec 2026)", url: "https://x.com/AnthropicAI/status/2138823724597948788" },
+        { label: "Victor (@vikktorrrre) · reply on X about leadership and accountability", url: "https://x.com/vikktorrrre/status/2138898271292580204" },
         { label: "Related Wire coverage: the Umber Finch Claude Desktop scanner story", url: "https://sir-shaedy.github.io/sage-updates/share/anthropic-umber-finch-scanner/" }
       ],
       body: `
