@@ -12,6 +12,7 @@ window.SAGE_SHORT_LINKS = {
   "lean-4-web3-security-proof-layer": "https://is.gd/p3ND49",
   "microsoft-mai-cyber-flash": "https://is.gd/gJXdLx",
   "mitchell-2027-predictions": "https://is.gd/oW7SDD",
+  "nigeria-p2p-usdt-arrest": "https://is.gd/yY8Mfw",
   "pqai-smart-contracts-immutability": "https://is.gd/PfkGcE",
   "pqc-accounts-hegota": "https://is.gd/2wAR4k",
   "pqc-das-tighter-proof": "https://is.gd/ZNosBU",

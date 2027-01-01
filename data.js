@@ -32,6 +32,7 @@ window.SAGE_UPDATES_DATA = {
   ],
 
   ticker: [
+    { text: "He bought USDT on Bybit P2P. Months later, Nigerian police held him for 24 hours", url: "#/wire/nigeria-p2p-usdt-arrest" },
     { text: "A $1M Binance freeze looked like abuse until on-chain sleuths traced the USDT", url: "#/wire/binance-1m-usdt-freeze-onchain-trace" },
     { text: "Relay's day-one exploit spawned airdrop memes and skepticism over 'no user funds at risk'", url: "#/wire/relay-day-one-exploit-memes" },
     { text: "Taelin says Anthropic kept $100k after refusing his research prompts", url: "#/wire/taelin-anthropic-100k-refund-dispute" },
@@ -1408,6 +1409,7 @@ window.SAGE_UPDATES_DATA = {
         { label: "鲍小童 (@jkcming) on the freeze and swap tracing (1 Jan 2027)", url: "https://x.com/jkcming/status/2138836360253591663" },
         { label: "Heena (@Heena05063889) summary of the withdrawal timeline", url: "https://x.com/Heena05063889/status/2138864118966931791" }
       ],
+      related: ["nigeria-p2p-usdt-arrest"],
       body: `
 <p>On 31 December 2026, an X user posting as <strong>Smeeeeee</strong> (@Smeeeeeeki) published a long complaint thread: they had deposited <strong>1 million USDT</strong> on Binance and still could not withdraw it after <strong>62 days</strong>. The post asked whether this was the integrity of the world's largest exchange, and the thread drew 130,000+ views, screenshots of support chats, and a lot of outrage.</p>
 <p>Then the on-chain analysts showed up. Their conclusion flipped the story: the deposit was not a random innocent transfer caught in a broken system. According to the tracing threads, it came from an address tied to a Southeast Asian money-laundering network, and Binance's freeze was risk control doing exactly what risk control is supposed to do.</p>
@@ -1467,6 +1469,77 @@ window.SAGE_UPDATES_DATA = {
   <li><strong>Treat a freeze as a legal process, not a support ticket.</strong> If the money is legitimate, get a lawyer early and be ready to document where it came from.</li>
 </ul>
 <p>The account was under review before the deposit and still accepted $1M. That deserves a better explanation from Binance. But "Binance froze my money" turned out to be an incomplete story. The rest of the story was written on-chain.</p>
+`
+    },
+    {
+      id: "nigeria-p2p-usdt-arrest",
+      priority: "important",
+      date: "2027-01-01",
+      published: "2026-12-31",
+      category: "X Updates",
+      title: "He bought USDT on Bybit P2P. Months later, Nigerian police held him for 24 hours",
+      summary: "A Nigerian trader says he was detained for more than a day because a Bybit P2P vendor he bought from months earlier was later flagged for fraud. The case exposes the part of P2P nobody likes to talk about: your bank account is tied to a stranger's money trail.",
+      sources: [
+        { label: "TAOFIQ (@Taofiq) thread on X (31 Dec 2026)", url: "https://x.com/Taofiq/status/2138700343898722802" },
+        { label: "@satizzlestmg post on X about the 24-hour detention (31 Dec 2026)", url: "https://x.com/satizzlestmg/status/2138584683583513031" }
+      ],
+      related: ["binance-1m-usdt-freeze-onchain-trace"],
+      body: `
+<p>On 31 December 2026, a Nigerian X user known as <strong>TAOFIQ</strong> (@Taofiq) posted that the Nigerian police had arrested a man and held him in custody for more than 24 hours because he bought USDT on Bybit P2P months earlier. The man did not scam anyone, according to the post. He made a normal peer-to-peer trade, and the vendor he bought from is now being tracked for fraud. Police could not find the vendor, so they held the buyer instead.</p>
+<p>A separate post from @satizzlestmg, which drew 69,000+ views, named the detained trader as @sxdiqcarter_ and made the same point: he was arrested by proxy after trading on a registered platform with a registered Bybit vendor who is being investigated for fraud.</p>
+<p>Both posts say the trader was eventually released. Neither post includes an official police statement, a charge sheet, or a public response from Bybit. The account is a warning from the people involved, not a court record, but it describes a risk that every P2P trader carries.</p>
+
+<h2>How P2P turns a stranger's bank account into your problem</h2>
+<p><strong>P2P, or peer-to-peer, trading</strong> means the exchange matches a buyer and a seller, but the actual money moves directly between their bank accounts. The exchange handles the crypto escrow and verifies users through KYC. It is not the party sending or receiving the naira.</p>
+<p>That creates a simple chain:</p>
+<ol>
+  <li>Someone with stolen or fraudulent naira wants USDT. They use a P2P merchant or a compromised bank account to buy it.</li>
+  <li>A legitimate buyer wants USDT. They pay naira to that merchant's account, or receive naira from a flagged account, depending on which side of the trade they are on.</li>
+  <li>Months later, investigators trace the fraud money through the banking system. The trail ends at a bank account connected to the P2P trade.</li>
+  <li>If the original suspect is gone, the person at the end of the trail can end up explaining the transaction to police.</li>
+</ol>
+<p>TAOFIQ's core point is that the platform's KYC does not launder the risk on the fiat side. "Your naira is tied to a stranger's bank account," he wrote. "If that stranger turns out to be a fraudster, investigators follow the money, and it can lead straight to your door."</p>
+<p>He also said Nigerian police had already traced about <strong>₦3.6 billion</strong> of alleged fraud money converted into USDT through Bybit P2P this year. That figure is his claim, not something independently verified in the thread.</p>
+
+<h2>It is not only police risk</h2>
+<p>Other replies showed a quieter version of the same problem: frozen bank accounts.</p>
+<ul>
+  <li>One user said Kuda had frozen or locked <strong>₦63,500</strong> because someone paid them with fraudulent money.</li>
+  <li>Another said they stopped being a P2P vendor after repeated anti-fraud and EFCC invitations, describing the risk of receiving "bad naira" no matter how careful you are.</li>
+  <li>A third said people do not understand how P2P exposes their bank account until it happens to them.</li>
+</ul>
+<p>This mirrors the Binance case earlier this week, where a $1 million USDT deposit was frozen after on-chain analysts traced it to an allegedly tainted source. In that case the exchange was the one blocking funds. Here, the exchange is where the trade happened, and the police and banks are the ones following the naira trail.</p>
+
+<h2>The Nigerian regulatory backdrop</h2>
+<p>The replies also turned into a debate about whether Bybit is licensed to operate in Nigeria. One user said they did not know Bybit was not licensed there. Another said no major crypto exchange operating in Nigeria has a Nigerian licence, and that they use Dubai or US licences instead.</p>
+<p>A community regulatory summary posted in the thread claimed:</p>
+<ul>
+  <li>Bybit does not hold Securities and Exchange Commission (SEC) Nigeria registration or ARIP approval.</li>
+  <li>Only a small set of local or approved platforms, such as Quidax, Luno, and Blockchain.com's local entity, have full Digital Assets Exchange registration.</li>
+  <li>The SEC treats operating without registration as unlawful under the Investments and Securities Act 2025.</li>
+  <li>The NCC ordered ISP blocks in 2024, while P2P naira trading continued.</li>
+  <li>The CBN's November 2026 rules for virtual assets add licensing, BVN matching, and anti-money-laundering duties for P2P and stablecoins, according to that summary.</li>
+</ul>
+<p>These specific regulatory claims come from posts in the thread, not from official documents checked here. They are worth verifying with the SEC, CBN, and the exchange if you are trading in Nigeria. What is not disputed is the practical environment: Nigeria has restricted crypto rails through banks, pushed traders toward P2P, and still has active fraud investigations that follow naira through the banking system.</p>
+
+<h2>Why buyers get held when the seller disappears</h2>
+<p>From the police's perspective, a fraud report produces a money trail. The trail can pass through multiple accounts, merchants, and exchanges. When investigators reach a name they can find, they may detain that person for questioning while they try to work out who knew what.</p>
+<p>That does not mean the buyer is guilty. It means the buyer is now the accessible person in the chain. If the original vendor is gone, the buyer carries the burden of proving the trade was legitimate. That is why the practical advice in the thread is all about records.</p>
+
+<h2>How to lower the risk if you use P2P</h2>
+<p>Nothing eliminates the risk completely when the fiat leg is a bank transfer from a stranger. These steps make it easier to defend yourself:</p>
+<ul>
+  <li><strong>Keep everything.</strong> Screenshot the order, the receipt, the chat, the merchant profile, and the bank transaction. Store backups outside your phone.</li>
+  <li><strong>Trade only with merchants who have long, clean histories.</strong> New accounts and unusually good rates are red flags.</li>
+  <li><strong>Reject third-party payments.</strong> Never accept money from a bank account name that does not match the buyer on the order. If the name does not match, do not release crypto, and report the order.</li>
+  <li><strong>Use a separate bank account for crypto.</strong> Keeping P2P flows away from your salary and savings limits the blast radius if a freeze or query hits.</li>
+  <li><strong>Prefer licensed or regulated channels where available.</strong> They are not risk-free, but they give you clearer recourse and compliance processes.</li>
+  <li><strong>Do not ignore a bank or police invitation.</strong> If money is legitimate, get a lawyer and bring your records early rather than trying to explain months later.</li>
+</ul>
+
+<h2>The bottom line</h2>
+<p>Buying crypto should not come with jail time, and being detained for a trade you did not know was connected to fraud is a serious outcome. It is also not proof that P2P itself is criminal. The uncomfortable truth is that P2P attaches your bank account to someone else's money history. In a country where fraud investigations are active and crypto banking rails are restricted, that connection can turn into a police invitation even when you did nothing wrong.</p>
+<p>The fix is not only personal caution. Better dispute processes, faster access to transaction records, clear rules for licensed platforms, and a way for buyers to verify merchant fund history would reduce the number of innocent people caught in someone else's trail. Until then, documentation is the buyer's best defence.</p>
 `
     },
   ]
