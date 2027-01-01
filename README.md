@@ -75,8 +75,11 @@ python3 scripts/build_social.py
 
 This uses Node to read `data.js` and Pillow to generate branded 1200x630
 preview images under `assets/og/` plus redirect pages under `p/<id>/`. The
-Share button uses the `/p/<id>/` URL so social platforms can read per-post
-Open Graph and Twitter card metadata. Commit the generated files with the post.
+Share button uses short `is.gd` links generated from the share pages, so social
+platforms can read per-post Open Graph and Twitter card metadata while the
+pasted link stays short. Mappings are cached in `short-links.json` and written
+to `short-links.js`; if the shortener is unavailable, the button falls back to
+the full `/p/<id>/` URL. Commit the generated files with the post.
 
 ## GitHub Pages
 

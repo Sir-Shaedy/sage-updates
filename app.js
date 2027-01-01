@@ -845,6 +845,8 @@
       }
 
       function sharePageUrl(id) {
+        var shortLinks = window.SAGE_SHORT_LINKS || {};
+        if (shortLinks[id]) return shortLinks[id];
         try {
           var url = new URL("p/" + encodeURIComponent(id) + "/", location.href);
           if (url.protocol === "http:" || url.protocol === "https:") return url.href;

@@ -5,7 +5,9 @@ import html
 import json
 import re
 import subprocess
+import time
 import urllib.parse
+import urllib.request
 from datetime import date
 from pathlib import Path
 
@@ -15,6 +17,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE_URL = "https://sir-shaedy.github.io/sage-updates"
 OG_DIR = ROOT / "assets" / "og"
 POSTS_DIR = ROOT / "p"
+SHORT_LINKS_JSON = ROOT / "short-links.json"
+SHORT_LINKS_JS = ROOT / "short-links.js"
 
 FONT_SERIF = "/usr/share/fonts/opentype/urw-base35/P052-Roman.otf"
 FONT_SERIF_FALLBACK = "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"
@@ -182,7 +186,7 @@ def build_share_page(post):
     encoded_id = urllib.parse.quote(post_id, safe="")
     share_url = f"{SITE_URL}/p/{encoded_id}/"
     canonical = f"{SITE_URL}/#/wire/{encoded_id}"
-    image_url = f"{SITE_URL}/assets/og/{encoded_id}.png"
+    image_url = f"{SITE_URL}/assets/og/{encoded_id}.png?v=2"
     redirect = f"../../#/wire/{encoded_id}"
 
     doc = f"""<!doctype html>
@@ -222,6 +226,51 @@ def build_share_page(post):
     (out_dir / "index.html").write_text(doc, encoding="utf-8")
 
 
+def load_short_cache():
+    try:
+        raw = json.loads(SHORT_LINKS_JSON.read_text(encoding="utf-8"))
+        return raw if isinstance(raw, dict) else {}
+    except Exception:
+        return {}
+
+
+def shorten_url(target):
+    api = "https://is.gd/create.php?format=simple&url=" + urllib.parse.quote(target, safe="")
+    try:
+        req = urllib.request.Request(api, headers={"User-Agent": "Mozilla/5.0"})
+        short = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "ignore").strip()
+        if short.startswith("https://is.gd/"):
+            return short
+        print("Shortener returned an unexpected response:", short[:120])
+    except Exception as exc:
+        print("Shortener unavailable:", exc)
+    return None
+
+
+def write_short_links(posts):
+    cache = load_short_cache()
+    mapping = {}
+    for post in posts:
+        post_id = post["id"]
+        encoded_id = urllib.parse.quote(post_id, safe="")
+        target = f"{SITE_URL}/p/{encoded_id}/?v=2"
+        entry = cache.get(post_id)
+        if not entry or entry.get("target") != target or not entry.get("short"):
+            short = shorten_url(target)
+            if short:
+                entry = {"target": target, "short": short}
+                cache[post_id] = entry
+                time.sleep(0.25)
+        if entry and entry.get("short"):
+            mapping[post_id] = entry["short"]
+    SHORT_LINKS_JSON.write_text(json.dumps(cache, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    SHORT_LINKS_JS.write_text(
+        "window.SAGE_SHORT_LINKS = " + json.dumps(mapping, indent=2, sort_keys=True) + ";\n",
+        encoding="utf-8",
+    )
+    print(f"Prepared {len(mapping)} short share links.")
+
+
 def main():
     data = load_data()
     posts = sorted(data.get("wire", []), key=lambda p: p.get("id", ""))
@@ -245,6 +294,7 @@ def main():
         )
         build_share_page(post)
 
+    write_short_links(posts)
     print(f"Built {len(posts)} share pages and {len(posts) + 1} OG images.")
 
 
