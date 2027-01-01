@@ -16,6 +16,7 @@ window.SAGE_UPDATES_DATA = {
   hacks: [],
 
   ticker: [
+    { text: "Ethereum Research: what stays immutable if AI keeps breaking code? (29 Dec 2026)", url: "#/wire/pqai-smart-contracts-immutability" },
     { text: "US government urges faster post-quantum migration (30 Dec 2026)", url: "#/wire/gov-pqc-migration-statement" },
     { text: "Bittensor whitehat report: production patched, no bounty, no credit", url: "#/wire/bittensor-whitehat-disclosure" },
     { text: "Immunefi founder's 2027 predictions: more hacks, more AI, no quantum break yet", url: "#/wire/mitchell-2027-predictions" },
@@ -609,6 +610,68 @@ window.SAGE_UPDATES_DATA = {
   <li>Whether other desktop AI apps face similar scrutiny for hidden telemetry.</li>
 </ul>
 `
-    }
+    },
+    {
+      id: "pqai-smart-contracts-immutability",
+      priority: "important",
+      date: "2027-01-01",
+      published: "2026-12-29",
+      category: "Research",
+      title: "If AI keeps breaking code, what should stay immutable?",
+      summary: "A December thread on Ethereum Research asks whether fixed smart contracts still make sense when AI keeps finding cryptographic and code flaws. The answers split the problem: keep intent fixed, let implementations change carefully, and stop storing secrets on-chain that future attackers can decrypt.",
+      sources: [
+        { label: "Ethereum Research · pardis-toolabi, MicahZoltu, wighawag, DC-600, cryptocrawler", url: "https://ethresear.ch/t/does-smart-contracts-concept-still-make-sense-pqai/26357" }
+      ],
+      body: `
+<p>Ethereum smart contracts are usually built to be <strong>immutable</strong>: once deployed, the code cannot be edited. That is a promise that the rules will not change under you. It is also a bet that the code stays safe as attackers get stronger.</p>
+<p>A thread on Ethereum Research in December 2026 asks whether that bet still makes sense in a <strong>PQAI</strong> world, meaning a threat landscape shaped by post-quantum cryptography and fast-moving AI tooling. The opening post, by <strong>pardis-toolabi</strong>, argues that assuming code written today survives tomorrow's attackers looks increasingly risky. The replies do not agree on a fix, but they map the trade-offs clearly.</p>
+
+<h2>The opening question: fixed code versus fixed intent</h2>
+<p>pardis-toolabi points to recent AI security announcements and asks whether Ethereum should rethink immutability as the default. Upgradeable contracts already exist, but they usually come with admin keys or governance that can change the rules. The hard question is how to repair an implementation without adding arbitrary power or new trust assumptions.</p>
+<p>The answer they lean toward is to commit to the <strong>intent</strong>, not the implementation. In plain terms: keep the purpose and user guarantees fixed, while allowing the machinery that enforces them to be replaced. The opening post says the only thing anyone can really count on staying immutable is the intent, not the proof system, encryption scheme, or code that implements it.</p>
+
+<h2>Keep immutability, but make assumptions explicit</h2>
+<p><strong>MicahZoltu</strong> pushes back on dropping immutability. Without it, he argues, on-chain rules are no better than traditional finance. He suggests a different direction: make building blocks more generic. A paired <code>encrypt(...)</code> and <code>decrypt(...)</code> interface could carry a tag saying which algorithm produced a ciphertext, so contracts do not hard-code one scheme and can move to a new one later.</p>
+<p>He also names the practical blocker. Encryption and signing keys should not be handed to a remote RPC server. That pattern only works if execution happens in the user's own client or wallet, and Ethereum has not made running a node a priority for end users. So a neat abstraction runs into who actually holds the keys.</p>
+<p><strong>wighawag</strong> agrees that immutability matters more now. If Ethereum changes the rules whenever something breaks, he expects pressure to put admin keys everywhere, with all the abuse that follows. The lesson from past surprises, such as assumptions around <code>ecrecover</code>, is not to hand someone power to rewrite every contract. It is to understand the assumptions, make them explicit, and design better next time.</p>
+
+<h2>Confidentiality: ZK plus TEE, with different failure modes</h2>
+<p><strong>DC-600</strong>, writing from the application side, thinks the smart contract concept still works if contracts can be private as well as predictable. Immutability and confidentiality can coexist: the contract stays fixed and auditable, while its state and inputs stay encrypted and access is controlled by policies.</p>
+<p>They compare two privacy tools:</p>
+<ul>
+  <li><strong>Zero-knowledge proofs (ZK):</strong> math-based guarantees that a computation was done correctly without revealing the inputs. Heavy workloads can make proving expensive. Schemes also differ in assumptions: some SNARKs need a trusted setup, while STARKs rely on hashes and are usually treated as post-quantum.</li>
+  <li><strong>Trusted execution environments (TEE):</strong> hardware-isolated execution that is faster and more flexible for general code, but depends on hardware vendors and remote attestation. Attestation is the proof that the hardware is running the expected code. Audits only describe a moment in time, so keeping that hardware root fresh and trustworthy is an ongoing job, and attestation signatures would also need post-quantum schemes.</li>
+</ul>
+<p>Their suggestion is not to pick one. Compute-heavy work can run off-chain with ZK and TEE checks, and only verified results get finalized on-chain.</p>
+
+<h2>The verifier problem: what if AI breaks the proof system?</h2>
+<p>pardis-toolabi raises the sharpest objection. Trustless confidentiality relies on <strong>immutable verifiers</strong>, the on-chain code that checks a proof. If AI keeps finding bugs in proof systems and breaks their cryptography, how do you protect confidentiality then?</p>
+<p>DC-600 separates two failure cases:</p>
+<ul>
+  <li><strong>Forging a proof:</strong> an attacker makes the verifier accept a false statement. This breaks integrity and can let someone steal or move funds.</li>
+  <li><strong>Leaking a secret:</strong> the privacy layer fails and encrypted data becomes readable. That is a confidentiality failure. Bugs in proof systems can also leak data, but a break that only lets someone forge proofs does not automatically expose private inputs.</li>
+</ul>
+<p>Their proposed layered response is cautious, not a guarantee:</p>
+<ul>
+  <li>Do not assume an immutable verifier stays safe forever.</li>
+  <li>Let users opt into a fixed version if a scheme breaks, rather than forcing an upgrade on everyone.</li>
+  <li>Use a second check such as a TEE from the start to cover the gap, while accepting the added hardware trust.</li>
+  <li>Publish as little encrypted data on-chain as possible. If encryption breaks later, no upgrade can pull that data back.</li>
+</ul>
+
+<h2>Commit to intent, change the logic: still unresolved</h2>
+<p><strong>cryptocrawler</strong> asks the question that sits under the whole thread: how do you commit to intent on-chain while changing the logic behind it without weakening security? That is the gap between "we promise the same outcome" and "you can verify the code will deliver it."</p>
+<p>The thread does not converge on a mechanism. It does produce a useful checklist for anyone designing one:</p>
+<ul>
+  <li><strong>Define what must never change:</strong> user guarantees, ownership rules, and how funds can move. Those are the intent.</li>
+  <li><strong>Bound what may change:</strong> the implementation, proof system, or encryption algorithm, with a clear limit on who can trigger a change and how.</li>
+  <li><strong>Make assumptions visible:</strong> trusted setup, hardware attestation, admin keys, and cryptographic hardness should be stated, not hidden.</li>
+  <li><strong>Plan for failure:</strong> opt-in fixes, layered checks, migration paths, and minimal on-chain secrets are safer than promising that a scheme will last forever.</li>
+</ul>
+
+<h2>What to take away</h2>
+<p>The thread is a discussion, not a proposal or a demonstrated break. Its main point is that "immutable" is doing two jobs: fixing the rules users rely on, and freezing the code that enforces them. AI-driven bug discovery puts pressure on the second job. The emerging answer is to keep the first job strong, make the second job replaceable under constrained rules, and assume that anything encrypted on-chain today might be readable later.</p>
+`
+    },
   ]
 };
