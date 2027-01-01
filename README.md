@@ -22,8 +22,8 @@ Live site: https://sir-shaedy.github.io/sage-updates/
   a muted card treatment and a **Read** badge.
 - Shared like counts through the Abacus counter API, with a local guard so a
   browser can like a post once.
-- Share button using short links, native sharing where available, and a
-  copy-link fallback.
+- Share button copying a short link to the clipboard for pasting into social
+  platforms and chats.
 
 ### Hacks ledger
 

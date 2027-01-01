@@ -879,18 +879,7 @@
       }
 
       shareBtn.addEventListener("click", function () {
-        var shareUrl = sharePageUrl(p.id);
-        if (navigator.share) {
-          navigator.share({
-            title: p.title + " · The Sage Updates",
-            url: shareUrl
-          }).catch(function (err) {
-            if (err && err.name === "AbortError") return;
-            copyShareLink(shareUrl);
-          });
-        } else {
-          copyShareLink(shareUrl);
-        }
+        copyShareLink(sharePageUrl(p.id));
       });
     }
 
