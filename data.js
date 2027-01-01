@@ -32,6 +32,7 @@ window.SAGE_UPDATES_DATA = {
   ],
 
   ticker: [
+    { text: "Bitcoin PQ BIPs are out; debate splits over P-521 stopgap vs going straight to hash", url: "#/wire/bitcoin-pq-bips-p521-debate" },
     { text: "One tweet mapped the uncensored open-model race at the end of 2026", url: "#/wire/uncensored-llm-open-model-scene" },
     { text: "Relay Protocol paused after suspected ~$10.9M exploit; funds swept on EVM chains", url: "#/hacks" },
     { text: "Ethereum Research: what stays immutable if AI keeps breaking code? (29 Dec 2026)", url: "#/wire/pqai-smart-contracts-immutability" },
@@ -1015,6 +1016,69 @@ window.SAGE_UPDATES_DATA = {
 <p>Community model cards and leaderboards are useful signals, not independent proof. Download counts can be inflated by curiosity. "Zero refusals" is a claim about a test set, not a universal property. Quantization changes output quality. And removing refusal behaviour can raise legal, ethical, and safety risks depending on how the model is used and where it is deployed.</p>
 <p>For anyone choosing a model, the practical method is boring and effective: test on your own tasks, check the licence, verify who produced the weights, and compare against the base model. Also expect the landscape to move within weeks. The end-of-2026 snapshot already shows a mature, fast-moving open-weight ecosystem where abliteration and targeted fine-tuning are normal production methods rather than one-off experiments.</p>
 <p>The short answer from the thread: there is no single best uncensored LLM. There is a shortlist, a hardware constraint, and a trade-off between freedom, quality, and trust.</p>
+`
+    },
+    {
+      id: "bitcoin-pq-bips-p521-debate",
+      priority: "important",
+      date: "2027-01-01",
+      published: "2026-12-31",
+      category: "PQC Updates",
+      title: "Bitcoin's post-quantum plans are out. The fight is over moving twice",
+      summary: "Three draft Bitcoin post-quantum BIPs landed for public review, and a new NIST/NSA advisory has reopened a sharp argument: add a bigger elliptic curve like P-521 as a stopgap, or skip straight to hash-based post-quantum signatures? Adam Back, Pius the Banker, and Ricardo Pérez-Marco are making very different bets.",
+      sources: [
+        { label: "Adam Back (@adam3us) on the NIST/NSA advisory and 521r1 + SHRINCS" },
+        { label: "Pius the Banker (@PiusSprenger) on P-521, NIST curves, and going straight to hash" },
+        { label: "Ricardo Pérez-Marco (@rperezmarco) on the NSA advisory and secp256k1" },
+        { label: "Matthew Sigel (@matthew_sigel) on the three draft Bitcoin PQ BIPs" },
+        { label: "Bitcoin BIPs repository", url: "https://github.com/bitcoin/bips" },
+        { label: "Dual_EC_DRBG background", url: "https://en.wikipedia.org/wiki/Dual_EC_DRBG" }
+      ],
+      body: `
+<p>Bitcoin's post-quantum planning just moved from conference panels to public code review. According to <strong>Matthew Sigel</strong>, three draft Bitcoin Improvement Proposals for a quantum-resistant upgrade were published on GitHub for public review, a month ahead of schedule, with developers working through the holidays to get them out.</p>
+<p>At almost the same moment, a NIST/NSA advisory started circulating and the reply threads turned into a three-way fight: should Bitcoin add a bigger classical elliptic curve such as NIST P-521 as a bridge, should it skip elliptic curves entirely and go straight to hash-based post-quantum signatures, or is the advisory itself being read wrong?</p>
+<p>Three voices capture the split. <strong>Adam Back</strong> (@adam3us) argues for the conservative engineering hedge: buy as much classical margin as possible, then add a post-quantum backstop. <strong>Pius the Banker</strong> (@PiusSprenger) argues that moving Bitcoin to a bigger NIST curve before moving it to hashes means moving twice. <strong>Ricardo Pérez-Marco</strong> (@rperezmarco) goes further and says the NSA wording is manipulation, not a mathematical verdict on Bitcoin's curve.</p>
+
+<h2>Why Dual_EC_DRBG is back in the conversation</h2>
+<p>You cannot understand the reaction to any NIST/NSA cryptography advisory without the 2006 random-number generator <strong>Dual_EC_DRBG</strong>.</p>
+<p>It was a NIST standard for a cryptographically secure random-bit generator, pushed heavily by the NSA. Its elliptic-curve design included points P and Q. Research by Dan Shumow and Nils Ferguson in 2007 showed that whoever chose those points could hold a secret that lets them predict future outputs after roughly 32 bytes. Later, documents released by Edward Snowden indicated the weakness was deliberate, and NIST withdrew the standard in 2014.</p>
+<p>That history does not prove anything about Bitcoin's curve, secp256k1. It does explain why a line from a new NSA advisory can make cryptographers reach for their tinfoil and their textbooks at the same time. The question is not only "what does the math say?" It is also "who chose the parameters, and what incentive do they have to tell us the truth?"</p>
+
+<h2>What the NIST/NSA advisory says, through Adam Back's lens</h2>
+<p>Adam Back reads the advisory from an applied-cryptography perspective. His summary:</p>
+<ul>
+  <li><strong>Do not expand use of deprecated or low-margin algorithms.</strong> Aim for at least 128 bits of security margin. The extra margin is deliberately overkill; it buys time to migrate if a partial algorithmic weakness appears.</li>
+  <li><strong>The NSA deprecated 256-bit elliptic curves in 2015</strong> and has been pushing post-quantum standards for years: ML-DSA, FN-DSA, ML-KEM, and SLH-DSA. The new advisory is still pushing PQ, but it gives more nuance for cases where moving immediately is inconvenient.</li>
+  <li><strong>For Bitcoin, the conservative route matches CNSA 2.0 thinking:</strong> use XMSS, or lattice schemes that he considers riskier algorithmically. In this framing, stateful SHRINCS is effectively XMSS-like, while stateless SHRINCS is effectively SLH-DSA.</li>
+  <li><strong>Weil pairing is flagged as risky.</strong> Applied cryptographers have treated pairing-based constructions with care since 2001. Adam points at Ethereum's BN254 and BLS12-381 and at SNARK systems built on pairing assumptions as examples of that risk being waved away.</li>
+  <li><strong>Smaller prime-field discrete logarithms are risky at low key sizes.</strong> The 1999 Logjam work already treated 512-bit prime fields as a real-time risk and 1024-bit as expensive but risky. Conservative crypto has recommended 3072-bit prime fields for roughly 128-bit security for 25 years.</li>
+  <li><strong>384-bit elliptic curves still look acceptable for non-PQ use</strong> under a 128-bit margin reading, and probably 3072-bit RSA and bigger too. NIST did not deprecate 256-bit TLS site certificates in the same way it has pushed agencies off smaller curves; Google is dropping 256-bit CA trust anchors in March 2027, but trust anchors play a different role.</li>
+</ul>
+<p>Back then does something unusual for a public argument: he labels his own speculation as speculation. Maybe the shortened upgrade timeline reflects an undisclosed incremental algebraic improvement against prime-field or elliptic-curve discrete logs, not just the quantum push. If so, he reasons it is likely less severe than 2^85 on 256-bit curves, but still enough to fail the "128-bit margin everywhere" rule. Koblitz curves, including Bitcoin's secp256k1, have a simpler algebraic structure that may make them slightly more exposed to such progress, not less.</p>
+<p>His conclusion is a layered bet. P-521 has an enormous classical security margin, around 260 bits in theory, or about 173 bits even under an n/3 attack. Pay the extra roughly 17 virtual bytes and use 521r1 now. Add a SHRINCS backstop as the post-quantum plan. Build a tripwire mechanism, and actually use it if it triggers, so you are not stuck without key access when you need to move. For high-value, long-term cold storage, he wants something that stays safe if buried in a hole for a decade: tripwire plus 521r1 plus SHRINCS.</p>
+
+<h2>The counter-argument: why move twice?</h2>
+<p>Pius the Banker's reply is shorter and sharper. A proposal attributed to Waystone would add P-521 as "stronger cryptography." His response: P-521 is still an elliptic curve, just a bigger one. Why spend years and transaction fees moving Bitcoin to another NIST curve when the end goal is post-quantum security?</p>
+<p>His alternative is blunt: go straight to hash. Hash-based signatures are not new and do not rely on elliptic-curve discrete logs. They are also not free. Signatures are much larger than Bitcoin's current Schnorr signatures, which means more witness bytes, higher fees, and different trade-offs between stateful schemes such as XMSS, which need careful key-state management, and stateless schemes such as SLH-DSA or SHRINCS stateless, which avoid state but cost more space.</p>
+<p>That is the real argument behind "moving twice." A P-521 stopgap might be cheap per transaction by elliptic-curve standards, but it is not free operationally. Every migration asks users, exchanges, wallets, and custodians to change address formats, signing code, and recovery procedures. Doing that twice has a cost. Supporters of the stopgap answer that a second move is still better than being caught by a faster-than-expected break in the first one.</p>
+
+<h2>The trust objection</h2>
+<p>Ricardo Pérez-Marco does not accept the advisory's framing. He focuses on the sentence that separates NIST's preferred curves from the rest: roughly, prime-field elliptic-curve cryptography other than P-384 or P-521, including P-256 and Ed25519, is treated differently.</p>
+<p>His point is mathematical: there is nothing uniquely special about P-384 and P-521 among all elliptic curves except that NIST recommends them. He reads the wording as another case of the NSA pushing its own preferred parameters, and he goes so far as to call the communication manipulation. His conclusion for Bitcoin is that secp256k1 is not directly implicated. If the NSA had a practical break against secp256k1, he argues, they would exploit it rather than warn users away from it.</p>
+<p>That is a useful adversarial instinct, but it is not a proof of safety. The same logic cuts both ways: an advisory that excludes secp256k1 tells you what NIST is willing to say publicly, not what any intelligence agency knows privately. Adam Back treats that uncertainty as a reason to increase margin; Pérez-Marco treats it as a reason to distrust the recommendation itself. Both are reasoning under the same fog.</p>
+
+<h2>What is actually being proposed</h2>
+<p>The three draft BIPs are the concrete news. They put a post-quantum migration path into a format Bitcoin developers can review, critique, and test. The public argument around them comes down to a choice of route:</p>
+<ul>
+  <li><strong>Bridge first:</strong> move to a larger elliptic curve such as P-521 for a much bigger classical security margin, while preparing a post-quantum signature transition. Hedge against algorithmic surprises before the quantum clock runs out.</li>
+  <li><strong>Go direct:</strong> skip the intermediate curve and move to hash-based post-quantum signatures. Fewer migrations, less long-term reliance on elliptic curves, but larger transactions and a more disruptive switch.</li>
+  <li><strong>Hybrid:</strong> use both for high-value or long-lived holdings, and tier the approach by value and risk tolerance. Adam Back's "521r1 plus SHRINCS, plus a tripwire" is the loudest version of this camp.</li>
+</ul>
+<p>Nothing in this debate is a public announcement that secp256k1 is broken. The disagreement is about how much margin to buy, how much trust to place in NIST curve design, how expensive two migrations would be, and whether hash-based signatures are ready for Bitcoin-scale use today.</p>
+
+<h2>The bottom line</h2>
+<p>For years, Bitcoin's quantum conversation was theoretical: what if a large quantum computer arrives? The draft BIPs turn that into engineering review. The NIST/NSA advisory turns it into a trust fight with a 20-year history behind it.</p>
+<p>The safest summary is not "Bitcoin is broken" or "NIST says secp256k1 is fine." It is that three camps now agree on the destination, post-quantum signatures, and disagree on whether to take the direct route or buy a classical safety margin on the way. The answer will shape Bitcoin's wallets, fees, and cold-storage advice for the next decade.</p>
 `
     },
   ]
