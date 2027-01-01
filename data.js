@@ -32,6 +32,7 @@ window.SAGE_UPDATES_DATA = {
   ],
 
   ticker: [
+    { text: "Taelin says Anthropic kept $100k after refusing his research prompts", url: "#/wire/taelin-anthropic-100k-refund-dispute" },
     { text: "Grego AI's 2026 wrapped: $4.1M in bounties and $726M in claimed value protected", url: "#/wire/grego-ai-2026-wrapped" },
     { text: "Anthropic's engineering lead apologizes for privacy mistakes as users push back", url: "#/wire/anthropic-privacy-apology-rahul-patil" },
     { text: "How one security engineer secures a Web3 protocol in 2027: audits are the start, not the end", url: "#/wire/arsen-web3-security-system-2027" },
@@ -1148,7 +1149,7 @@ window.SAGE_UPDATES_DATA = {
         { label: "Victor (@vikktorrrre) · reply on X about leadership and accountability", url: "https://x.com/vikktorrrre/status/2138898271292580204" },
         { label: "Related Wire coverage: the Umber Finch Claude Desktop scanner story", url: "https://sir-shaedy.github.io/sage-updates/share/anthropic-umber-finch-scanner/" }
       ],
-      related: ["anthropic-umber-finch-scanner"],
+      related: ["anthropic-umber-finch-scanner", "taelin-anthropic-100k-refund-dispute"],
       body: `
 <p>On New Year's Eve 2026, <strong>Rahul Patil</strong>, who leads engineering at Anthropic, posted an apology on X about the company's privacy and anti-fraud systems. He said the team had gone deep into the questions over the past few days, found mistakes, and that he felt them deeply as head of engineering. He also admitted the company was too slow to communicate: two privacy incidents had been disclosed in the past week, and many users read about them elsewhere before hearing from Anthropic directly.</p>
 <p>Patil framed the issue around trust. His stated mission is for Claude to be the most dependable AI, and he said Anthropic did not meet that bar on privacy. He called it a weird day for the post, since it was New Year's Eve, but wanted to share it while it was still 2026 somewhere.</p>
@@ -1270,6 +1271,57 @@ window.SAGE_UPDATES_DATA = {
 <h2>Why it matters</h2>
 <p>Grego's year-end recap is a useful marker of how AI-assisted security research is maturing. In 2024 it was mostly demos and hype. By the end of 2026, an AI-native firm was publishing paid bounty numbers, public vulnerability reports, and case studies alongside human researchers.</p>
 <p>That fits a broader shift: AI agents are getting good at generating candidates, tests, and proof-of-concept exploits, while humans and formal tools still decide what is real and what matters. The strongest security teams in 2027 are likely to be hybrids, combining AI scale with human judgement and rigorous validation. Grego's Wrapped is both a marketing post and a data point in that transition.</p>
+`
+    },
+    {
+      id: "taelin-anthropic-100k-refund-dispute",
+      priority: "important",
+      date: "2027-01-01",
+      published: "2026-12-30",
+      category: "X Updates",
+      title: "Taelin says Anthropic kept $100k after refusing his research prompts",
+      summary: "AI researcher Victor Taelin says he prepaid $100,000 for a year of Claude access, used one month, and then had his research prompts refused. He says Anthropic will not refund the unused balance and considers its offer of other models enough. The dispute became a 5 million view argument about prepaid access, policy changes, and trust.",
+      sources: [
+        { label: "Victor Taelin (@VictorTaelin) post and thread on X (30 Dec 2026)" },
+        { label: "Victor Taelin follow-up on X (30 Dec 2026)", url: "https://x.com/VictorTaelin/status/2138069426578805175" }
+      ],
+      related: ["anthropic-privacy-apology-rahul-patil"],
+      body: `
+<p>On 30 December 2026, AI researcher <strong>Victor Taelin</strong> (@VictorTaelin) posted that Anthropic had refused to refund the $100,000 he paid to use Claude for his AI research. His complaint was direct: Anthropic changed what prompts it allows after he subscribed, refused all of his research prompts, and kept the money for a service he says it stopped providing. The post drew about 5.1 million views.</p>
+<p>Taelin is not a random account. He is a well-known builder and researcher in the functional programming and symbolic AI communities. That reach turned a billing dispute into a public argument about what a customer is actually buying when they prepay for access to a closed AI model.</p>
+
+<h2>What Taelin says happened</h2>
+<p>In the thread and replies, Taelin laid out the sequence:</p>
+<ul>
+  <li>He paid <strong>$100,000</strong> for a year of access to Claude for his AI research.</li>
+  <li>Anthropic served about <strong>one month</strong>. He says the remaining balance was left unused.</li>
+  <li>He says Anthropic restricted the prompts he uses for research and now refuses all of them.</li>
+  <li>He asked for a refund so he can pay another provider that will serve him. He also said he would be fine if Anthropic simply restored the service.</li>
+  <li>His understanding of Anthropic's position is that he can still use another model, such as Opus 5.5. He says he did not pay for Opus 5.5; he paid for the flagship models. He also conceded that Anthropic may be legally in the right, while calling the outcome a bad way to treat a customer.</li>
+</ul>
+<p>When another user asked whether the $100,000 was used or left unused, Taelin replied that it was left unused: he paid for a year, they served a month, and stopped.</p>
+<p>Anthropic's own response is not part of the thread shown. The company's public statements referenced in this post are Taelin's account of what it told him, not a verified contract or customer-support transcript.</p>
+
+<h2>Why the thread blew up</h2>
+<p>The reaction mixed jokes, legal questions, and a larger argument about access and control.</p>
+<p>Eliezer Yudkowsky (@allTheYud) replied that Taelin should not have access to the service, Anthropic should not have access to the service, they should refund his money, and their doors should be chained up. It was the kind of line that gets shared because it captures the absurdity people felt: both sides of the argument seem to think the other is dangerous.</p>
+<p>Taelin answered with a lighter line: if his project works, the model would be readable source rather than unreadable floats, so people should root for him. That points at the reason he is using Claude for research in the first place: building systems whose behaviour can be inspected and verified instead of opaque model weights. The tension is easy to see. He wants model assistance for research that is partly about making AI more transparent, and he says he lost access because the provider became uncomfortable with the prompts.</p>
+<p>Other replies asked whether he could sue. Taelin said he did not know yet, and doubled down that the behaviour was unfair. Some users laughed. Some asked why Anthropic would do it, and his answer was blunt: he could not tell, and at this point nobody can. The tone was less a legal argument than a customer expressing disbelief that a prepaid service could become unavailable with no refund.</p>
+
+<h2>Legal right versus customer expectation</h2>
+<p>The core question is not only whether Anthropic can refuse prompts. Most AI providers have terms of service that allow them to restrict certain uses and change what models are available. If a use case violates those terms or becomes disallowed, the company may have a legal right to refuse it.</p>
+<p>The customer expectation is different. Prepaying for a year sounds like buying a year of access. If the provider can later decide that the customer's core use case is not allowed, then the prepayment was never really for a year of service. It was for a year of whatever the provider still feels like offering.</p>
+<p>This is a classic gap between contract language and fair dealing. A terms-of-service document can say the provider may suspend service at any time. That does not answer the customer's question: if you stop providing the service I paid for, why keep the unused money? A refund or pro-rated credit is one answer. A clear list of banned uses before payment is another. Offering a different model that does not do the job is a third, and it is the one Taelin rejects.</p>
+<p>There is also a model-version issue. If a customer pays for access to the most capable model and later gets access only to a cheaper or less capable one, that is a change in the product. The provider may treat the subscription as access to the platform, not to a specific model. Customers often read the marketing as the opposite.</p>
+
+<h2>What this means for AI research</h2>
+<p>For researchers, the episode is a reminder that access to closed models is not a stable piece of research infrastructure. A provider can change usage policies, deprecate a model, restrict an account, or decide a field of research is too sensitive. If a project depends on a specific provider, that decision can stop work even after a large prepayment.</p>
+<p>That does not make closed models useless. It means teams should think about continuity the way they think about cloud vendor risk: keep evals portable, avoid hard-coding one model into the core workflow where possible, document what happens if access changes, and read the refund and termination terms before prepaying for a year.</p>
+<p>The episode also landed during a bad week for Anthropic's public trust. It follows a New Year's Eve <a href="https://sir-shaedy.github.io/sage-updates/#/wire/anthropic-privacy-apology-rahul-patil">apology from its engineering lead</a> over privacy mistakes and slow communication. The two stories are different, one about data collection and one about billing and access, but the theme is the same: users are asking whether the company's policies are predictable and whether it will stand behind the service it sold.</p>
+
+<h2>The bottom line</h2>
+<p>Taelin's dispute is one customer's account, and the exact contract terms are not public. But the reaction is not hard to understand. A $100,000 prepayment that turns into one month of service and a refusal to refund the rest is the kind of story that makes every business buying AI access ask the same question: what exactly did we pay for?</p>
+<p>If the answer is "access to the platform, subject to change, with no refund", providers should say that before taking the money. If the answer is "a year of access to the models you chose", then stopping that service should come with a refund. The gap between those two answers is where the fight is happening.</p>
 `
     },
   ]

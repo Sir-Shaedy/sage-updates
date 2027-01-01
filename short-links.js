@@ -17,6 +17,7 @@ window.SAGE_SHORT_LINKS = {
   "pqc-focil-transition": "https://is.gd/LwG9a3",
   "pqc-nist-standards": "https://is.gd/DvQZtL",
   "seal-911-2026-report": "https://is.gd/utJtwe",
+  "taelin-anthropic-100k-refund-dispute": "https://is.gd/B4Emh6",
   "uncensored-llm-open-model-scene": "https://is.gd/NxVuBw",
   "vercel-pqc-response": "https://is.gd/qjZY3G",
   "web3-pqc-roundup": "https://is.gd/onWSez"
