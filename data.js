@@ -13,9 +13,26 @@ window.SAGE_UPDATES_DATA = {
   // sector: "CEX" | "DeFi" | "Mainnet" | "Bridge" | "Wallet"
   // chain: "Ethereum" or ["Ethereum", "Arbitrum"]
   // audited: "yes" | "no" | "partial" | "unknown"
-  hacks: [],
+  hacks: [
+    {
+      date: "2027-01-01",
+      project: "Relay Protocol",
+      chain: "EVM chains",
+      amount: 10900000,
+      sector: "Bridge",
+      cause: "Under investigation",
+      technique: "Funds swept from depository contracts and solver wallets; root cause unconfirmed",
+      audited: "unknown",
+      auditor: "",
+      report: "",
+      source: "ZachXBT alert / Relay status page",
+      sourceUrl: "https://status.relay.link/",
+      notes: "Early and still developing. ZachXBT issued a community alert around 07:00-08:00 UTC on 1 January 2027 that Relay Protocol may have been exploited for about $10.9 million across EVM-compatible chains. Reports describe funds swept from Relay depository contracts and solver wallets into two addresses between roughly 06:42 and 08:35 UTC. Relay's status page says the service is paused across all supported chains while the team investigates; new swaps and bridges are unavailable. It is not yet confirmed whether the loss was primarily protocol liquidity or user funds, or what the root cause was (key compromise, smart contract issue, or another vector). Suspected addresses: 0x04dEa25b8661F1e88b769CF75BD3d33e776D811D and 0xF12f96d0F31614b8Da5853D8Ab8Bf80B2B8d6436. Estimates and details may change as the investigation develops. Until official updates are posted, avoid interacting with the protocol, review and revoke unnecessary token approvals, and ignore unsolicited claim or refund messages."
+    }
+  ],
 
   ticker: [
+    { text: "Relay Protocol paused after suspected ~$10.9M exploit; funds swept on EVM chains", url: "#/hacks" },
     { text: "Ethereum Research: what stays immutable if AI keeps breaking code? (29 Dec 2026)", url: "#/wire/pqai-smart-contracts-immutability" },
     { text: "SEAL 911 handled ~2,950 tickets in 2026; AI attack frameworks surged in Q4", url: "#/wire/seal-911-2026-report" },
     { text: "Why Lean 4 is becoming a core Web3 security skill in 2027", url: "#/wire/lean-4-web3-security-proof-layer" },
