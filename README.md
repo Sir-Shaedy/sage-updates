@@ -64,22 +64,19 @@ Add an object to `wire` in `data.js` with `id`, `date` (upload date),
 `{label, url}`; empty `url` falls back to a Google search), and `body` (HTML).
 Categories live in `wireCategories`.
 
-## Share previews and OG images
+## Short share links
 
-After adding or editing Wire posts, rebuild the static share pages and preview
-images:
+After adding or editing Wire posts, rebuild the short link map:
 
 ```bash
-python3 scripts/build_social.py
+python3 scripts/build_short_links.py
 ```
 
-This uses Node to read `data.js` and Pillow to generate branded 1200x630
-preview images under `assets/og/` plus redirect pages under `p/<id>/`. The
-Share button uses short `is.gd` links generated from the share pages, so social
-platforms can read per-post Open Graph and Twitter card metadata while the
-pasted link stays short. Mappings are cached in `short-links.json` and written
-to `short-links.js`; if the shortener is unavailable, the button falls back to
-the full `/p/<id>/` URL. Commit the generated files with the post.
+This uses Node to read `data.js`, creates short `is.gd` links to each post's
+`#/wire/<id>` URL, caches mappings in `short-links.json`, and writes
+`short-links.js`. The Share button uses those short links and falls back to the
+direct hash URL if a mapping is missing. Commit the generated files with the
+post.
 
 ## GitHub Pages
 
