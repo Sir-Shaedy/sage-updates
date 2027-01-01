@@ -1,86 +1,147 @@
 # The Sage Updates
 
-A light, mobile-friendly Web3 intelligence interface from Sage.
+A lightweight, mobile-friendly Web3 intelligence site covering post-quantum
+cryptography, bug bounty and incident response news, security research, and a
+curated ledger of 2027 hacks.
 
-- **The Wire** (`#/wire`, default view): plain-English posts in four categories:
-  PQC Updates, Bug Bounty Updates, Research, and X Updates. Posts have priority
-  badges (`critical`, `important`, `standard`), upload and original posting
-  dates, a priority filter, full article pages, and source buttons. Sorting is
-  latest first, then priority.
-- **Hacks ledger** (`#/hacks`): hand-curated incidents from 2027 onward. SVG
-  chart (cumulative losses, monthly losses, incidents), KPIs, filters (search,
-  sector, cause, audit status, chain, sort), year selector, table, and detail
-  modal with source and report links.
-- **Top ticker**: scrolling update bar above the header on every view.
-- **Likes**: each post has a Like button. Counts are stored with the free Abacus counter API (`abacus.jasoncameron.dev`), so they are shared across visitors; a browser remembers its own like in `localStorage` so one visitor cannot like the same post twice.
-- Theme: cool light stone background with copper accents and a recolored Sage
-  owl logo.
+Live site: https://sir-shaedy.github.io/sage-updates/
 
-## Run
+## Features
+
+### The Wire
+
+- Plain-English posts in four categories: **PQC Updates**, **Bug Bounty
+  Updates**, **Research**, and **X Updates**.
+- Priority badges (`critical`, `important`, `standard`) with category and
+  priority filters.
+- Latest-first sorting, full article pages, source links, and previous/next
+  navigation.
+- Read tracking stored in `localStorage`: opened posts are marked as read with
+  a muted card treatment and a **Read** badge.
+- Shared like counts through the Abacus counter API, with a local guard so a
+  browser can like a post once.
+- Share button using short links, native sharing where available, and a
+  copy-link fallback.
+
+### Hacks ledger
+
+- Hand-curated incidents from 2027 onward.
+- Summary KPIs, SVG charts for cumulative losses, monthly losses, and incident
+  counts.
+- Filters for search, sector, root cause, audit status, chain, and sort order,
+  plus a year selector.
+- Incident table with detail modal, audit details, source links, and report
+  links.
+
+### Interface
+
+- Scrolling update ticker above the header.
+- Light stone theme with copper accents and a recolored Sage owl logo.
+- Responsive navigation, mobile menu, and mobile footer layout.
+
+## Project structure
+
+| Path | Purpose |
+| --- | --- |
+| `index.html` | Page shell, header, ticker, footer, and modal container |
+| `styles.css` | Theme and responsive styles |
+| `app.js` | Router, Wire views, Hacks ledger, charts, filters, modal, likes, read state, and sharing |
+| `data.js` | Wire posts, curated hacks, categories, sectors, and ticker items |
+| `sage-updates-logo.png` | Site logo and favicon |
+| `scripts/build_share.py` | Generates static share pages, preview images, and short links |
+| `share/` | Generated per-post share pages with Open Graph and Twitter metadata |
+| `assets/social/` | Generated 1200x630 preview images |
+| `short-links.js` | Generated post ID to short URL mapping |
+| `short-links.json` | Generated short link cache |
+| `README.md` | Project documentation |
+
+## Local development
+
+Serve the repository root with any static file server:
 
 ```bash
 python3 -m http.server 8000
 # http://localhost:8000
 ```
 
-## Files
+The site has no build step for normal rendering. All content is loaded from
+`data.js` in the browser.
 
-- `index.html`: shell, ticker, header, footer, modal container
-- `styles.css`: theme, responsive layouts
-- `app.js`: router, SVG chart, filters, modal, Wire list/post views
-- `data.js`: curated hacks, Wire posts, categories, ticker
-- `sage-updates-logo.png`: recolored Sage owl logo
+## Content maintenance
 
-## Adding a curated hack (2027+)
+### Adding a Wire post
 
-Edit `data.js` and add an object to `hacks`:
+Add an object to the `wire` array in `data.js`:
+
+```js
+{
+  id: "unique-post-id",
+  priority: "important",        // "critical" | "important" | "standard"
+  date: "2027-01-01",           // upload date, YYYY-MM-DD
+  published: "2026-12-31",      // original publication date, YYYY-MM-DD
+  category: "Research",         // must match an entry in wireCategories
+  title: "Post title",
+  summary: "Short plain-English summary for cards and previews.",
+  sources: [
+    { label: "Source name", url: "https://example.com/source" }
+  ],
+  body: `
+    <p>Article HTML goes here.</p>
+  `
+}
+```
+
+A source without a `url` falls back to a Google search link. The
+`wireCategories` array controls the category filter.
+
+### Adding a hack
+
+Add an object to the `hacks` array in `data.js`:
 
 ```js
 {
   date: "2027-01-02",           // YYYY-MM-DD, GMT+1
   project: "Project name",
-  chain: ["Ethereum"],          // or "Ethereum"
+  chain: ["Ethereum"],          // or a single chain string
   amount: 2500000,              // USD
   sector: "DeFi",               // CEX | DeFi | Mainnet | Bridge | Wallet
   cause: "Reentrancy",
   technique: "Callback before state update",
   audited: "yes",               // "yes" | "no" | "partial" | "unknown"
-  auditor: "Trail of Bits",
+  auditor: "Audit firm",
   report: "https://link-to-report-or-postmortem",
-  source: "SlowMist",
-  sourceUrl: "https://hacked.slowmist.io/",
+  source: "Source name",
+  sourceUrl: "https://source.example/incident",
   notes: "Short plain-English summary."
 }
 ```
 
-Hacks before 2027 are ignored by `MIN_YEAR` in `app.js`. The year selector
-supports multiple years for future 2026 comparisons.
+Entries before 2027 are ignored by `MIN_YEAR` in `app.js`. The year selector
+can include additional years when ledger data is available for them.
 
-## Adding a Wire post
+### Rebuilding share assets
 
-Add an object to `wire` in `data.js` with `id`, `date` (upload date),
-`published` (original posting date), `priority` (`critical` | `important` |
-`standard`), `category`, `title`, `summary`, `sources` (array of
-`{label, url}`; empty `url` falls back to a Google search), and `body` (HTML).
-Categories live in `wireCategories`.
-
-## Share previews and short links
-
-After adding or editing Wire posts, rebuild the share assets:
+After adding or editing Wire posts, regenerate the static share pages, preview
+images, and short links:
 
 ```bash
 python3 scripts/build_share.py
 ```
 
-This uses Node to read `data.js` and Pillow to generate branded 1200x630
-preview images under `assets/social/` plus static share pages under
-`share/<id>/`. Each share page has its own Open Graph and Twitter card tags and
-redirects to the matching `#/wire/<id>` view. The script also creates short
-`is.gd` links to those share pages, caches mappings in `short-links.json`, and
-writes `short-links.js`. The Share button uses those short links and falls back
-to the `/share/<id>/` URL. Commit the generated files with the post.
+The script uses Node to read `data.js` and Pillow to generate:
 
-## GitHub Pages
+- Branded 1200x630 Open Graph and Twitter preview cards under `assets/social/`.
+- Static share pages under `share/<post-id>/` with per-post metadata and a
+  redirect to the matching `#/wire/<post-id>` route.
+- Short `is.gd` links cached in `short-links.json` and exposed through
+  `short-links.js`.
 
-The site is static. Publish the repository root with GitHub Pages from the
-`main` branch.
+The Share button uses the short link when available and falls back to the
+static share page URL. Commit the generated files together with the content
+change.
+
+## Deployment
+
+The site is fully static and published with GitHub Pages from the `main` branch
+at the repository root. Push changes to `main`; no separate build command is
+required beyond regenerating share assets when Wire posts change.
