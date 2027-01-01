@@ -711,6 +711,12 @@
 
   /* ---------- Wire post ---------- */
   var LIKE_KEY = "sage-updates-likes-v1";
+  var LIKE_API = "https://abacus.jasoncameron.dev";
+  var LIKE_NS = "sir-shaedy.github.io/sage-updates";
+
+  function likeUrl(action, id) {
+    return LIKE_API + "/" + action + "/" + LIKE_NS + "/" + encodeURIComponent(id);
+  }
 
   function loadLikes() {
     try {
@@ -760,7 +766,7 @@
           '<p class="wire-post-summary">' + escHtml(p.summary) + "</p>" +
           '<div class="md">' + p.body + "</div>" +
           '<div class="post-reactions">' +
-            '<button class="like-btn" type="button" id="likeBtn" aria-pressed="false">' + ICONS.heart + ' <span>Like this post</span></button>' +
+            '<button class="like-btn" type="button" id="likeBtn" aria-pressed="false">' + ICONS.heart + ' <span class="like-label">Like this post</span><span class="like-count" id="likeCount"></span></button>' +
           "</div>" +
           (sources ? '<div class="wire-sources"><h4>Read more</h4>' + sources + "</div>" : "") +
           '<nav class="wire-post-nav" aria-label="More Wire posts">' +
@@ -778,19 +784,55 @@
     if (likeBtn) {
       var likes = loadLikes();
       var liked = likes.indexOf(p.id) !== -1;
+      var liveCount = null;
+      var likePending = false;
+      var labelEl = likeBtn.querySelector(".like-label");
+      var countEl = document.getElementById("likeCount");
+
       function paintLike() {
         likeBtn.classList.toggle("liked", liked);
         likeBtn.setAttribute("aria-pressed", liked ? "true" : "false");
-        likeBtn.querySelector("span").textContent = liked ? "Liked" : "Like this post";
+        if (labelEl) labelEl.textContent = liked ? "Liked" : "Like this post";
+        if (countEl) countEl.textContent = typeof liveCount === "number" ? " · " + liveCount : "";
       }
-      paintLike();
-      likeBtn.addEventListener("click", function () {
+
+      function markLiked() {
         var list = loadLikes();
-        var at = list.indexOf(p.id);
-        if (at === -1) { list.push(p.id); liked = true; }
-        else { list.splice(at, 1); liked = false; }
+        if (list.indexOf(p.id) === -1) list.push(p.id);
         saveLikes(list);
+        liked = true;
         paintLike();
+      }
+
+      paintLike();
+
+      fetch(likeUrl("get", p.id), { cache: "no-store" })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          if (data && typeof data.value === "number") {
+            liveCount = data.value;
+            paintLike();
+          }
+        })
+        .catch(function () {});
+
+      likeBtn.addEventListener("click", function () {
+        if (liked || likePending) return;
+        likePending = true;
+        likeBtn.disabled = true;
+        fetch(likeUrl("hit", p.id), { cache: "no-store" })
+          .then(function (res) { return res.ok ? res.json() : Promise.reject(new Error("HTTP " + res.status)); })
+          .then(function (data) {
+            if (data && typeof data.value === "number") liveCount = data.value;
+            markLiked();
+          })
+          .catch(function () {
+            markLiked();
+          })
+          .then(function () {
+            likePending = false;
+            likeBtn.disabled = false;
+          });
       });
     }
   }

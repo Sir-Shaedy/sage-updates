@@ -12,6 +12,7 @@ A light, mobile-friendly Web3 intelligence interface from Sage.
   sector, cause, audit status, chain, sort), year selector, table, and detail
   modal with source and report links.
 - **Top ticker**: scrolling update bar above the header on every view.
+- **Likes**: each post has a Like button. Counts are stored with the free Abacus counter API (`abacus.jasoncameron.dev`), so they are shared across visitors; a browser remembers its own like in `localStorage` so one visitor cannot like the same post twice.
 - Theme: cool light stone background with copper accents and a recolored Sage
   owl logo.
 

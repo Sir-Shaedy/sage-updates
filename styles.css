@@ -345,7 +345,8 @@ body.menu-open .menu-btn span:nth-child(3) { transform: translate(-50%, 0) rotat
 .like-btn:hover { border-color: var(--sage); color: var(--sage-deep); }
 .like-btn.liked { background: var(--sage-soft); border-color: rgba(168, 85, 47, 0.4); color: var(--sage-ink); }
 .like-btn.liked svg { fill: currentColor; }
-.like-count { font-family: var(--mono); font-size: 0.62rem; color: var(--dim); }
+.like-count { font-family: var(--mono); font-size: 0.62rem; opacity: 0.78; }
+.like-btn:disabled { cursor: default; opacity: 0.85; }
 
 /* Footer */
 .site-footer { border-top: 1px solid var(--line); background: var(--bg-soft); padding: 52px 24px 24px; margin-top: 10px; }
