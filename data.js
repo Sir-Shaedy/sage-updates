@@ -17,6 +17,7 @@ window.SAGE_UPDATES_DATA = {
 
   ticker: [
     { text: "Ethereum Research: what stays immutable if AI keeps breaking code? (29 Dec 2026)", url: "#/wire/pqai-smart-contracts-immutability" },
+    { text: "SEAL 911 handled ~2,950 tickets in 2026; AI attack frameworks surged in Q4", url: "#/wire/seal-911-2026-report" },
     { text: "US government urges faster post-quantum migration (30 Dec 2026)", url: "#/wire/gov-pqc-migration-statement" },
     { text: "Bittensor whitehat report: production patched, no bounty, no credit", url: "#/wire/bittensor-whitehat-disclosure" },
     { text: "Immunefi founder's 2027 predictions: more hacks, more AI, no quantum break yet", url: "#/wire/mitchell-2027-predictions" },
@@ -673,6 +674,89 @@ window.SAGE_UPDATES_DATA = {
 
 <h2>What to take away</h2>
 <p>The thread is a discussion, not a proposal or a demonstrated break. Its main point is that "immutable" is doing two jobs: fixing the rules users rely on, and freezing the code that enforces them. AI-driven bug discovery puts pressure on the second job. The emerging answer is to keep the first job strong, make the second job replaceable under constrained rules, and assume that anything encrypted on-chain today might be readable later.</p>
+`
+    },
+    {
+      id: "seal-911-2026-report",
+      priority: "important",
+      date: "2027-01-01",
+      published: "2026-12-31",
+      category: "Bug Bounty Updates",
+      title: "SEAL 911's 2026 report: 2,950 emergencies and a $70bn near-miss",
+      summary: "Crypto's volunteer emergency room handled about 2,950 tickets in 2026, up sharply from 2025. The headline is not one huge hack. It is stolen keys, infected devices, compromised admin access, and AI agents joining the attack stack.",
+      sources: [
+        { label: "X thread by @pcaversaccio (SEAL 911 2026 review, 31 Dec 2026)", url: "https://x.com/pcaversaccio" }
+      ],
+      body: `
+<p>Every year on 31 December, <strong>pcaversaccio</strong> posts the damage report for <a href="https://www.securityalliance.org/" target="_blank" rel="noopener">SEAL 911</a>, the volunteer emergency hotline for crypto hacks. The 2026 edition is blunt, and the numbers are not gentle. SEAL 911 handled roughly <strong>2,950 tickets</strong>, managed <strong>215+ war rooms</strong>, and says its work saved about <strong>$400 million</strong> in losses and proactive prevention.</p>
+<p>Those figures deserve a careful reading. The bigger story is not a single catastrophic exploit. It is a pattern: attackers are going after the keys, laptops, admin access, and software supply chain that sit around the contracts. And in the last quarter of 2026, AI agents became part of the attack tooling.</p>
+
+<h2>First, what counts as a ticket or a war room?</h2>
+<p>SEAL 911 is like a fire brigade for on-chain emergencies. It launched on 2 August 2023 and is staffed by volunteers who drop what they are doing when a wallet, protocol, or exchange is under attack.</p>
+<ul>
+  <li><strong>A ticket:</strong> one request for help, from a panicked user with a leaked seed phrase to a protocol facing an active exploit.</li>
+  <li><strong>A war room:</strong> a private, fast-moving chat where responders, the victim team, and sometimes whitehats coordinate to contain an attack, move funds out of reach, or patch code.</li>
+  <li><strong>Saved:</strong> an estimate of funds protected or recovered, including losses prevented before they happened. It is a guesstimate, as the thread says.</li>
+  <li><strong>Losses handled:</strong> a separate measure of how much damage passed through SEAL 911's hands. It is not the same thing as money saved.</li>
+</ul>
+
+<h2>The 2026 numbers</h2>
+<ul>
+  <li><strong>~2,950 tickets handled</strong>, about 8 a day, and approaching 10 a day at the time of writing. That brings the total since launch to roughly <strong>6,200 tickets</strong>.</li>
+  <li><strong>215+ war rooms actively managed</strong>.</li>
+  <li><strong>~$400 million saved</strong>, a guesstimate that includes proactive prevention.</li>
+  <li>SEAL 911 also helped defuse an <strong>Aptos Move VM arbitrary struct hijack</strong> found by Hexens. Hexens estimated the systemic risk at around <strong>$70 billion</strong>. Count that, and the thread puts the total at about <strong>$70.4 billion</strong>.</li>
+  <li><strong>~$1.5 billion in losses reported through individual tickets.</strong> Include all war rooms, with the Binance hack as a major driver, and SEAL 911 handled about <strong>$10 billion in losses</strong>.</li>
+  <li><strong>27 volunteers</strong> power the whole operation.</li>
+</ul>
+<p>That $70 billion figure is not money sitting in a SEAL 911 wallet. It is an outside estimate of how much damage could have spread if the Aptos vulnerability had been exploited. It shows why a quiet fix can matter more than a dramatic rescue. The $400 million saved and the $10 billion in losses handled are also different buckets. Keep them separate when you quote the report.</p>
+
+<h2>What people actually asked for help with</h2>
+<p>The ticket list is the most useful part of the report. It is a map of where crypto users and teams are still getting hurt.</p>
+<ol>
+  <li><strong>Private key and seed leaks with unclear root causes.</strong> The thread is exasperated: the amount of leaked keys is "insane". Many victims do not even know how the secret got out.</li>
+  <li><strong>Malware and RATed devices.</strong> RAT means remote access trojan, software that lets an attacker watch or control a computer. Most North Korea-linked tickets fall here.</li>
+  <li><strong>Frontrunning and whitehat rescues of compromised wallets.</strong> Once a key is leaked, bots race the thief to move funds to safety.</li>
+  <li><strong>Compromised infrastructure and admin keys.</strong> Attacks built with agentic offensive frameworks, which the thread calls "artex", are peaking here.</li>
+  <li><strong>Pig butchering (sha zhu pan).</strong> Long, patient investment scams that start as a friendly or romantic relationship. The thread calls these the saddest tickets.</li>
+  <li><strong>Vulnerability disclosures.</strong> Researchers still report bugs, but the thread pleads for real reports, not AI-generated slop.</li>
+  <li><strong>Impersonation scams.</strong> Fake police, fake support, fake platform staff.</li>
+  <li><strong>Smart contract hacks.</strong> Still on the list, though no longer the whole story.</li>
+  <li><strong>Social media and Telegram account takeovers, plus DNS hijacks.</strong> Attackers use trusted accounts and domains to spread malicious links.</li>
+  <li><strong>Phishing URL reports and malicious approvals.</strong> Wallet drainers fell off somewhere in Q2 2026, while seed stealers picked up the slack.</li>
+  <li><strong>Rip deals.</strong> Fake investors meet a victim in person, usually at a hotel, then later use a leaked seed to steal the funds.</li>
+  <li><strong>Physical attacks.</strong> Robbery and coercion. The thread's advice is simple: do not flex your wealth.</li>
+</ol>
+
+<h2>The trend across three years</h2>
+<p>Putting the 2024, 2025, and 2026 reports side by side tells a clearer story than any single year.</p>
+<ul>
+  <li><strong>2024:</strong> 1,400+ tickets, 75+ war rooms, 150k+ phishing domains blocked, about $75 million saved. The top tickets were phishing, private key leaks, malware, social account takeovers, and smart contract hacks.</li>
+  <li><strong>2025:</strong> 1,800+ tickets, 125+ war rooms, about $95 million saved. Private key and seed leaks moved to number one. Malware and RATed devices followed, with 45+ tickets linked only to NimDoor fake Zoom calls. Physical attacks entered the list.</li>
+  <li><strong>2026:</strong> ~2,950 tickets, 215+ war rooms, about $400 million saved, and roughly $10 billion in losses handled across war rooms. Private keys and malware remain the top two. Compromised infrastructure and admin keys climb. Impersonation scams and physical attacks are now named categories. Q4 was flooded with agentic offensive frameworks.</li>
+</ul>
+<p>Ticket volume grew about 64% from 2025 to 2026 and more than doubled since 2024. War rooms grew about 72% in a year. The type of failure shifted too. In 2024, many victims were tricked into signing or approving something. By 2026, attackers increasingly bypass the signature prompt by stealing the key, infecting the laptop, or taking over the admin channel. Drainers faded, seed stealers rose, and malware kept its place near the top.</p>
+
+<h2>Why agentic AI changes the picture</h2>
+<p>The most important line in the 2026 thread is about Q4: agentic offensive frameworks were "fucking everywhere". An agentic framework lets an AI system plan and carry out multi-step tasks with less human involvement. In offence, that could mean finding targets, writing lure messages, testing payloads, and adapting in real time.</p>
+<p>The report does not claim every ticket was an AI agent. It says the tooling is spreading fast. That fits the rest of 2026: bug finding is speeding up, social engineering is getting cheaper, and attackers can try many approaches at once. The counterweight is not a single product. It is basic operational security, hardware isolation, and giving AI systems as little code-execution power as possible.</p>
+
+<h2>Hardware wallets, poisoned Homebrew, and the laptop problem</h2>
+<p>pcaversaccio's advice is direct. Use a hardware wallet for anything above $50. Even Ledger, Trezor, and Coldcard have had incidents, but he argues hardware wallets are still the right default. He adds "implant-free", meaning buy a clean device from a trusted source and do not trust a pre-handled or tampered one.</p>
+<p>The rest is old-fashioned discipline with new teeth:</p>
+<ul>
+  <li>Stop installing software on impulse.</li>
+  <li>Stop running random code.</li>
+  <li>Stop giving LLMs code-execution rights.</li>
+  <li>Keep keys off the machine you use every day.</li>
+  <li>Triple-check domains before connecting or entering anything.</li>
+</ul>
+<p>Why mention Binance? Because even the largest exchange reportedly got popped after an engineer downloaded a tampered Homebrew package. Homebrew is a common package manager for Mac developers. Poisoning the tools developers already trust is a supply-chain attack, and it works on sophisticated teams too.</p>
+
+<h2>The takeaway</h2>
+<p>Crypto spent years talking about smart contract audits while most users lost money to stolen keys, malware, and fake support. The SEAL 911 reports show the centre of gravity is moving even further toward the human and infrastructure layer. Smart contract hacks still happen, but they now share the list with compromised admin keys, poisoned software packages, and in-person robbery.</p>
+<p>There is also a post-quantum lesson in these numbers. Before quantum computers break elliptic curve cryptography, attackers are already getting in with leaked seeds and infected laptops. A chain can be post-quantum ready and still lose everything because an engineer installed the wrong video call app. Fixes are unglamorous: hardware wallets, least privilege, software hygiene, better disclosure, and fewer secrets on daily machines.</p>
+<p>SEAL 911 remains volunteer-run, with 27 people fielding roughly 10 emergencies a day by the end of 2026. The thread ends with a call to support them and a dry goodbye: see you on the other side.</p>
 `
     },
   ]
