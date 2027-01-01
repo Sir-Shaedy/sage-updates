@@ -14,6 +14,8 @@ Live site: https://sir-shaedy.github.io/sage-updates/
   Updates**, **Research**, and **X Updates**.
 - Priority badges (`critical`, `important`, `standard`) with category and
   priority filters.
+- Search box matching post titles, summaries, categories, sources, and article
+  text.
 - Latest-first sorting, full article pages, source links, and previous/next
   navigation.
 - Read tracking stored in `localStorage`: opened posts are marked as read with

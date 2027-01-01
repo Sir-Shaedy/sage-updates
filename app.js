@@ -36,7 +36,8 @@
       limit: 50
     },
     wireCat: "All",
-    wirePriority: "All"
+    wirePriority: "All",
+    wireSearch: ""
   };
 
   /* ---------- helpers ---------- */
@@ -656,7 +657,7 @@
     }
   }
 
-  function renderWire() {
+  function renderWire(keepSearchFocus) {
     var items = (DATA.wire || []).slice().sort(compareWirePosts);
     var cats = ["All"].concat(DATA.wireCategories || []);
     var active = state.wireCat;
@@ -664,9 +665,19 @@
     var prioritiesList = ["All", "critical", "important", "standard"];
     var activePriority = state.wirePriority;
     if (prioritiesList.indexOf(activePriority) === -1) activePriority = "All";
+    var query = String(state.wireSearch || "").trim().toLowerCase();
+    var tokens = query ? query.split(/\s+/) : [];
     var shown = items.filter(function (x) {
       if (active !== "All" && x.category !== active) return false;
       if (activePriority !== "All" && priorityInfo(x.priority).key !== activePriority) return false;
+      if (tokens.length) {
+        var hay = [
+          x.title, x.summary, x.category, priorityInfo(x.priority).label,
+          (x.sources || []).map(function (src) { return src.label || ""; }).join(" "),
+          String(x.body || "").replace(/<[^>]+>/g, " ")
+        ].join(" ").toLowerCase();
+        if (!tokens.every(function (t) { return hay.indexOf(t) !== -1; })) return false;
+      }
       return true;
     });
     var readList = loadRead();
@@ -679,6 +690,7 @@
         "</div>" +
       "</section>" +
       '<div class="page-wrap">' +
+        '<input class="wire-search" id="wireSearch" type="search" placeholder="Search posts..." aria-label="Search Wire posts" value="' + escHtml(state.wireSearch) + '">' +
         '<div class="wire-filters" id="wireFilters">' +
           cats.map(function (c) {
             return '<button type="button" class="pill' + (c === active ? " active" : "") + '" data-cat="' + escHtml(c) + '">' + escHtml(c) + "</button>";
@@ -712,9 +724,21 @@
                 "</a>"
               );
             }).join("") + "</div>"
-          : '<div class="wire-empty">No posts match this filter yet. New updates will appear here.</div>') +
+          : '<div class="wire-empty">' + (query ? "No posts match your search yet. Try another keyword." : "No posts match this filter yet. New updates will appear here.") + "</div>") +
       "</div>";
 
+    var searchInput = document.getElementById("wireSearch");
+    if (searchInput) {
+      searchInput.addEventListener("input", function () {
+        state.wireSearch = searchInput.value;
+        renderWire(true);
+      });
+      if (keepSearchFocus) {
+        searchInput.focus();
+        var end = searchInput.value.length;
+        try { searchInput.setSelectionRange(end, end); } catch (e) {}
+      }
+    }
     app.querySelectorAll("[data-cat]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         state.wireCat = btn.getAttribute("data-cat");
