@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The critical report that got patched and then got ghosted | The Sage Updates</title>
   <meta name="description" content="A security researcher says they reported a way to shut down Bittensor&#x27;s live network in May 2026. The team patched production quickly, but the researcher says there was no bounty, no public credit, and no reply when they asked.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://sir-shaedy.github.io/sage-updates/share/bittensor-whitehat-disclosure/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="The Sage Updates">
@@ -18,6 +19,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The critical report that got patched and then got ghosted">
   <meta property="article:published_time" content="2026-12-30">
+  <meta property="article:modified_time" content="2027-01-01">
   <meta property="article:section" content="Bug Bounty Updates">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="The critical report that got patched and then got ghosted">
@@ -25,9 +27,45 @@
   <meta name="twitter:image" content="https://sir-shaedy.github.io/sage-updates/assets/social/bittensor-whitehat-disclosure.png">
   <meta name="twitter:image:src" content="https://sir-shaedy.github.io/sage-updates/assets/social/bittensor-whitehat-disclosure.png">
   <meta name="twitter:image:alt" content="The critical report that got patched and then got ghosted">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "The critical report that got patched and then got ghosted", "description": "A security researcher says they reported a way to shut down Bittensor's live network in May 2026. The team patched production quickly, but the researcher says there was no bounty, no public credit, and no reply when they asked.", "image": ["https://sir-shaedy.github.io/sage-updates/assets/social/bittensor-whitehat-disclosure.png"], "datePublished": "2026-12-30", "dateModified": "2027-01-01", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://sir-shaedy.github.io/sage-updates/share/bittensor-whitehat-disclosure/"}, "articleSection": "Bug Bounty Updates", "author": {"@type": "Organization", "name": "The Sage Updates"}, "publisher": {"@type": "Organization", "name": "The Sage Updates", "logo": {"@type": "ImageObject", "url": "https://sir-shaedy.github.io/sage-updates/sage-updates-logo.png"}}}</script>
   <script>location.replace("../../#/wire/bittensor-whitehat-disclosure");</script>
 </head>
 <body>
-  <p><a href="../../#/wire/bittensor-whitehat-disclosure">Open The critical report that got patched and then got ghosted</a></p>
+  <main style="max-width:760px;margin:0 auto;padding:32px 20px;font-family:Georgia,serif;line-height:1.65;color:#181a1d;">
+    <article>
+      <p style="font-family:monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7d3c20;">Bug Bounty Updates &middot; 30 Dec 2026</p>
+      <h1 style="font-size:2.4rem;line-height:1.08;margin:12px 0 16px;">The critical report that got patched and then got ghosted</h1>
+      <p style="font-size:1.1rem;color:#4f545b;">A security researcher says they reported a way to shut down Bittensor&#x27;s live network in May 2026. The team patched production quickly, but the researcher says there was no bounty, no public credit, and no reply when they asked.</p>
+      
+<p>A security researcher, posting on X as <strong>@trust__90</strong>, says they found a way to shut down <a href="https://bittensor.com/" target="_blank" rel="noopener">Bittensor</a>'s live network earlier this year. In May 2026 they tried to report it privately. According to their write-up, the code was patched, but they never got a bounty, never got public credit, and never heard back after asking.</p>
+<p><strong>Update (31 December 2026):</strong> Bittensor has published its own postmortem on X. It is linked in the sources below for comparison. The account below is still the researcher's version as reported in the original post.</p>
+
+<h2>Think of the main breaker</h2>
+<p>Imagine you find a way to switch off every streetlight in a city from one hidden breaker. If you are a good person, you do not flip it. You tell the city so they can lock the box before someone with bad intentions finds it. That is a <strong><a href="https://en.wikipedia.org/wiki/White_hat_(computer_security)" target="_blank" rel="noopener">whitehat disclosure</a></strong>.</p>
+<p>On a blockchain, a <strong>critical</strong> bug is one that can break the network or put funds at risk. The person who reports it privately before attackers find it is doing the project a favour. The reward is called a <strong>bounty</strong>. A <strong>blackhat</strong> is an attacker who would use the breaker instead of reporting it.</p>
+
+<h2>What the researcher says happened</h2>
+<ul>
+  <li>In May 2026 they tried to disclose a live network shutdown vector. They say Bittensor had no bounty program and no visible security contact.</li>
+  <li>They asked on the project's <a href="https://discord.com/" target="_blank" rel="noopener">Discord</a>. In the screenshots, a security council member named <strong>Rhef</strong> writes: "if you send me something that smells like AI wrote it, I will block you." A later message says their shift ends in about half an hour, so now is the time.</li>
+  <li>The team eventually looked into the report and immediately patched production. Public nodes were patched first, with community node operators next.</li>
+  <li>When the team wanted to push the fix commit to the public repository, another person in the conversation, <strong>Trust</strong>, suggested waiting on public commits and disclosure while other chains could still protect themselves. Rhef replied, "I don't think anyone is thinking about that."</li>
+  <li>The researcher says they asked for credit for the live disclosure and never heard back. No bounty was paid. In their words, the team got a free critical disclosure and they got a "high five behind closed doors".</li>
+</ul>
+
+<h2>Why the timing mattered</h2>
+<p>Once a fix is pushed in public, anyone can read the commit and try to copy the bug against chains that have not patched yet. Security teams usually wait a little before publishing details so other projects have time to protect themselves. In this case, the researcher says the team wanted to publish before other chains were ready.</p>
+
+<h2>What happens next, according to the post</h2>
+<p>The post predicts the usual playbook: the team will talk about new procedures, safeguards, and maybe a bounty program with a big number to win users back. The author is not convinced. Their point is that a public process can be changed faster than a culture. Attackers do not need a security contact or a Discord channel; they will not ask first.</p>
+
+<h2>The takeaway</h2>
+<p>This is not mainly about one bug. It is about what a project does when someone hands it a serious problem for free. Fast patching is good. A clear security contact, a real bounty programme, a disclosure timeline, and credit for the reporter are what make whitehats want to come back next time.</p>
+<p>The screenshots show messages dated 10 and 11 May 2026. The X post was published on 30 December 2026 and uploaded to this archive on 1 January 2027.</p>
+
+      <section><h2>Read more</h2><ul><li><a href="https://x.com/trust__90/status/2138354051896996351" target="_blank" rel="noopener">X post by @trust__90 (screenshots dated 10 and 11 May 2026)</a></li><li><a href="https://x.com/bittensor/status/2138712987007340704" target="_blank" rel="noopener">Bittensor postmortem (31 Dec 2026)</a></li></ul></section>
+      <p><a href="../../#/wire/bittensor-whitehat-disclosure">Open this post on The Sage Updates</a></p>
+    </article>
+  </main>
 </body>
 </html>

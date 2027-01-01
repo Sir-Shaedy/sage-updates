@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>US government tells industry to speed up the post-quantum move | The Sage Updates</title>
   <meta name="description" content="A December 30 joint statement from five US agencies says recent math advances raise the risk for several common kinds of public-key cryptography and lists what to replace first. Here is what it means in plain English.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://sir-shaedy.github.io/sage-updates/share/gov-pqc-migration-statement/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="The Sage Updates">
@@ -18,6 +19,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="US government tells industry to speed up the post-quantum move">
   <meta property="article:published_time" content="2026-12-30">
+  <meta property="article:modified_time" content="2027-01-01">
   <meta property="article:section" content="PQC Updates">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="US government tells industry to speed up the post-quantum move">
@@ -25,9 +27,67 @@
   <meta name="twitter:image" content="https://sir-shaedy.github.io/sage-updates/assets/social/gov-pqc-migration-statement.png">
   <meta name="twitter:image:src" content="https://sir-shaedy.github.io/sage-updates/assets/social/gov-pqc-migration-statement.png">
   <meta name="twitter:image:alt" content="US government tells industry to speed up the post-quantum move">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "US government tells industry to speed up the post-quantum move", "description": "A December 30 joint statement from five US agencies says recent math advances raise the risk for several common kinds of public-key cryptography and lists what to replace first. Here is what it means in plain English.", "image": ["https://sir-shaedy.github.io/sage-updates/assets/social/gov-pqc-migration-statement.png"], "datePublished": "2026-12-30", "dateModified": "2027-01-01", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://sir-shaedy.github.io/sage-updates/share/gov-pqc-migration-statement/"}, "articleSection": "PQC Updates", "author": {"@type": "Organization", "name": "The Sage Updates"}, "publisher": {"@type": "Organization", "name": "The Sage Updates", "logo": {"@type": "ImageObject", "url": "https://sir-shaedy.github.io/sage-updates/sage-updates-logo.png"}}}</script>
   <script>location.replace("../../#/wire/gov-pqc-migration-statement");</script>
 </head>
 <body>
-  <p><a href="../../#/wire/gov-pqc-migration-statement">Open US government tells industry to speed up the post-quantum move</a></p>
+  <main style="max-width:760px;margin:0 auto;padding:32px 20px;font-family:Georgia,serif;line-height:1.65;color:#181a1d;">
+    <article>
+      <p style="font-family:monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7d3c20;">PQC Updates &middot; 30 Dec 2026</p>
+      <h1 style="font-size:2.4rem;line-height:1.08;margin:12px 0 16px;">US government tells industry to speed up the post-quantum move</h1>
+      <p style="font-size:1.1rem;color:#4f545b;">A December 30 joint statement from five US agencies says recent math advances raise the risk for several common kinds of public-key cryptography and lists what to replace first. Here is what it means in plain English.</p>
+      
+<p>On December 30, 2026, five US government bodies released a short follow-up statement on post-quantum cryptography: the Office of the Director of National Intelligence (ODNI), the Office of the National Cyber Director (ONCD), the National Security Agency (NSA), the Cybersecurity and Infrastructure Security Agency (CISA), and the National Institute of Standards and Technology (NIST). It follows an earlier joint statement from December 2, 2026.</p>
+<p>The message is simple: move away from vulnerable public-key cryptography faster, and start with the most exposed pieces.</p>
+
+<h2>The padlock analogy</h2>
+<p>Nearly all secure traffic today uses <strong>public-key cryptography</strong>. Think of it as two kinds of padlocks: one kind lets two strangers agree on a secret key without meeting in person, and another kind acts as a tamper-proof signature proving who sent a message. These locks are built on math problems that ordinary computers cannot solve quickly.</p>
+<p>A powerful quantum computer could solve some of those problems, which would open the locks. <strong>Post-quantum cryptography (PQC)</strong> means new locks designed to resist that. The agencies say recent mathematical discoveries by US frontier SI labs have revealed new risks to some traditional public-key cryptography. The statement does not name the labs or the discoveries, and it does not say a quantum computer is already breaking locks today. It says the risk assessment has changed and the move should be treated with more urgency.</p>
+
+<h2>What the government is asking for</h2>
+<ul>
+  <li>Accelerate migration of sensitive systems to <a href="#/wire/pqc-nist-standards">NIST's PQC standards</a>.</li>
+  <li>Where an interim step is needed, move to algorithms still approved in NIST's revised guidelines.</li>
+  <li>National security systems should move to CNSA 2.0, or stay on CNSA 1.0 until CNSA 2.0 implementations are available in their environment.</li>
+  <li>Keep basic security hygiene going: check credentials, update patches, and fix new vulnerabilities.</li>
+</ul>
+
+<h2>The algorithms on the list, in plain words</h2>
+<p>The statement names four groups to migrate on an accelerated timeline:</p>
+<ul>
+  <li><strong><a href="https://en.wikipedia.org/wiki/Digital_Signature_Algorithm" target="_blank" rel="noopener">DSA (Digital Signature Algorithm)</a>:</strong> an older signature method. It is on the immediate-fix list.</li>
+  <li><strong><a href="https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange" target="_blank" rel="noopener">Deprecated Diffie-Hellman groups (IKE groups 22, 23, and 24)</a>:</strong> these are old recipes for two machines to agree on a secret key, often inside VPN and network tunnels. Those specific groups are already considered weak and deprecated.</li>
+  <li><strong>Elliptic curve <a href="https://en.wikipedia.org/wiki/Pairing-based_cryptography" target="_blank" rel="noopener">pairing-based cryptography</a>:</strong> a special kind of elliptic curve math used in advanced encryption, commitments, and some zero-knowledge proof systems. It is on the immediate-fix list.</li>
+  <li><strong>Prime-field elliptic curve cryptography other than P-384 or P-521:</strong> this includes very common choices such as ECDH P-256, ECDSA P-256, and <a href="https://en.wikipedia.org/wiki/Ed25519" target="_blank" rel="noopener">Ed25519</a>. P-384 and P-521 are not flagged in this statement, but the smaller curves need to move quickly according to NSA guidance and NIST and CISA advice.</li>
+</ul>
+<p>The statement ranks urgency. DSA, the deprecated Diffie-Hellman groups, and <a href="https://en.wikipedia.org/wiki/Pairing-based_cryptography" target="_blank" rel="noopener">pairing-based cryptography</a> are called the most vulnerable and should be mitigated immediately: reconfigure or update to approved cryptography, add compensating controls that remove exposure, or add extra layers of protection until a full fix is possible. Elliptic curve cryptography should transition quickly, but it is in the second urgency group.</p>
+
+<h2>Fix the vault before the garden shed</h2>
+<p>The agencies also give a way to set priorities. Start with high-value assets and related systems. Then weigh four things:</p>
+<ul>
+  <li><strong>Long-lived sensitive data:</strong> data that must stay secret for years can be copied now and unlocked later if the lock breaks.</li>
+  <li><strong>Keys that protect trust:</strong> keys behind authentication, certificate authorities, signing, and identity infrastructure.</li>
+  <li><strong>Exposure:</strong> internet-facing systems are more at risk than internal ones.</li>
+  <li><strong>Time to migrate:</strong> systems that take longest to replace need to start first.</li>
+</ul>
+
+<h2>Why this matters for blockchains</h2>
+<p>Blockchain systems sit squarely in the flagged categories. Most accounts use elliptic curve signatures. Many bridges, validators, and proof systems use <a href="https://en.wikipedia.org/wiki/Pairing-based_cryptography" target="_blank" rel="noopener">pairing-based cryptography</a>. Wallets often use <a href="https://en.wikipedia.org/wiki/Ed25519" target="_blank" rel="noopener">Ed25519</a> or P-256 keys. A statement that flags pairing-based crypto and smaller prime-field elliptic curves is directly relevant to every chain that still relies on them.</p>
+<p>It reinforces the direction of <a href="#/wire/pqc-accounts-hegota">Ethereum's post-quantum research</a> covered on The Wire: move accounts to <a href="https://en.wikipedia.org/wiki/Hash-based_cryptography" target="_blank" rel="noopener">hash-based signatures</a> such as <a href="https://en.wikipedia.org/wiki/SPHINCS%2B" target="_blank" rel="noopener">leanSPHINCS</a>, rebuild data availability proofs, and plan for much larger signatures and proofs. The statement does not set a blockchain deadline or name any chain. It is guidance to the private sector and national security systems, and it says migration should be faster and prioritized by risk.</p>
+
+<h2>What it does not say</h2>
+<p>It is not a ban. It does not give a single deadline for every algorithm. It does not pick one replacement algorithm for each use case, and it does not claim that quantum computers are breaking cryptography today. It also does not say P-384 and P-521 are permanently safe; they are simply not on this accelerated list.</p>
+
+<h2>What to watch next</h2>
+<ul>
+  <li>Follow-up migration guidance from NIST, CISA, and the NSA's Commercial National Security Algorithm guidance.</li>
+  <li>How cloud, wallet, and blockchain teams respond, especially for pairing-based systems and smaller elliptic curves.</li>
+  <li>Whether other governments issue similar accelerated timelines.</li>
+</ul>
+
+      <section><h2>Read more</h2><ul><li><a href="https://www.google.com/search?q=Joint%20statement%3A%20ODNI%2C%20ONCD%2C%20NSA%2C%20CISA%2C%20NIST%20%2830%20Dec%202026%29%20US%20government%20tells%20industry%20to%20speed%20up%20the%20post-quantum%20move" target="_blank" rel="noopener">Joint statement: ODNI, ONCD, NSA, CISA, NIST (30 Dec 2026) (web search)</a></li></ul></section>
+      <p><a href="../../#/wire/gov-pqc-migration-statement">Open this post on The Sage Updates</a></p>
+    </article>
+  </main>
 </body>
 </html>

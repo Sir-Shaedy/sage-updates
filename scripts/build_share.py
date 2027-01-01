@@ -10,6 +10,7 @@ import urllib.parse
 import urllib.request
 from datetime import date
 from pathlib import Path
+from xml.sax.saxutils import escape as xml_escape
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -183,11 +184,47 @@ def build_share_page(post):
     summary = plain(post.get("summary", ""))
     category = post.get("category", "The Wire")
     published = post.get("published") or post.get("date", "")
+    updated = post.get("date") or published
     encoded_id = urllib.parse.quote(post_id, safe="")
     share_url = f"{SITE_URL}/share/{encoded_id}/"
     canonical = share_url
     image_url = f"{SITE_URL}/assets/social/{encoded_id}.png"
     redirect = f"../../#/wire/{encoded_id}"
+    body_html = post.get("body", "")
+
+    source_items = []
+    for src in post.get("sources", []) or []:
+        label = src.get("label") or "Source"
+        href = src.get("url")
+        if not href:
+            href = "https://www.google.com/search?q=" + urllib.parse.quote(label + " " + title)
+            label = label + " (web search)"
+        source_items.append(
+            f'<li><a href="{esc(href)}" target="_blank" rel="noopener">{esc(label)}</a></li>'
+        )
+    sources_html = (
+        '<section><h2>Read more</h2><ul>' + "".join(source_items) + "</ul></section>"
+        if source_items else ""
+    )
+
+    schema = {
+        "@context": "https://schema.org",
+        "@type": "NewsArticle",
+        "headline": title,
+        "description": summary,
+        "image": [image_url],
+        "datePublished": published,
+        "dateModified": updated,
+        "mainEntityOfPage": {"@type": "WebPage", "@id": share_url},
+        "articleSection": category,
+        "author": {"@type": "Organization", "name": "The Sage Updates"},
+        "publisher": {
+            "@type": "Organization",
+            "name": "The Sage Updates",
+            "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/sage-updates-logo.png"},
+        },
+    }
+    schema_json = json.dumps(schema, ensure_ascii=False).replace("</", "<\\/")
 
     doc = f"""<!doctype html>
 <html lang="en">
@@ -196,6 +233,7 @@ def build_share_page(post):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(title)} | The Sage Updates</title>
   <meta name="description" content="{esc(summary)}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="{esc(canonical)}">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="The Sage Updates">
@@ -209,6 +247,7 @@ def build_share_page(post):
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="{esc(title)}">
   <meta property="article:published_time" content="{esc(published)}">
+  <meta property="article:modified_time" content="{esc(updated)}">
   <meta property="article:section" content="{esc(category)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{esc(title)}">
@@ -216,16 +255,55 @@ def build_share_page(post):
   <meta name="twitter:image" content="{esc(image_url)}">
   <meta name="twitter:image:src" content="{esc(image_url)}">
   <meta name="twitter:image:alt" content="{esc(title)}">
+  <script type="application/ld+json">{schema_json}</script>
   <script>location.replace({json.dumps(redirect)});</script>
 </head>
 <body>
-  <p><a href="{esc(redirect)}">Open {esc(title)}</a></p>
+  <main style="max-width:760px;margin:0 auto;padding:32px 20px;font-family:Georgia,serif;line-height:1.65;color:#181a1d;">
+    <article>
+      <p style="font-family:monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7d3c20;">{esc(category)} &middot; {esc(format_date(published))}</p>
+      <h1 style="font-size:2.4rem;line-height:1.08;margin:12px 0 16px;">{esc(title)}</h1>
+      <p style="font-size:1.1rem;color:#4f545b;">{esc(summary)}</p>
+      {body_html}
+      {sources_html}
+      <p><a href="../..{esc(redirect[5:])}">Open this post on The Sage Updates</a></p>
+    </article>
+  </main>
 </body>
 </html>
 """
     out_dir = POSTS_DIR / post_id
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "index.html").write_text(doc, encoding="utf-8")
+
+
+def write_sitemap(posts):
+    today = date.today().isoformat()
+    entries = [(f"{SITE_URL}/", today, "weekly", "1.0")]
+    for post in posts:
+        post_id = urllib.parse.quote(post["id"], safe="")
+        lastmod = post.get("date") or post.get("published") or today
+        entries.append((f"{SITE_URL}/share/{post_id}/", lastmod, "monthly", "0.8"))
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for loc, lastmod, changefreq, priority in entries:
+        lines.append("  <url>")
+        lines.append(f"    <loc>{xml_escape(loc)}</loc>")
+        lines.append(f"    <lastmod>{xml_escape(lastmod)}</lastmod>")
+        lines.append(f"    <changefreq>{changefreq}</changefreq>")
+        lines.append(f"    <priority>{priority}</priority>")
+        lines.append("  </url>")
+    lines.append("</urlset>")
+    (ROOT / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def write_robots():
+    (ROOT / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\n\nSitemap: " + SITE_URL + "/sitemap.xml\n",
+        encoding="utf-8",
+    )
 
 
 def load_short_cache():
@@ -297,7 +375,9 @@ def main():
         build_share_page(post)
 
     write_short_links(posts)
-    print(f"Built {len(posts)} share pages and {len(posts) + 1} OG images.")
+    write_sitemap(posts)
+    write_robots()
+    print(f"Built {len(posts)} share pages, {len(posts) + 1} OG images, sitemap.xml, and robots.txt.")
 
 
 if __name__ == "__main__":

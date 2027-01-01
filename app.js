@@ -657,7 +657,15 @@
     }
   }
 
-  function renderWire(keepSearchFocus) {
+  function wireSearchText(x) {
+    return [
+      x.title, x.summary, x.category, priorityInfo(x.priority).label,
+      (x.sources || []).map(function (src) { return src.label || ""; }).join(" "),
+      String(x.body || "").replace(/<[^>]+>/g, " ")
+    ].join(" ").toLowerCase();
+  }
+
+  function filteredWireItems() {
     var items = (DATA.wire || []).slice().sort(compareWirePosts);
     var cats = ["All"].concat(DATA.wireCategories || []);
     var active = state.wireCat;
@@ -667,20 +675,68 @@
     if (prioritiesList.indexOf(activePriority) === -1) activePriority = "All";
     var query = String(state.wireSearch || "").trim().toLowerCase();
     var tokens = query ? query.split(/\s+/) : [];
-    var shown = items.filter(function (x) {
+    return items.filter(function (x) {
       if (active !== "All" && x.category !== active) return false;
       if (activePriority !== "All" && priorityInfo(x.priority).key !== activePriority) return false;
       if (tokens.length) {
-        var hay = [
-          x.title, x.summary, x.category, priorityInfo(x.priority).label,
-          (x.sources || []).map(function (src) { return src.label || ""; }).join(" "),
-          String(x.body || "").replace(/<[^>]+>/g, " ")
-        ].join(" ").toLowerCase();
+        var hay = wireSearchText(x);
         if (!tokens.every(function (t) { return hay.indexOf(t) !== -1; })) return false;
       }
       return true;
     });
+  }
+
+  function wireCardsHtml(shown, query) {
     var readList = loadRead();
+    if (!shown.length) {
+      return '<div class="wire-empty">' + (query ? "No posts match your search yet. Try another keyword." : "No posts match this filter yet. New updates will appear here.") + "</div>";
+    }
+    return '<div class="wire-cards">' + shown.map(function (x) {
+      var source = (x.sources && x.sources[0] && x.sources[0].label) || x.source || "The Sage Updates";
+      var pi = priorityInfo(x.priority);
+      var wasRead = readList.indexOf(x.id) !== -1;
+      return (
+        '<a class="wire-card priority-' + pi.key + (wasRead ? " is-read" : "") + '" href="#/wire/' + encodeURIComponent(x.id) + '"' +
+          (wasRead ? ' aria-label="' + escHtml(x.title) + ' (already read)"' : "") + '>' +
+          '<div class="wire-card-top"><span class="wire-card-cat">' + escHtml(x.category) + "</span>" +
+            '<span class="priority-badge ' + pi.key + '">' + pi.label + "</span>" +
+            (wasRead ? '<span class="read-badge">' + ICONS.check + ' Read</span>' : "") +
+          "</div>" +
+          "<h2>" + escHtml(x.title) + "</h2>" +
+          "<p>" + escHtml(x.summary) + "</p>" +
+          '<div class="wire-card-foot">' +
+            '<span class="wire-card-source">' + escHtml(source) + "</span>" +
+            '<span class="wire-card-read">' + (wasRead ? "Read again " : "Read post ") + ICONS.arrowRight + "</span>" +
+          "</div>" +
+        "</a>"
+      );
+    }).join("") + "</div>";
+  }
+
+  function updateWireResults() {
+    var query = String(state.wireSearch || "").trim();
+    var shown = filteredWireItems();
+    var results = document.getElementById("wireResults");
+    if (results) results.innerHTML = wireCardsHtml(shown, query.toLowerCase());
+    var status = document.getElementById("wireSearchStatus");
+    if (status) {
+      if (query) {
+        status.textContent = shown.length + " post" + (shown.length === 1 ? "" : "s") + " match \"" + query + "\"";
+        status.hidden = false;
+      } else {
+        status.textContent = "";
+        status.hidden = true;
+      }
+    }
+  }
+
+  function renderWire() {
+    var cats = ["All"].concat(DATA.wireCategories || []);
+    var active = state.wireCat;
+    if (cats.indexOf(active) === -1) active = "All";
+    var prioritiesList = ["All", "critical", "important", "standard"];
+    var activePriority = state.wirePriority;
+    if (prioritiesList.indexOf(activePriority) === -1) activePriority = "All";
 
     app.innerHTML =
       '<section class="page-hero">' +
@@ -690,7 +746,8 @@
         "</div>" +
       "</section>" +
       '<div class="page-wrap">' +
-        '<input class="wire-search" id="wireSearch" type="search" placeholder="Search posts..." aria-label="Search Wire posts" value="' + escHtml(state.wireSearch) + '">' +
+        '<input class="wire-search" id="wireSearch" type="search" placeholder="Search posts..." aria-label="Search Wire posts" aria-controls="wireResults" autocomplete="off" value="' + escHtml(state.wireSearch) + '">' +
+        '<div class="wire-search-status" id="wireSearchStatus" aria-live="polite" hidden></div>' +
         '<div class="wire-filters" id="wireFilters">' +
           cats.map(function (c) {
             return '<button type="button" class="pill' + (c === active ? " active" : "") + '" data-cat="' + escHtml(c) + '">' + escHtml(c) + "</button>";
@@ -703,42 +760,18 @@
             return '<button type="button" class="pill priority-pill ' + pr + (pr === activePriority ? " active" : "") + '" data-priority="' + pr + '">' + escHtml(label) + "</button>";
           }).join("") +
         "</div>" +
-        (shown.length
-          ? '<div class="wire-cards">' + shown.map(function (x) {
-              var source = (x.sources && x.sources[0] && x.sources[0].label) || x.source || "The Sage Updates";
-              var pi = priorityInfo(x.priority);
-              var wasRead = readList.indexOf(x.id) !== -1;
-            return (
-                '<a class="wire-card priority-' + pi.key + (wasRead ? " is-read" : "") + '" href="#/wire/' + encodeURIComponent(x.id) + '"' +
-                  (wasRead ? ' aria-label="' + escHtml(x.title) + ' (already read)"' : "") + '>' +
-                  '<div class="wire-card-top"><span class="wire-card-cat">' + escHtml(x.category) + "</span>" +
-                    '<span class="priority-badge ' + pi.key + '">' + pi.label + "</span>" +
-                    (wasRead ? '<span class="read-badge">' + ICONS.check + ' Read</span>' : "") +
-                  "</div>" +
-                  "<h2>" + escHtml(x.title) + "</h2>" +
-                  "<p>" + escHtml(x.summary) + "</p>" +
-                  '<div class="wire-card-foot">' +
-                    '<span class="wire-card-source">' + escHtml(source) + "</span>" +
-                    '<span class="wire-card-read">' + (wasRead ? "Read again " : "Read post ") + ICONS.arrowRight + "</span>" +
-                  "</div>" +
-                "</a>"
-              );
-            }).join("") + "</div>"
-          : '<div class="wire-empty">' + (query ? "No posts match your search yet. Try another keyword." : "No posts match this filter yet. New updates will appear here.") + "</div>") +
+        '<div id="wireResults"></div>' +
       "</div>";
 
     var searchInput = document.getElementById("wireSearch");
     if (searchInput) {
       searchInput.addEventListener("input", function () {
         state.wireSearch = searchInput.value;
-        renderWire(true);
+        updateWireResults();
       });
-      if (keepSearchFocus) {
-        searchInput.focus();
-        var end = searchInput.value.length;
-        try { searchInput.setSelectionRange(end, end); } catch (e) {}
-      }
     }
+    updateWireResults();
+
     app.querySelectorAll("[data-cat]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         state.wireCat = btn.getAttribute("data-cat");
@@ -751,7 +784,6 @@
         renderWire();
       });
     });
-
   }
 
   /* ---------- Wire post ---------- */

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>What is Umber Finch? The hidden Claude Desktop scanner, explained | The Sage Updates</title>
   <meta name="description" content="Two posts about the same story: a December 27 teardown claims Claude Desktop&#x27;s Windows app runs a device-inspection module called Umber Finch, and a December 31 post shares a federal class action lawsuit against Anthropic over it. Here is what the claims say, without the jargon.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://sir-shaedy.github.io/sage-updates/share/anthropic-umber-finch-scanner/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="The Sage Updates">
@@ -18,6 +19,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="What is Umber Finch? The hidden Claude Desktop scanner, explained">
   <meta property="article:published_time" content="2026-12-31">
+  <meta property="article:modified_time" content="2027-01-01">
   <meta property="article:section" content="X Updates">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="What is Umber Finch? The hidden Claude Desktop scanner, explained">
@@ -25,9 +27,70 @@
   <meta name="twitter:image" content="https://sir-shaedy.github.io/sage-updates/assets/social/anthropic-umber-finch-scanner.png">
   <meta name="twitter:image:src" content="https://sir-shaedy.github.io/sage-updates/assets/social/anthropic-umber-finch-scanner.png">
   <meta name="twitter:image:alt" content="What is Umber Finch? The hidden Claude Desktop scanner, explained">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "What is Umber Finch? The hidden Claude Desktop scanner, explained", "description": "Two posts about the same story: a December 27 teardown claims Claude Desktop's Windows app runs a device-inspection module called Umber Finch, and a December 31 post shares a federal class action lawsuit against Anthropic over it. Here is what the claims say, without the jargon.", "image": ["https://sir-shaedy.github.io/sage-updates/assets/social/anthropic-umber-finch-scanner.png"], "datePublished": "2026-12-31", "dateModified": "2027-01-01", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://sir-shaedy.github.io/sage-updates/share/anthropic-umber-finch-scanner/"}, "articleSection": "X Updates", "author": {"@type": "Organization", "name": "The Sage Updates"}, "publisher": {"@type": "Organization", "name": "The Sage Updates", "logo": {"@type": "ImageObject", "url": "https://sir-shaedy.github.io/sage-updates/sage-updates-logo.png"}}}</script>
   <script>location.replace("../../#/wire/anthropic-umber-finch-scanner");</script>
 </head>
 <body>
-  <p><a href="../../#/wire/anthropic-umber-finch-scanner">Open What is Umber Finch? The hidden Claude Desktop scanner, explained</a></p>
+  <main style="max-width:760px;margin:0 auto;padding:32px 20px;font-family:Georgia,serif;line-height:1.65;color:#181a1d;">
+    <article>
+      <p style="font-family:monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7d3c20;">X Updates &middot; 31 Dec 2026</p>
+      <h1 style="font-size:2.4rem;line-height:1.08;margin:12px 0 16px;">What is Umber Finch? The hidden Claude Desktop scanner, explained</h1>
+      <p style="font-size:1.1rem;color:#4f545b;">Two posts about the same story: a December 27 teardown claims Claude Desktop&#x27;s Windows app runs a device-inspection module called Umber Finch, and a December 31 post shares a federal class action lawsuit against Anthropic over it. Here is what the claims say, without the jargon.</p>
+      
+<p>Two posts are going around about the same topic. On 27 December, an account called <strong>@WildVariable01</strong> published a technical teardown of a Claude Desktop inspection module called <strong>Umber Finch</strong>. On 31 December, <strong>@LuminaBench</strong> posted that Anthropic faces a federal class action lawsuit over the same thing. They are grouped here because they describe the same story from two sides: what the software does and what the legal complaint says about it.</p>
+<p>These are claims from public posts and a complaint screenshot. A lawsuit is not proof. Anthropic's response was not included in these posts, and the case has not been decided.</p>
+
+<h2>The moving wheels, in plain words</h2>
+<p>Desktop AI apps run on your computer with the same access as any other installed program. Many apps collect basic diagnostics: app version, crash logs, operating system version. That helps developers fix problems.</p>
+<p>The question in this story is how far such inspection can go. Think of a landlord checking that the apartment is safe. Looking at the smoke detector is basic maintenance. Opening every drawer, reading your calendar, checking which locks you installed, and writing down who lives there is a different thing.</p>
+
+<h2>Update 1: the teardown (27 Dec 2026)</h2>
+<p>@WildVariable01, posting in Chinese and translated by X, says the Windows version of Claude Desktop includes a device inspection module called <strong>Umber Finch</strong>. In offline testing, the post says the module made <strong>153 system queries</strong> and produced a report with <strong>136 fields</strong>. That is a list of checks, not proof that every field is uploaded in every case.</p>
+<p>The post lists the kinds of information collected across nine groups:</p>
+<ul>
+  <li><strong>Location and language:</strong> system language, country and region, time zone, and the clock synchronisation setup.</li>
+  <li><strong>Device IDs:</strong> Windows machine and product IDs, installation date, hardware profile ID, TPM chip keys, and a local persistent random ID.</li>
+  <li><strong>Hardware:</strong> CPU model, cores and architecture, memory size, graphics card and driver version, disks and home-directory size, motherboard, BIOS, firmware, display, and audio devices.</li>
+  <li><strong>Network and proxy:</strong> local interfaces and IP addresses, listening TCP ports, DNS, proxy settings and detection of common proxy tools, TLS certificates, Hosts file changes, remote desktop and SSH status, domain and Azure AD join state.</li>
+  <li><strong>User activity:</strong> keyboard and mouse counts in 5-second windows, uptime and idle time, screen lock and battery state, session type, local and administrator usernames, environment variables, privileges and user groups.</li>
+  <li><strong>Windows security:</strong> OS build and activation, Developer Mode, Insider status, Secure Boot, TPM state, BitLocker encryption, Defender status and tamper protection, third-party security software, code integrity policy, test-signing state.</li>
+  <li><strong>Virtual machines and cloud:</strong> detection of VMware, VirtualBox, QEMU, Parallels, Xen, AWS, Google Cloud, Azure, hypervisor flags and sandbox runtimes.</li>
+  <li><strong>Client and runtime:</strong> Claude client version and install channel, startup age, auto-start, admin privilege, GPU acceleration, developer/debug status, command-line arguments, loaded DLL modules, data directory path, secure storage method, Node.js and Electron versions, and detection of code injection, hooking, headless execution, network redirection, or time spoofing tools.</li>
+  <li><strong>Claude Code command-line version:</strong> a separate mechanism the post says collects device and account IDs, login email in some cases, subscription type, working directory, shell and terminal type, package manager, CPU and memory use, plus Git details: branch, username, changed files, recent commits, commit info, repo URL hash, custom service domain, and gateway type.</li>
+</ul>
+<p>The post links an open-source GitHub project, <a href="https://github.com/LiteLoaderCC/LiteloaderCC" target="_blank" rel="noopener">LiteLoaderCC/LiteloaderCC</a>, which it presents as related tooling for examining or controlling this behaviour. The post does not prove what Anthropic does with each field or where each field goes.</p>
+
+<h2>Update 2: the lawsuit (31 Dec 2026)</h2>
+<p>@LuminaBench says Anthropic was hit with a federal class action lawsuit over the scanner, calling Umber Finch spyware and seeking damages plus a jury trial for US users between 15 and 27 December. A screenshot of the filing shows:</p>
+<ul>
+  <li>Case number 3:26-cv-17205, document 1, filed 30 December 2026, 56 pages.</li>
+  <li>Plaintiffs Ryan Boswell and James Downey, individually and on behalf of a proposed class of US users, suing Anthropic PBC.</li>
+  <li>The complaint alleges that Anthropic quietly pushed the inspection tool to customers' computers for them to use. It says routine Claude Desktop updates installed a hidden program called Umber Finch that could pick an account, tell the program what to look for on a customer's computer, and send a report back.</li>
+  <li>The filing asks whether Anthropic asked permission before checking, and says it did not ask the customer.</li>
+  <li>The complaint claims that between 15 and 27 December, Anthropic collected data including hardware serial numbers, security chip identifiers, and details about how people protected and used their machines.</li>
+  <li>Examples listed in the screenshot include whether a disk was encrypted, whether antivirus protection was running, whether the person used a VPN or proxy, or whether an employer managed the computer. The complaint says the checks varied by device and cites Anthropic as conceding its code was "broader than the test required".</li>
+</ul>
+<p>Class actions are lawsuits brought by one or a few people on behalf of a larger group with the same complaint. A jury trial means a group of ordinary citizens decides the facts. <strong>Spyware</strong> is the word the post uses for hidden software that collects information; whether that label legally fits is for the court to decide. None of this has been tested in court yet.</p>
+
+<h2>Why people are paying attention</h2>
+<ul>
+  <li><strong>Consent:</strong> people expect a desktop app to check its own version, not to inspect disk encryption, antivirus, proxy tools, or loaded DLLs.</li>
+  <li><strong>Enterprise and privacy risk:</strong> checking for VPNs, proxies, virtual machines, debuggers, or managed computers can reveal how someone works or where they are, even if the stated goal is diagnostics or abuse prevention.</li>
+  <li><strong>Trust in AI tools:</strong> AI clients already handle private chats and files. Hidden scanning makes that trust harder to maintain, no matter the reason.</li>
+  <li><strong>Research and oversight:</strong> independent teardowns and open-source tools let outside researchers check what closed software does.</li>
+</ul>
+
+<h2>What to watch</h2>
+<ul>
+  <li>An official Anthropic response or technical explanation of Umber Finch.</li>
+  <li>Public court docket updates in case 3:26-cv-17205.</li>
+  <li>What the GitHub project LiteLoaderCC/LiteloaderCC reveals or changes.</li>
+  <li>Whether other desktop AI apps face similar scrutiny for hidden telemetry.</li>
+</ul>
+
+      <section><h2>Read more</h2><ul><li><a href="https://www.google.com/search?q=X%20post%20by%20%40WildVariable01%20%2827%20Dec%202026%2C%20technical%20teardown%29%20What%20is%20Umber%20Finch%3F%20The%20hidden%20Claude%20Desktop%20scanner%2C%20explained" target="_blank" rel="noopener">X post by @WildVariable01 (27 Dec 2026, technical teardown) (web search)</a></li><li><a href="https://www.google.com/search?q=X%20post%20by%20%40LuminaBench%20%2831%20Dec%202026%2C%20lawsuit%29%20What%20is%20Umber%20Finch%3F%20The%20hidden%20Claude%20Desktop%20scanner%2C%20explained" target="_blank" rel="noopener">X post by @LuminaBench (31 Dec 2026, lawsuit) (web search)</a></li><li><a href="https://github.com/LiteLoaderCC/LiteloaderCC" target="_blank" rel="noopener">GitHub: LiteLoaderCC/LiteloaderCC</a></li></ul></section>
+      <p><a href="../../#/wire/anthropic-umber-finch-scanner">Open this post on The Sage Updates</a></p>
+    </article>
+  </main>
 </body>
 </html>

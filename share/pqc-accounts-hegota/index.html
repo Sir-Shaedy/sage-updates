@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Changing your account lock without changing your house number | The Sage Updates</title>
   <meta name="description" content="Ethereum wants users to switch to post-quantum locks without moving to a new address. Four prototypes show how to carry the new, much bigger signatures, and why the simple version should ship first.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://sir-shaedy.github.io/sage-updates/share/pqc-accounts-hegota/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="The Sage Updates">
@@ -18,6 +19,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Changing your account lock without changing your house number">
   <meta property="article:published_time" content="2026-11-27">
+  <meta property="article:modified_time" content="2027-01-01">
   <meta property="article:section" content="Research">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Changing your account lock without changing your house number">
@@ -25,9 +27,55 @@
   <meta name="twitter:image" content="https://sir-shaedy.github.io/sage-updates/assets/social/pqc-accounts-hegota.png">
   <meta name="twitter:image:src" content="https://sir-shaedy.github.io/sage-updates/assets/social/pqc-accounts-hegota.png">
   <meta name="twitter:image:alt" content="Changing your account lock without changing your house number">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Changing your account lock without changing your house number", "description": "Ethereum wants users to switch to post-quantum locks without moving to a new address. Four prototypes show how to carry the new, much bigger signatures, and why the simple version should ship first.", "image": ["https://sir-shaedy.github.io/sage-updates/assets/social/pqc-accounts-hegota.png"], "datePublished": "2026-11-27", "dateModified": "2027-01-01", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://sir-shaedy.github.io/sage-updates/share/pqc-accounts-hegota/"}, "articleSection": "Research", "author": {"@type": "Organization", "name": "The Sage Updates"}, "publisher": {"@type": "Organization", "name": "The Sage Updates", "logo": {"@type": "ImageObject", "url": "https://sir-shaedy.github.io/sage-updates/sage-updates-logo.png"}}}</script>
   <script>location.replace("../../#/wire/pqc-accounts-hegota");</script>
 </head>
 <body>
-  <p><a href="../../#/wire/pqc-accounts-hegota">Open Changing your account lock without changing your house number</a></p>
+  <main style="max-width:760px;margin:0 auto;padding:32px 20px;font-family:Georgia,serif;line-height:1.65;color:#181a1d;">
+    <article>
+      <p style="font-family:monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7d3c20;">Research &middot; 27 Nov 2026</p>
+      <h1 style="font-size:2.4rem;line-height:1.08;margin:12px 0 16px;">Changing your account lock without changing your house number</h1>
+      <p style="font-size:1.1rem;color:#4f545b;">Ethereum wants users to switch to post-quantum locks without moving to a new address. Four prototypes show how to carry the new, much bigger signatures, and why the simple version should ship first.</p>
+      
+<p>Think of your Ethereum account as a house. The address is the house number. The private key is the front door key. A big enough quantum computer could one day copy that key, so Ethereum needs a new kind of lock.</p>
+<p>Normally changing a lock means moving to a new house with a new address. The next upgrade after Glamsterdam, called <strong>Hegotá</strong>, is meant to let you change the lock while keeping the same house number. Your address, your code, and your stored data stay the same. Only the rule that says "this is really the owner" changes.</p>
+
+<h2>The new lock is much bigger</h2>
+<p>The candidate new lock is called <strong><a href="https://en.wikipedia.org/wiki/SPHINCS%2B" target="_blank" rel="noopener">leanSPHINCS</a></strong>. It is a post-quantum signature scheme. A signature is like a tamper-proof wax seal that proves you approved a message. The problem is size: an old signature is tiny, while one <a href="https://en.wikipedia.org/wiki/SPHINCS%2B" target="_blank" rel="noopener">leanSPHINCS</a> seal is about <strong>7,740 bytes</strong>, roughly forty times bigger. One seal fits in a transaction. Thousands of them make blocks and network messages much heavier.</p>
+
+<h2>Helpers that let your house change its lock</h2>
+<p>Three proposals make the move possible. <strong><a href="https://eips.ethereum.org/EIPS/eip-8298" target="_blank" rel="noopener">EIP-8298 (SETCODEFROM)</a></strong> lets a house swap its door-check code while keeping the same address. <strong><a href="https://eips.ethereum.org/EIPS/eip-8151" target="_blank" rel="noopener">EIP-8151</a></strong> turns off the old key check after the swap, so the old key cannot keep spending. <strong><a href="https://eips.ethereum.org/EIPS/eip-8141" target="_blank" rel="noopener">EIP-8141 frame transactions</a></strong> let an account decide how it wants to check approval.</p>
+
+<h2>Two ways to prove you approved something</h2>
+<p>A <strong>claim</strong> is a note that says "this key approved this message." A <strong>witness</strong> is the evidence that makes the note true.</p>
+<ul>
+  <li>In <strong>M1</strong>, every transaction carries its own wax seal. This is the simple version and the minimum useful deliverable for Hegotá.</li>
+  <li>In <strong>M2</strong>, a block builder collects many notes and gets one notarized master receipt that covers them all. The individual seals still travel around the waiting room, but the block only carries the master receipt.</li>
+</ul>
+
+<h2>Four ways to attach the evidence</h2>
+<ul>
+  <li><strong>A1 (EIP-8504):</strong> add a separate envelope called a PROOF frame that points to the evidence. The normal signature list stays as it is.</li>
+  <li><strong>A2 (inline PROOF frames):</strong> write the signature directly inside the transaction's PROOF frame. This needed the least new code to start and needed no consensus-layer change in M1.</li>
+  <li><strong>A3 (extended signature list):</strong> add a new row to the existing signature list and keep the evidence in a separate place.</li>
+  <li><strong>A4 (declarative claims):</strong> put a versioned claims list and a witness box in the transaction body. This needed the smallest change when moving from M1 to M2 and did not change the payload shape twice.</li>
+</ul>
+
+<h2>What the tests showed, without the spreadsheet</h2>
+<ul>
+  <li><strong>M1 is big but usable.</strong> A block could fit roughly 270 to 385 transfers when every transfer carries its own seal. One design stopped at 270 because of a 2 MiB evidence limit while most of the gas budget was still unused.</li>
+  <li><strong>M2 fits thousands.</strong> With one master receipt per block, some designs fit around 3,000 to 3,600 transfers. One design stayed at 385 because its pricing rule kept charging for the original seals even after they were removed.</li>
+  <li><strong>Making the master receipt is slow.</strong> The prover handled about 400 signatures per second. A one-second budget covers about 400 signatures. This is why M1 should ship first and aggregation should stay optional.</li>
+  <li><strong>Keep the receipt number stable.</strong> In the A2 prototype, removing the inline signature changed the transaction's hash. A stripped transaction could not go back into the waiting room after a chain reorganization. The other three designs kept the same hash from M1 to M2, which is much safer for trackers and wallets.</li>
+  <li><strong>Moving house worked in all four.</strong> Every design kept the same account code and storage, rejected the old ECDSA key and a wrong post-quantum key, and accepted the new key.</li>
+</ul>
+
+<h2>What happens next</h2>
+<p>Ship native post-quantum accounts in Hegotá first. The four designs all let you change your lock once and keep your house. The remaining choice is mostly about which design is easiest to build now and cleanest for the later steps. The hardest shared jobs are bounding how long the builder's master receipt takes, pricing big evidence fairly, and keeping aggregation optional so small builders are not locked out.</p>
+
+      <section><h2>Read more</h2><ul><li><a href="https://ethresear.ch/t/paths-to-post-quantum-execution-in-hegota-an-experimental-comparison/26304" target="_blank" rel="noopener">Ethereum Research · Ivan Litteri</a></li></ul></section>
+      <p><a href="../../#/wire/pqc-accounts-hegota">Open this post on The Sage Updates</a></p>
+    </article>
+  </main>
 </body>
 </html>

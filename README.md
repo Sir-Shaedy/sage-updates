@@ -55,6 +55,8 @@ Live site: https://sir-shaedy.github.io/sage-updates/
 | `assets/social/` | Generated 1200x630 preview images |
 | `short-links.js` | Generated post ID to short URL mapping |
 | `short-links.json` | Generated short link cache |
+| `robots.txt` | Generated crawler policy and sitemap reference |
+| `sitemap.xml` | Generated sitemap for the home page and Wire share pages |
 | `README.md` | Project documentation |
 
 ## Local development
@@ -137,10 +139,13 @@ The script uses Node to read `data.js` and Pillow to generate:
   redirect to the matching `#/wire/<post-id>` route.
 - Short `is.gd` links cached in `short-links.json` and exposed through
   `short-links.js`.
+- `sitemap.xml` and `robots.txt` for search engines.
 
-The Share button uses the short link when available and falls back to the
-static share page URL. Commit the generated files together with the content
-change.
+Each static share page also includes the full article HTML for crawlers,
+NewsArticle JSON-LD, canonical metadata, and a script redirect to the in-app
+`#/wire/<post-id>` view. The Share button copies the short link when available
+and falls back to the static share page URL. Commit the generated files together
+with the content change.
 
 ## Deployment
 

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sir-shaedy.github.io/sage-updates/sitemap.xml

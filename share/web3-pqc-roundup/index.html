@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The short version of Ethereum&#x27;s post-quantum push | The Sage Updates</title>
   <meta name="description" content="Missed the late 2026 post-quantum threads? Here is the plain-English recap: change your account lock without moving house, make data checks stronger, watch the size of watch lists, and meet the official new locks.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://sir-shaedy.github.io/sage-updates/share/web3-pqc-roundup/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="The Sage Updates">
@@ -18,6 +19,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The short version of Ethereum&#x27;s post-quantum push">
   <meta property="article:published_time" content="2027-01-01">
+  <meta property="article:modified_time" content="2027-01-01">
   <meta property="article:section" content="X Updates">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="The short version of Ethereum&#x27;s post-quantum push">
@@ -25,9 +27,43 @@
   <meta name="twitter:image" content="https://sir-shaedy.github.io/sage-updates/assets/social/web3-pqc-roundup.png">
   <meta name="twitter:image:src" content="https://sir-shaedy.github.io/sage-updates/assets/social/web3-pqc-roundup.png">
   <meta name="twitter:image:alt" content="The short version of Ethereum&#x27;s post-quantum push">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "The short version of Ethereum's post-quantum push", "description": "Missed the late 2026 post-quantum threads? Here is the plain-English recap: change your account lock without moving house, make data checks stronger, watch the size of watch lists, and meet the official new locks.", "image": ["https://sir-shaedy.github.io/sage-updates/assets/social/web3-pqc-roundup.png"], "datePublished": "2027-01-01", "dateModified": "2027-01-01", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://sir-shaedy.github.io/sage-updates/share/web3-pqc-roundup/"}, "articleSection": "X Updates", "author": {"@type": "Organization", "name": "The Sage Updates"}, "publisher": {"@type": "Organization", "name": "The Sage Updates", "logo": {"@type": "ImageObject", "url": "https://sir-shaedy.github.io/sage-updates/sage-updates-logo.png"}}}</script>
   <script>location.replace("../../#/wire/web3-pqc-roundup");</script>
 </head>
 <body>
-  <p><a href="../../#/wire/web3-pqc-roundup">Open The short version of Ethereum&#x27;s post-quantum push</a></p>
+  <main style="max-width:760px;margin:0 auto;padding:32px 20px;font-family:Georgia,serif;line-height:1.65;color:#181a1d;">
+    <article>
+      <p style="font-family:monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7d3c20;">X Updates &middot; 1 Jan 2027</p>
+      <h1 style="font-size:2.4rem;line-height:1.08;margin:12px 0 16px;">The short version of Ethereum&#x27;s post-quantum push</h1>
+      <p style="font-size:1.1rem;color:#4f545b;">Missed the late 2026 post-quantum threads? Here is the plain-English recap: change your account lock without moving house, make data checks stronger, watch the size of watch lists, and meet the official new locks.</p>
+      
+<p>Ethereum's post-quantum work had a busy late 2026. If you saw scattered threads and want the moving parts without the math, start here.</p>
+
+<h2>Upgrade your account lock, keep your address</h2>
+<p>Your Ethereum account is like a house: the address is the house number and your private key is the lock. Hegotá, the upgrade after Glamsterdam, can let you swap the lock without moving house. Three helpers make it work: one lets the house change its own door code, one turns off the old key after the swap, and one lets the account decide how to check approval.</p>
+<p>The new post-quantum seal is about 7,740 bytes, roughly forty times bigger than today's signature. <a href="#/wire/pqc-accounts-hegota">Four transaction designs</a> were tested. The conclusion: ship the simple version first, where every transaction carries its own seal. Fitting thousands of transfers by replacing many seals with one master receipt works, but stamping that master receipt takes time. About 400 seals per second means a one-second budget covers around 400 signatures.</p>
+<p>One more lesson: keep the transaction's fingerprint stable. If removing a seal changes the transaction's ID, wallets and block explorers get confused after chain reorganizations. Three of the four designs kept the ID stable.</p>
+
+<h2>Make data availability proofs stronger</h2>
+<p>Validators do not download all rollup data. They sample random pieces, like pulling a few random pages from a library backup. The <a href="#/wire/pqc-das-tighter-proof">post-quantum version of this scheme</a> had a security proof that faded too soon, at around 85 bits of attacker work instead of 128. A small change asks the prover for an extra receipt before the random quiz is chosen. That removes the fading, and the math was checked in Lean. The cost is one extra proof for the prover.</p>
+
+<h2>Watch lists get heavy</h2>
+<p><a href="#/wire/pqc-focil-transition">To stop censorship</a>, 16 validator "neighbors" publish lists of transactions they see, and builders must include them or risk having their block rejected. Post-quantum seals are large. Lists with raw leanXMSS seals use about 0.68 Mbit/s, which is close to today's validator vote traffic. Lists carrying a single master receipt use about 21 Mbit/s, far too heavy for the short window. Giving the lists one extra time slot or using 8 neighbors instead of 16 could help.</p>
+
+<h2>Meet the official new locks</h2>
+<p><a href="#/wire/pqc-nist-standards">NIST finalized three post-quantum standards</a>: <a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener">ML-KEM</a> for sharing secrets, <a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener">ML-DSA</a> for signatures, and <a href="https://csrc.nist.gov/pubs/fips/205/final" target="_blank" rel="noopener">SLH-DSA</a> for <a href="https://en.wikipedia.org/wiki/Hash-based_cryptography" target="_blank" rel="noopener">hash-based signatures</a>. Ethereum research mostly studies <a href="https://en.wikipedia.org/wiki/Hash-based_cryptography" target="_blank" rel="noopener">hash-based signatures</a> because they rely on simple, well-understood assumptions. All new seals are much bigger than old ones, which is the cost of being ready for quantum computers.</p>
+
+<h2>What to watch</h2>
+<ul>
+  <li>Whether Hegotá includes individual post-quantum signatures first.</li>
+  <li>Real timing tests for making the master receipt and building a block.</li>
+  <li>Whether aggregation stays optional for smaller builders.</li>
+  <li>Bandwidth for post-quantum validator votes, which may be the biggest hurdle of all.</li>
+</ul>
+
+      <section><h2>Read more</h2><ul><li><a href="https://ethresear.ch/t/paths-to-post-quantum-execution-in-hegota-an-experimental-comparison/26304" target="_blank" rel="noopener">Ethereum Research · Ivan Litteri</a></li><li><a href="https://ethresear.ch/t/focil-and-ethereums-pq-transition/26292" target="_blank" rel="noopener">Ethereum Research · Jihoon Song</a></li><li><a href="https://ethresear.ch/t/post-quantum-das-with-improved-provable-security/26285" target="_blank" rel="noopener">Ethereum Research · Benedikt Wagner</a></li></ul></section>
+      <p><a href="../../#/wire/web3-pqc-roundup">Open this post on The Sage Updates</a></p>
+    </article>
+  </main>
 </body>
 </html>
