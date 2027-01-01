@@ -32,6 +32,7 @@ window.SAGE_UPDATES_DATA = {
   ],
 
   ticker: [
+    { text: "Grego AI's 2026 wrapped: $4.1M in bounties and $726M in claimed value protected", url: "#/wire/grego-ai-2026-wrapped" },
     { text: "Anthropic's engineering lead apologizes for privacy mistakes as users push back", url: "#/wire/anthropic-privacy-apology-rahul-patil" },
     { text: "How one security engineer secures a Web3 protocol in 2027: audits are the start, not the end", url: "#/wire/arsen-web3-security-system-2027" },
     { text: "Bitcoin PQ BIPs are out; debate splits over P-521 stopgap vs going straight to hash", url: "#/wire/bitcoin-pq-bips-p521-debate" },
@@ -801,6 +802,7 @@ window.SAGE_UPDATES_DATA = {
         { label: "Formal Land · formal verification for Web3", url: "https://formal.land/" },
         { label: "LambdaClass · Lean 4, ZK, and cryptographic verification blog", url: "https://blog.lambdaclass.com/" }
       ],
+      related: ["grego-ai-2026-wrapped"],
       body: `
 <p>Something odd is happening in Web3 security. Auditors who spent years living in Solidity and Foundry are opening Lean 4 files and proving theorems about AMM curves, share pricing, and state transitions. The buzz is not another token launch. It is a quiet shift in how high-value contracts are checked.</p>
 <p>The short version: audits, fuzzing, and formal verification are not rivals. They are layers of the same defence. Lean 4 is becoming the layer that turns important invariants into machine-checked facts that keep running in CI long after the audit call ends.</p>
@@ -1201,6 +1203,73 @@ window.SAGE_UPDATES_DATA = {
 <h2>The bottom line</h2>
 <p>Patil's apology is better than silence. It names mistakes, admits slow communication, and commits to audits and staffing. But users are not treating a promise as a fix. The replies show a company fighting for trust at the same time as it is fighting a lawsuit and a broader argument about AI agents, device monitoring, and consent.</p>
 <p>The next update matters more than this one. If Anthropic publishes concrete privacy principles, names what its vendors and desktop software collect, and removes what it cannot justify, the apology will look like the start of a real correction. If the next public statement is another broad promise without specifics, the trust problem gets worse.</p>
+`
+    },
+    {
+      id: "grego-ai-2026-wrapped",
+      priority: "standard",
+      date: "2027-01-01",
+      published: "2026-12-31",
+      category: "Bug Bounty Updates",
+      title: "Grego AI's 2026 wrapped: $4.1M in bounties and the caveats behind the numbers",
+      summary: "The AI-assisted security startup published a polished year-end recap: 47 paid bounties across 29 projects, 162 private-review findings, $4.1M in rewards, and $726M in estimated value protected. Grego has real roots and public write-ups, but most aggregate totals are company-reported.",
+      sources: [
+        { label: "Grego AI · 2026 Wrapped thread and video on X (31 Dec 2026)", url: "https://x.com/therealgregoAI/status/2138596199242617247" },
+        { label: "Grego AI · website and stats", url: "https://grego.ai" },
+        { label: "Grego AI · public reports", url: "https://grego.ai/reports" },
+        { label: "PR Newswire · Grego AI launch release (12 May 2026)", url: "https://www.prnewswire.com/news-releases/grego-ai-prevents-a-27-7m-attack-with-an-ai-reasoning-breakthrough-that-no-frontier-lab-has-achieved-302768644.html" },
+        { label: "SiliconANGLE · Grego AI launch coverage", url: "https://siliconangle.com/2026/05/12/ai-security-startup-grego-ai-debuts-claims-record-250000-bounty-ai-found-exploit/" },
+        { label: "Justus Hanna · Immunefi profile", url: "https://immunefi.com/profile/riptide/" }
+      ],
+      related: ["lean-4-web3-security-proof-layer"],
+      body: `
+<p>On 31 December 2026, <strong>Grego AI</strong> (@therealgregoAI) published a "Wrapped" post and matching animated video summarising its first full operating year as an AI-assisted security research firm. It is a polished year-end recap, and the headline numbers are large: <strong>$4.1 million in bug bounty rewards</strong>, <strong>$726 million in estimated value protected</strong>, and 47 paid bounties across 29 projects.</p>
+<p>The numbers appear on grego.ai and in the post, and public reports and platform mentions support parts of the story. The aggregate totals, especially "value protected", are company-reported. There is no independent audit of the full ledger, and platforms do not publish complete public records that would let an outsider sum every paid finding.</p>
+
+<h2>Who is Grego AI?</h2>
+<p>Grego was founded in 2024 and came out of stealth around May 2026. The founders are:</p>
+<ul>
+  <li><strong>Justus Hanna</strong>, CEO, known online as Riptide (@0xriptide). He is a veteran bug bounty hunter, around 35th on Immunefi's all-time leaderboard with roughly $800,000+ in historical personal earnings across protocols such as Arbitrum, Balancer, and Lido.</li>
+  <li><strong>Gregorio Maspero</strong>, CTO. He is a young Argentine builder and national math olympiad gold medalist who previously ran smaller projects.</li>
+</ul>
+<p>Seed funding was led by cyber•Fund, with backers including Vercel founder Guillermo Rauch. Other profiles also name Newtopia VC and Davidovs Venture Collective. Headquarters references vary between Miami, San Francisco, and the Cayman Islands depending on the source. LinkedIn lists the company in the 11-50 employee range, which is consistent with the post's claim that the team grew from 2 to 14 people during 2026.</p>
+
+<h2>The 2026 numbers</h2>
+<p>The Wrapped figures match the company's website and promotional video:</p>
+<ul>
+  <li><strong>$4.1 million</strong> in bug bounty rewards.</li>
+  <li><strong>$726 million</strong> in estimated value protected.</li>
+  <li><strong>47 paid bounties</strong> across <strong>29 projects</strong>, with about <strong>49%</strong> rated high or critical.</li>
+  <li><strong>162 private-review findings</strong>, with about <strong>41%</strong> rated high or critical.</li>
+  <li>Roughly <strong>one critical finding per week</strong>.</li>
+</ul>
+<p>"Value protected" is a standard estimated-impact figure in bug bounty marketing. It usually means the potential loss if a flaw had been exploited, not money that was actually paid out or recovered. It is useful context, but it is an estimate, not an audited number. The same caution applies to private-client findings: clients often prefer not to publish details, so the public cannot independently verify every engagement.</p>
+
+<h2>How the technology works</h2>
+<p>Grego describes its approach as <strong>Deep Invariant Analysis</strong>, built around an agent harness. An invariant is a rule that should always hold, such as "the protocol's accounting must balance" or "only an authorised role can change this setting". The process maps full codebases and dependencies, then runs parallel specialised agents in sandboxes. Those agents pursue different hypotheses, generate proof-of-concept exploits, and try to confirm or discard findings.</p>
+<p>The company positions the model as hybrid rather than fully autonomous. Human researchers set scope, define invariants, and validate results. Its public material emphasises white-box source reviews, not live penetration tests, and covers Solidity, Go, Rust, and other stacks. That distinction matters: a white-box review starts with source code access, whereas a live or black-box test probes a running system from the outside.</p>
+
+<h2>What public evidence supports the claims</h2>
+<p>Several public signals back up the general picture, even if they do not independently prove the aggregate numbers.</p>
+<ul>
+  <li><strong>Public write-ups:</strong> Grego's reports page lists findings including an Apple Private Cloud Compute revocation issue, Safe/Zodiac transaction and permission issues, a Yearn double-minting bug, a Geth EIP-8024 issue, a Balancer decimal mismatch, and Uniswap findings.</li>
+  <li><strong>Platform mentions:</strong> Immunefi has mentioned paid findings by the team, including high-severity validator-related issues, and the team appears in leaderboard placements such as Ethereum Consensus Layer top 10 and various AI/security rankings.</li>
+  <li><strong>Launch coverage:</strong> May 2026 coverage highlighted a claimed $250,000 bounty for preventing a potential $27.7 million drain, described at the time as the largest bounty for a fully AI-discovered issue. PR Newswire and SiliconANGLE both covered the launch.</li>
+  <li><strong>Earlier milestones:</strong> Reports along the way mention $100,000+ Immunefi earnings examples, more than $450,000 in six months, and $700,000+ in researcher incentives by late 2026.</li>
+</ul>
+<p>At the time of writing, no major public controversy or debunking turned up in the available coverage. That does not make the self-reported totals audited. It does suggest the company is a real, early-stage outfit with credible crypto roots, paid findings, and public write-ups rather than a purely fictional marketing page.</p>
+
+<h2>What to be careful about</h2>
+<p>The marketing naturally emphasises AI scale. Three caveats are worth keeping in mind:</p>
+<ul>
+  <li><strong>Company-reported totals:</strong> Bounty rewards, paid bounty counts, and private-review findings come from Grego. Platforms publish some individual data, but not a complete ledger an outsider can total up.</li>
+  <li><strong>Estimated value protected:</strong> The $726 million figure is an impact estimate, not money moved or audited. Estimates can vary widely depending on assumptions about the vulnerable assets.</li>
+  <li><strong>Hybrid, not magic:</strong> Human researchers still guide scope, invariants, and validation. The AI agents do parallel exploration and exploit drafting, which can be valuable, but the company's own description is a human-in-the-loop system.</li>
+</ul>
+
+<h2>Why it matters</h2>
+<p>Grego's year-end recap is a useful marker of how AI-assisted security research is maturing. In 2024 it was mostly demos and hype. By the end of 2026, an AI-native firm was publishing paid bounty numbers, public vulnerability reports, and case studies alongside human researchers.</p>
+<p>That fits a broader shift: AI agents are getting good at generating candidates, tests, and proof-of-concept exploits, while humans and formal tools still decide what is real and what matters. The strongest security teams in 2027 are likely to be hybrids, combining AI scale with human judgement and rigorous validation. Grego's Wrapped is both a marketing post and a data point in that transition.</p>
 `
     },
   ]
