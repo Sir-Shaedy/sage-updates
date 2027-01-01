@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build static share pages and Open Graph preview images for every Wire post."""
 
+import hashlib
 import html
 import json
 import re
@@ -299,6 +300,15 @@ def write_sitemap(posts):
     (ROOT / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def update_asset_versions():
+    index_path = ROOT / "index.html"
+    doc = index_path.read_text(encoding="utf-8")
+    for name in ("short-links.js", "data.js"):
+        digest = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()[:10]
+        doc = re.sub(re.escape(name) + r'\?v=[^"]*', f"{name}?v={digest}", doc)
+    index_path.write_text(doc, encoding="utf-8")
+
+
 def write_robots():
     (ROOT / "robots.txt").write_text(
         "User-agent: *\nAllow: /\n\nSitemap: " + SITE_URL + "/sitemap.xml\n",
@@ -377,6 +387,7 @@ def main():
     write_short_links(posts)
     write_sitemap(posts)
     write_robots()
+    update_asset_versions()
     print(f"Built {len(posts)} share pages, {len(posts) + 1} OG images, sitemap.xml, and robots.txt.")
 
 
