@@ -1,4 +1,5 @@
 window.SAGE_SHORT_LINKS = {
+  "anthropic-privacy-apology-rahul-patil": "https://is.gd/PDXgJ7",
   "anthropic-umber-finch-scanner": "https://is.gd/CChFu7",
   "arsen-web3-security-system-2027": "https://is.gd/hLyuZw",
   "bitcoin-pq-bips-p521-debate": "https://is.gd/fEhPBL",
