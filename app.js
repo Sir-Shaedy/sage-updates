@@ -17,6 +17,7 @@
     arrowLeft: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4"/><path d="M8.5 5.5L4 10l4.5 4.5"/></svg>',
     heart: '<svg class="ico ico-sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16.5s-6-3.7-6-8a3.4 3.4 0 0 1 6-2.1 3.4 3.4 0 0 1 6 2.1c0 4.3-6 8-6 8z"/></svg>',
     check: '<svg class="ico ico-sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>',
+    share: '<svg class="ico ico-sm" viewBox="0 0 20 20" aria-hidden="true"><circle cx="15" cy="4.5" r="2.2"/><circle cx="5" cy="10" r="2.2"/><circle cx="15" cy="15.5" r="2.2"/><path d="M7 9l6-3.4M7 11l6 3.4"/></svg>',
     external: '<svg class="ico ico-sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5h7v7"/><path d="M15 5L5 15"/></svg>',
     close: '<svg class="ico ico-sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg>'
   };
@@ -788,6 +789,7 @@
           '<div class="md">' + p.body + "</div>" +
           '<div class="post-reactions">' +
             '<button class="like-btn" type="button" id="likeBtn" aria-pressed="false">' + ICONS.heart + ' <span class="like-label">Like this post</span><span class="like-count" id="likeCount"></span></button>' +
+            '<button class="share-btn" type="button" id="shareBtn" aria-label="Share this post">' + ICONS.share + ' <span class="share-label">Share</span></button>' +
           "</div>" +
           (sources ? '<div class="wire-sources"><h4>Read more</h4>' + sources + "</div>" : "") +
           '<nav class="wire-post-nav" aria-label="More Wire posts">' +
@@ -800,6 +802,64 @@
           "</nav>" +
         "</article>" +
       "</div>";
+
+    var shareBtn = document.getElementById("shareBtn");
+    if (shareBtn) {
+      var shareLabel = shareBtn.querySelector(".share-label");
+      var shareTimer = null;
+
+      function showShared(text) {
+        if (shareLabel) shareLabel.textContent = text;
+        shareBtn.classList.add("copied");
+        if (shareTimer) clearTimeout(shareTimer);
+        shareTimer = setTimeout(function () {
+          if (shareLabel) shareLabel.textContent = "Share";
+          shareBtn.classList.remove("copied");
+        }, 2200);
+      }
+
+      function fallbackCopy(text) {
+        var area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.left = "-9999px";
+        document.body.appendChild(area);
+        area.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(area);
+        showShared(ok ? "Link copied" : "Copy failed");
+      }
+
+      function copyShareLink(url) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(url).then(function () {
+            showShared("Link copied");
+          }).catch(function () {
+            fallbackCopy(url);
+          });
+        } else {
+          fallbackCopy(url);
+        }
+      }
+
+      shareBtn.addEventListener("click", function () {
+        var shareUrl = location.origin + location.pathname + location.search + "#/wire/" + encodeURIComponent(p.id);
+        if (navigator.share) {
+          navigator.share({
+            title: p.title + " · The Sage Updates",
+            text: p.summary,
+            url: shareUrl
+          }).catch(function (err) {
+            if (err && err.name === "AbortError") return;
+            copyShareLink(shareUrl);
+          });
+        } else {
+          copyShareLink(shareUrl);
+        }
+      });
+    }
 
     var likeBtn = document.getElementById("likeBtn");
     if (likeBtn) {
