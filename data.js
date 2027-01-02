@@ -15,6 +15,21 @@ window.SAGE_UPDATES_DATA = {
   // audited: "yes" | "no" | "partial" | "unknown"
   hacks: [
     {
+      date: "2027-01-02",
+      project: "Alby Hub",
+      chain: "Bitcoin / Lightning",
+      amount: 150000,
+      sector: "Wallet",
+      cause: "Under investigation",
+      technique: "Funds consolidated through 452 transactions into one Bitcoin collection address; suspected wallet or hub compromise",
+      audited: "unknown",
+      auditor: "",
+      report: "",
+      source: "SunshineOC7 alert / Alby official X update",
+      sourceUrl: "https://x.com/getAlby",
+      notes: "Early and still developing. On 2 January 2027, an X alert from @sunshineoc7 said a suspected attack on Alby Hub had affected about 714 wallets, with funds consolidated through 452 transactions into a Bitcoin collection address. The post estimated 3.24 BTC stolen, about $150,000, and said the attack was still ongoing 10 minutes before publication. Alby (@getAlby) posted an update saying the whole team was investigating the extent and exactly what was affected, that some Alby Cloud users were affected and funds had been drained, and that affected users would be contacted directly. Alby asked Alby Cloud users to contact support@getalby.com, warned never to share a seed phrase or password, and recommended that self-hosted Alby Hub users with a connected Alby account shut down their Hub for now. Suspected collection address: bc1pgvga44ggra5ltqsjlddzq0mrqd4mfus9j9zcj2qtj5c95pvrya3ssx9z6a. Until Alby confirms the scope and recovery steps, do not deposit additional funds into an affected Alby Hub node, move remaining channel balances and on-chain funds to a new isolated wallet, and ignore unsolicited recovery or refund messages. Details may change as the investigation develops."
+    },
+    {
       date: "2027-01-01",
       project: "Relay Protocol",
       chain: "EVM chains",
@@ -47,6 +62,7 @@ window.SAGE_UPDATES_DATA = {
   ],
 
   ticker: [
+    { text: "Suspected Alby Hub attack drains about 3.24 BTC across 714 wallets", url: "#/hacks" },
     { text: "FadePad claimed a SlowMist audit was in progress. SlowMist says it never happened", url: "#/wire/fadepad-false-slowmist-audit-claim" },
     { text: "Grok 5 said 'available to Ultra'. Paying Ultra users are still waiting", url: "#/wire/grok-5-beta-ultra-waitlist" },
     { text: "PQZ brings post-quantum confidential tokens to the EVM, with measured size and gas costs", url: "#/wire/pqz-post-quantum-confidential-tokens" },
