@@ -1719,7 +1719,7 @@ window.SAGE_UPDATES_DATA = {
       date: "2027-01-02",
       published: "2027-01-02",
       updated: "2027-01-02T18:05:00Z",
-      category: "Bug Bounty Updates",
+      category: "X Updates",
       title: "FadePad said SlowMist was auditing its code. SlowMist says that never happened.",
       summary: "A brand-new X Layer launchpad promoted itself with a SlowMist security audit in progress. SlowMist publicly denied it, FadePad apologized, then posted the email that shows where the mix-up started: it had only asked for a quote.",
       sources: [
