@@ -9,6 +9,7 @@
   var modalBackdrop = document.getElementById("modalBackdrop");
   var modal = document.getElementById("modal");
   var tickerTrack = document.getElementById("tickerTrack");
+  var siteFooter = document.querySelector(".site-footer");
 
   var MIN_YEAR = 2027;
 
@@ -1015,6 +1016,9 @@
     if (route.view === "wirepost") renderWirePost(route.id);
     else if (route.view === "wire") renderWire();
     else renderHacks();
+    app.removeAttribute("aria-busy");
+    document.body.classList.remove("app-loading");
+    if (siteFooter) siteFooter.hidden = false;
     window.scrollTo(0, 0);
   }
 

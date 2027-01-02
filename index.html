@@ -45,10 +45,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=13">
   <link rel="icon" href="sage-updates-logo.png">
 </head>
-<body>
+<body class="app-loading">
   <a class="skip" href="#app">Skip to content</a>
 
   <header class="site-header">
@@ -82,9 +82,50 @@
     </div>
   </div>
 
-  <main id="app"></main>
+  <main id="app" aria-busy="true">
+    <section class="page-hero">
+      <div class="page-hero-inner">
+        <h1>Signals, <em>not noise.</em></h1>
+        <p class="lead">Plain-English breakdowns of post-quantum updates, bug bounty stories, research, and the Web3 gists people miss.</p>
+      </div>
+    </section>
+    <div class="page-wrap loading-feed">
+      <div class="skeleton sk-search" aria-hidden="true"></div>
+      <div class="sk-pills" aria-hidden="true">
+        <span class="skeleton sk-pill"></span>
+        <span class="skeleton sk-pill"></span>
+        <span class="skeleton sk-pill"></span>
+        <span class="skeleton sk-pill"></span>
+        <span class="skeleton sk-pill sk-pill-wide"></span>
+      </div>
+      <div class="wire-cards" aria-hidden="true">
+        <div class="wire-card wire-card-skeleton">
+          <div class="sk-card-top"><span class="skeleton sk-tag"></span><span class="skeleton sk-badge"></span></div>
+          <div class="skeleton sk-card-title"></div>
+          <div class="skeleton sk-card-title sk-short"></div>
+          <div class="skeleton sk-line"></div>
+          <div class="skeleton sk-line sk-short"></div>
+        </div>
+        <div class="wire-card wire-card-skeleton">
+          <div class="sk-card-top"><span class="skeleton sk-tag"></span><span class="skeleton sk-badge"></span></div>
+          <div class="skeleton sk-card-title"></div>
+          <div class="skeleton sk-card-title sk-short"></div>
+          <div class="skeleton sk-line"></div>
+          <div class="skeleton sk-line sk-short"></div>
+        </div>
+        <div class="wire-card wire-card-skeleton">
+          <div class="sk-card-top"><span class="skeleton sk-tag"></span><span class="skeleton sk-badge"></span></div>
+          <div class="skeleton sk-card-title"></div>
+          <div class="skeleton sk-card-title sk-short"></div>
+          <div class="skeleton sk-line"></div>
+          <div class="skeleton sk-line sk-short"></div>
+        </div>
+      </div>
+      <p class="loading-status" role="status">Loading the latest signals...</p>
+    </div>
+  </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" hidden>
     <div class="footer-inner">
       <div class="footer-brand">
         <a class="brand" href="#/wire">
@@ -116,6 +157,6 @@
 
   <script src="short-links.js?v=99e8c089ef"></script>
   <script src="data.js?v=994077b008"></script>
-  <script src="app.js?v=15"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>
