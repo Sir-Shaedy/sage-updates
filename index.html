@@ -45,7 +45,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="styles.css?v=17">
   <link rel="icon" href="sage-updates-logo.png">
 </head>
 <body class="app-loading">
@@ -59,13 +59,23 @@
     </a>
 
     <nav class="desktop-nav" aria-label="Main">
-      <a href="#/wire" data-nav="wire">The Wire</a>
-      <a href="#/hacks" data-nav="hacks">Hacks</a>
+      <div class="nav-pill">
+        <span class="nav-indicator" aria-hidden="true"></span>
+        <a href="#/wire" data-nav="wire">The Wire</a>
+        <a href="#/hacks" data-nav="hacks">Hacks</a>
+      </div>
     </nav>
 
-    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="header-actions">
+      <button class="header-search" id="headerSearch" type="button" aria-label="Search Wire posts">
+        <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2L17 17"/></svg>
+        <span>Search</span>
+      </button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
   </header>
 
   <div class="ticker" aria-label="Latest updates">
@@ -76,8 +86,9 @@
   <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
     <div class="mobile-menu-inner">
       <nav class="mm-main" aria-label="Mobile">
-        <a class="mm-link" href="#/wire">The Wire</a>
-        <a class="mm-link" href="#/hacks">Hacks</a>
+        <a class="mm-link" href="#/wire" data-nav="wire">The Wire</a>
+        <a class="mm-link" href="#/hacks" data-nav="hacks">Hacks</a>
+        <button class="mm-link mm-search" id="mobileSearch" type="button">Search posts <span aria-hidden="true">&rarr;</span></button>
       </nav>
     </div>
   </div>
@@ -133,7 +144,7 @@
           <span class="brand-word">The Sage</span>
           <span class="brand-from">Updates</span>
         </a>
-        <p>Web3 hacks, research, and ecosystem signals.</p>
+        <p>Web3 hacks, research, and ecosystem signals. Plain English, no hype.</p>
       </div>
       <div class="footer-col">
         <h4>Sections</h4>
@@ -144,7 +155,15 @@
         <h4>Elsewhere</h4>
         <a href="https://sir-shaedy.github.io/lean-from-sir-shades/" target="_blank" rel="noopener">Lean from Sir Shades</a>
       </div>
+      <div class="footer-col footer-latest">
+        <h4>Latest signal</h4>
+        <a class="footer-latest-link" id="footerLatest" href="#/wire">
+          <span class="footer-latest-cat" id="footerLatestCat">The Wire</span>
+          <span class="footer-latest-title" id="footerLatestTitle">Loading the latest update...</span>
+        </a>
+      </div>
     </div>
+    <div class="footer-mast" aria-hidden="true">The Sage <em>Updates</em></div>
     <div class="footer-bottom">
       <span>&copy; 2027 Sage</span>
     </div>
@@ -157,6 +176,6 @@
 
   <script src="short-links.js?v=99e8c089ef"></script>
   <script src="data.js?v=3cf48582e4"></script>
-  <script src="app.js?v=16"></script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>

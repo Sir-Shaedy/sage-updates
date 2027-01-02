@@ -10,6 +10,7 @@
   var modal = document.getElementById("modal");
   var tickerTrack = document.getElementById("tickerTrack");
   var siteFooter = document.querySelector(".site-footer");
+  var readingProgress = document.getElementById("readingProgress");
 
   var MIN_YEAR = 2027;
 
@@ -232,11 +233,44 @@
     return { view: "wire" };
   }
 
+  function syncNavIndicator() {
+    var pill = document.querySelector(".nav-pill");
+    if (!pill) return;
+    var active = pill.querySelector("a[data-nav].active");
+    var indicator = pill.querySelector(".nav-indicator");
+    if (!active || !indicator) return;
+    var pillRect = pill.getBoundingClientRect();
+    var activeRect = active.getBoundingClientRect();
+    indicator.style.width = activeRect.width + "px";
+    indicator.style.height = activeRect.height + "px";
+    var x = activeRect.left - pillRect.left - pill.clientLeft;
+    var y = activeRect.top - pillRect.top - pill.clientTop;
+    indicator.style.transform = "translate(" + x + "px," + y + "px)";
+    indicator.classList.add("ready");
+  }
+
   function updateNav(route) {
     var active = route.view === "hacks" ? "hacks" : "wire";
     document.querySelectorAll("[data-nav]").forEach(function (a) {
       a.classList.toggle("active", a.getAttribute("data-nav") === active);
     });
+    syncNavIndicator();
+  }
+
+  function openWireSearch() {
+    setMenu(false);
+    function focusSearch() {
+      var input = document.getElementById("wireSearch");
+      if (!input) return;
+      input.focus();
+      if (input.select) input.select();
+    }
+    if (currentRoute().view === "wire") {
+      focusSearch();
+    } else {
+      location.hash = "#/wire";
+      setTimeout(focusSearch, 60);
+    }
   }
 
   function setMenu(open) {
@@ -253,6 +287,10 @@
   mobileMenu.addEventListener("click", function (e) {
     if (e.target.closest("a")) setMenu(false);
   });
+  var headerSearch = document.getElementById("headerSearch");
+  var mobileSearch = document.getElementById("mobileSearch");
+  if (headerSearch) headerSearch.addEventListener("click", openWireSearch);
+  if (mobileSearch) mobileSearch.addEventListener("click", openWireSearch);
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
       setMenu(false);
@@ -750,6 +788,34 @@
     }
   }
 
+  function syncPillIndicators() {
+    app.querySelectorAll(".wire-filters, .priority-filters").forEach(function (container) {
+      var active = container.querySelector(".pill.active");
+      if (!active) return;
+      var indicator = container.querySelector(".pill-indicator");
+      var fresh = false;
+      if (!indicator) {
+        indicator = document.createElement("span");
+        indicator.setAttribute("aria-hidden", "true");
+        container.insertBefore(indicator, container.firstChild);
+        fresh = true;
+      }
+      var cls = "pill-indicator";
+      if (active.classList.contains("critical")) cls += " critical";
+      else if (active.classList.contains("important")) cls += " important";
+      if (indicator.classList.contains("ready")) cls += " ready";
+      indicator.className = cls;
+      indicator.style.width = active.offsetWidth + "px";
+      indicator.style.height = active.offsetHeight + "px";
+      indicator.style.transform = "translate(" + active.offsetLeft + "px," + active.offsetTop + "px)";
+      if (fresh) {
+        requestAnimationFrame(function () { indicator.classList.add("ready"); });
+      } else {
+        indicator.classList.add("ready");
+      }
+    });
+  }
+
   function renderWire() {
     var cats = ["All"].concat(DATA.wireCategories || []);
     var active = state.wireCat;
@@ -766,20 +832,25 @@
         "</div>" +
       "</section>" +
       '<div class="page-wrap">' +
-        '<input class="wire-search" id="wireSearch" type="search" placeholder="Search posts..." aria-label="Search Wire posts" aria-controls="wireResults" autocomplete="off" value="' + escHtml(state.wireSearch) + '">' +
+        '<div class="wire-toolbar">' +
+          '<input class="wire-search" id="wireSearch" type="search" placeholder="Search posts..." aria-label="Search Wire posts" aria-controls="wireResults" autocomplete="off" value="' + escHtml(state.wireSearch) + '">' +
+          '<div class="wire-filter-scroll">' +
+            '<div class="wire-filters" id="wireFilters">' +
+              cats.map(function (c) {
+                return '<button type="button" class="pill' + (c === active ? " active" : "") + '" data-cat="' + escHtml(c) + '">' + escHtml(c) + "</button>";
+              }).join("") +
+            "</div>" +
+            '<span class="filter-divider" aria-hidden="true"></span>' +
+            '<div class="priority-filters" id="priorityFilters" aria-label="Priority filter">' +
+              '<span class="filter-inline-label">Priority</span>' +
+              prioritiesList.map(function (pr) {
+                var label = pr === "All" ? "All" : priorityInfo(pr).label.replace(" read", "");
+                return '<button type="button" class="pill priority-pill ' + pr + (pr === activePriority ? " active" : "") + '" data-priority="' + pr + '">' + escHtml(label) + "</button>";
+              }).join("") +
+            "</div>" +
+          "</div>" +
+        "</div>" +
         '<div class="wire-search-status" id="wireSearchStatus" aria-live="polite" hidden></div>' +
-        '<div class="wire-filters" id="wireFilters">' +
-          cats.map(function (c) {
-            return '<button type="button" class="pill' + (c === active ? " active" : "") + '" data-cat="' + escHtml(c) + '">' + escHtml(c) + "</button>";
-          }).join("") +
-        "</div>" +
-        '<div class="priority-filters" id="priorityFilters" aria-label="Priority filter">' +
-          '<span class="filter-inline-label">Priority</span>' +
-          prioritiesList.map(function (pr) {
-            var label = pr === "All" ? "All" : priorityInfo(pr).label.replace(" read", "");
-            return '<button type="button" class="pill priority-pill ' + pr + (pr === activePriority ? " active" : "") + '" data-priority="' + pr + '">' + escHtml(label) + "</button>";
-          }).join("") +
-        "</div>" +
         '<div id="wireResults"></div>' +
       "</div>";
 
@@ -791,17 +862,25 @@
       });
     }
     updateWireResults();
+    syncPillIndicators();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncPillIndicators).catch(function () {});
+    }
 
     app.querySelectorAll("[data-cat]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         state.wireCat = btn.getAttribute("data-cat");
-        renderWire();
+        app.querySelectorAll("[data-cat]").forEach(function (b) { b.classList.toggle("active", b === btn); });
+        syncPillIndicators();
+        updateWireResults();
       });
     });
     app.querySelectorAll("[data-priority]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         state.wirePriority = btn.getAttribute("data-priority");
-        renderWire();
+        app.querySelectorAll("[data-priority]").forEach(function (b) { b.classList.toggle("active", b === btn); });
+        syncPillIndicators();
+        updateWireResults();
       });
     });
   }
@@ -1007,6 +1086,27 @@
     }
   }
 
+  /* ---------- reading progress + footer latest ---------- */
+  function updateReadingProgress() {
+    if (!readingProgress || !document.body.classList.contains("reading-active")) return;
+    var root = document.documentElement;
+    var max = root.scrollHeight - window.innerHeight;
+    var progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    readingProgress.style.transform = "scaleX(" + progress.toFixed(4) + ")";
+  }
+
+  function initFooterLatest() {
+    var link = document.getElementById("footerLatest");
+    if (!link) return;
+    var latest = (DATA.wire || []).slice().sort(compareWirePosts)[0];
+    if (!latest) return;
+    link.href = "#/wire/" + encodeURIComponent(latest.id);
+    var title = document.getElementById("footerLatestTitle");
+    var cat = document.getElementById("footerLatestCat");
+    if (cat) cat.textContent = latest.category;
+    if (title) title.textContent = latest.title;
+  }
+
   /* ---------- router ---------- */
   function render() {
     closeModal();
@@ -1016,14 +1116,29 @@
     if (route.view === "wirepost") renderWirePost(route.id);
     else if (route.view === "wire") renderWire();
     else renderHacks();
+    document.body.classList.toggle("reading-active", route.view === "wirepost");
     app.removeAttribute("aria-busy");
     document.body.classList.remove("app-loading");
     if (siteFooter) siteFooter.hidden = false;
     window.scrollTo(0, 0);
+    updateReadingProgress();
   }
 
   state.hacks = normalizeHacks(DATA.hacks || []);
   initTicker();
+  initFooterLatest();
   window.addEventListener("hashchange", render);
+  window.addEventListener("scroll", updateReadingProgress, { passive: true });
+  window.addEventListener("resize", function () {
+    syncNavIndicator();
+    syncPillIndicators();
+    updateReadingProgress();
+  });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      syncNavIndicator();
+      syncPillIndicators();
+    }).catch(function () {});
+  }
   render();
 })();
