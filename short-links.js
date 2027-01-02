@@ -7,6 +7,7 @@ window.SAGE_SHORT_LINKS = {
   "bittensor-whitehat-disclosure": "https://is.gd/vmyma1",
   "china-banks-ai-payment-attacks": "https://is.gd/OLSBag",
   "ethereum-0x00-validator-retirement": "https://is.gd/aV6GRY",
+  "fadepad-false-slowmist-audit-claim": "https://is.gd/Sys6rM",
   "gov-pqc-migration-statement": "https://is.gd/CPl7bi",
   "grego-ai-2026-wrapped": "https://is.gd/vcmL1O",
   "grok-5-beta-ultra-waitlist": "https://is.gd/mzf0qI",

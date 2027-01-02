@@ -47,6 +47,7 @@ window.SAGE_UPDATES_DATA = {
   ],
 
   ticker: [
+    { text: "FadePad claimed a SlowMist audit was in progress. SlowMist says it never happened", url: "#/wire/fadepad-false-slowmist-audit-claim" },
     { text: "Grok 5 said 'available to Ultra'. Paying Ultra users are still waiting", url: "#/wire/grok-5-beta-ultra-waitlist" },
     { text: "PQZ brings post-quantum confidential tokens to the EVM, with measured size and gas costs", url: "#/wire/pqz-post-quantum-confidential-tokens" },
     { text: "DDC/USDT PancakeSwap pool drained on BSC after 50-cycle invariant exploit", url: "#/hacks" },
@@ -1710,6 +1711,58 @@ window.SAGE_UPDATES_DATA = {
 <h2>The bottom line</h2>
 <p>Grok 5 might be very good. That is not what this fight is about. The launch message said Ultra users could get in, while the actual experience looked like early access for select accounts and a waiting room for everyone else.</p>
 <p>For developers, the lesson is double: do not paste private code into a tool whose terms you have not read, and do not treat “available” as “usable” until the product actually shows it.</p>
+`
+    },
+    {
+      id: "fadepad-false-slowmist-audit-claim",
+      priority: "important",
+      date: "2027-01-02",
+      published: "2027-01-02",
+      updated: "2027-01-02T18:05:00Z",
+      category: "Bug Bounty Updates",
+      title: "FadePad said SlowMist was auditing its code. SlowMist says that never happened.",
+      summary: "A brand-new X Layer launchpad promoted itself with a SlowMist security audit in progress. SlowMist publicly denied it, FadePad apologized, then posted the email that shows where the mix-up started: it had only asked for a quote.",
+      sources: [
+        { label: "SlowMist (@SlowMist_Team) · official clarification on X (2 Jan 2027)", url: "https://x.com/SlowMist_Team/status/2139359077126099234" },
+        { label: "FadePad (@Fadepadfun) · correction and apology on X (2 Jan 2027)", url: "https://x.com/Fadepadfun" },
+        { label: "FadePad · website and documentation", url: "https://fadepad.fun" }
+      ],
+      body: `
+<p>On 2 January 2027, the security firm <strong>SlowMist</strong> posted a short clarification that was hard to misread. A new crypto project called <strong>FadePad</strong> had been telling people it engaged SlowMist for an independent security audit and that the audit was in progress. SlowMist said that was false. It had not been hired, no audit was underway, and it had no knowledge of or affiliation with the project.</p>
+<p>SlowMist attached a screenshot of the claim and marked it <strong>FALSE CLAIM</strong>. The claim had appeared in FadePad material promoting its entry into an OKX X Layer Post-Quantum hackathon and in a related article. The wording described SlowMist's credentials and promised a full report once the audit was done.</p>
+<p>For anyone outside crypto, this is like a restaurant putting a famous food critic's name on its window before the critic has ever booked a table. Asking for a price is not the same as hiring the inspector.</p>
+
+<h2>What FadePad actually did</h2>
+<p>FadePad moved quickly to correct the record. It said its hackathon article wrongly stated that SlowMist was auditing the project. According to FadePad, it had only requested an audit, no audit was underway, and it hoped to complete one with SlowMist in the future. The team apologized and said it would only announce audits after they are actually completed.</p>
+<p>FadePad then shared screenshots of an email sent to team@slowmist.com at 12:49 AM ET on 2 January, a few hours before the article went up. The email is a formal request for a quote, not a signed engagement. It lists Solidity contracts already deployed on X Layer, the network behind the project, including the $FADE token, Launchpad V1 and V2, LaunchHook, FeeVault, HolderRewards, and prediction-related contracts. It asks for pricing, a timeline, whether fixes and reviews are included, whether post-quantum modules using ML-DSA-65 can be covered, and whether the final report can be published. It also notes that much of the source is already public on Sourcify and that docs live at fadepad.fun. The founder's name is redacted in the public screenshots.</p>
+<p>That email supports FadePad's version of events. It does not show an engagement, and it certainly does not show an audit in progress. SlowMist's denial and FadePad's screenshots fit the same conclusion: a quote request was turned into a marketing claim somewhere along the way.</p>
+
+<h2>What is FadePad?</h2>
+<p>FadePad is a very new token launchpad and trading terminal on <strong>X Layer</strong>, OKX's Ethereum-compatible Layer 2 network where gas is paid in OKB. It is the kind of tool that lets someone create and trade a token without writing a full smart contract from scratch. The @Fadepadfun account only joined around 30 December 2026, so the project was days old when this fight started.</p>
+<p>Its pitch includes one-click token launches, even launches started from X, and tokens that trade immediately on a bonding curve before graduating into a Uniswap v4 pool. In plain English, a bonding curve is an automatic price formula for early trading, and graduation means the token moves into a public trading pool. FadePad says liquidity in that pool is permanently locked through a hook-owned position, so the team cannot simply pull it out. Token addresses end in “fade.”</p>
+<p>The site also describes a default 1% trading fee split across buyback and burn of $FADE, holder rewards paid in OKB, treasury, and creators. It says tokens have no owner, no mint function, no pause function, and no blacklist. It points to public contract verification on Sourcify and OKLink, test coverage, and ongoing work on post-quantum modules that use X Layer's support for ML-DSA-65 and SLH-DSA signature checks.</p>
+<p>$FADE is the platform token. FadePad has posted burn updates claiming more than 48% of supply has been burned and promotes a flywheel where platform activity feeds the token. The site reports hundreds of launches in a short time, along with modest volume, graduated tokens, creator payouts, holder rewards, and events or airdrops.</p>
+
+<h2>Why false audit claims matter</h2>
+<p>An auditor's name is a shortcut for trust. Most buyers cannot read Solidity, check a liquidity lock, or tell whether a contract can pause trading. They see a known security firm in the marketing and assume someone qualified already looked at the code. That is why projects mention audits so early, and why fake or premature claims keep appearing in launchpad and meme coin markets.</p>
+<p>SlowMist is not a small name in this space. It was founded in 2018 and has worked across major crypto ecosystems, including OKX-linked projects. Its denial had extra weight because FadePad was promoting itself inside an OKX X Layer hackathon. A security partner of the wider ecosystem saying “we were never hired” is hard to brush off, and crypto news accounts amplified the statement quickly.</p>
+<p>The red flags here are about timing, not just wording. The project is days old, it was already using high-trust audit language, and its contracts were live and handling user funds and trading volume without a completed public audit from SlowMist or anyone else named in the available material. Fee splits, treasury control, prediction market settlement, and early post-quantum modules are all areas where an independent review would usually ask hard questions.</p>
+
+<h2>What FadePad did right</h2>
+<p>It is worth giving credit where it is due. FadePad did not ignore the denial, delete the claim, or pretend SlowMist was confused. It corrected the article, apologized publicly, explained that only a quote had been requested, and published the email that backed that up. It also said it would only announce audits once they are finished. That is faster and more transparent than many projects caught making the same kind of claim.</p>
+<p>The project also makes several claims that anyone can check on-chain rather than take on faith. Public contract verification, locked liquidity through a hook, and token rules that remove owner minting or blacklisting are concrete things a technical reviewer can inspect. Those claims do not replace an audit, but they are more useful than a logo on a website.</p>
+
+<h2>What to watch next</h2>
+<ul>
+  <li><strong>The actual audit:</strong> whether SlowMist or another independent firm is engaged, what the scope covers, and whether the completed report is published in full.</li>
+  <li><strong>The claim language:</strong> whether old posts and hackathon materials are fully corrected, not just the article mentioned in the apology.</li>
+  <li><strong>The code review:</strong> whether fee splits, treasury access, prediction settlement, and post-quantum modules get the same scrutiny as the token and launchpad contracts.</li>
+  <li><strong>On-chain promises:</strong> whether locked liquidity, no owner, no mint, and no blacklist stay true as the contracts are upgraded or new versions launch.</li>
+</ul>
+
+<h2>The bottom line</h2>
+<p>FadePad's mistake is a useful lesson in how easily “we asked an auditor for a price” turns into “we are being audited” once marketing gets involved. A quote request is not an engagement. An engagement is not a finished audit. A finished audit is not a clean report.</p>
+<p>SlowMist was right to shut the claim down in public. FadePad was right to apologize quickly and show the email. For users and investors, the rule is simple: when a young project says it is audited or being audited, ask for the scope, the start date, and the finished report. Until those exist, treat the safety claims as promises, not proof.</p>
 `
     },
   ]
